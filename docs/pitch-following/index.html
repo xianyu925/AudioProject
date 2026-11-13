@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YingMusic-SVC 清唱转换评估实验报告</title>
+<style>
+body{margin:0;background:#f3f6fa;color:#172033;font:16px/1.8 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif}
+main{max-width:1080px;margin:28px auto;padding:32px 40px;background:#fff;border:1px solid #e0e6ed;border-radius:12px}
+h1{font-size:1.9rem;line-height:1.4}h2{margin-top:2.1em;border-bottom:1px solid #e2e8f0;padding-bottom:.25em}h3{margin-top:1.8em}
+a{color:#1759b6}img{max-width:100%;height:auto;display:block;margin:22px auto}audio{display:block;width:100%;max-width:720px;margin:8px 0 12px}
+table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:20px 0;font-size:.95rem}
+th,td{border:1px solid #d5dde6;padding:8px 12px;text-align:left}th{background:#edf3fa}
+code{background:#eef2f7;padding:.1em .3em;border-radius:3px;font-size:.9em;overflow-wrap:anywhere}pre{overflow:auto;background:#eef2f7;padding:16px}
+blockquote{border-left:4px solid #b7c9de;margin-left:0;padding-left:18px;color:#526174}.note{background:#edf5ff;padding:12px 18px;border-radius:8px}
+@media(max-width:700px){main{margin:0;padding:20px 16px;border:0;border-radius:0}h1{font-size:1.5rem}th,td{padding:6px 9px}}
+</style></head><body><main><p class="note">在线播放使用完整录音的 MP3 试听副本；每个播放器下方提供原始 WAV 下载。</p><h1 id="yingmusic-svc">YingMusic-SVC 清唱转换评估实验报告</h1>
+<h2 id="1">1. 实验目的</h2>
+<p>在清唱小子集上评估YingMusic-SVC的音高跟随、清浊音错误和歌词可懂度。</p>
+<h2 id="2">2. 数据与实验设置</h2>
+<p>采用 NUS-48E 的 <code>sing</code> 清唱录音。该语料包含 12 位歌手的英语演唱及对应朗读录音，并提供音素级时间标注。</p>
+<blockquote>
+<p>由于男女声声域具有差别，所以若跨性别转换差距八度，视为同一音高。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标歌手</td>
+<td>ADIZ、JLEE</td>
+</tr>
+<tr>
+<td>源歌手</td>
+<td>JTAN、KENN、MCUR、MPOL、MPUR、NJAT、PMAR、SAMF、VKOW、ZHIY</td>
+</tr>
+<tr>
+<td>源录音</td>
+<td>每位源歌手 4 条，共 40 条</td>
+</tr>
+<tr>
+<td>固定目标参考</td>
+<td><code>ADIZ/sing/01.wav</code>、<code>JLEE/sing/05.wav</code>，推理使用各自前 25 秒</td>
+</tr>
+<tr>
+<td>转换配对</td>
+<td>40 条源录音 × 2 个目标，共 80 对</td>
+</tr>
+<tr>
+<td>模型权重</td>
+<td><code>checkpoints/YingMusic-SVC/YingMusic-SVC-full.pt</code></td>
+</tr>
+</tbody>
+</table>
+<p>80 个配对均完成转换和 F0 提取，输出总时长约 188.03 分钟。本批次实际移调分布为：0 半音 46 对、+12 半音 34 对，无 −12 半音样本。</p>
+<h2 id="3">3. 评估方法</h2>
+<h3 id="31">3.1 音高提取与时间对齐</h3>
+<p>采用项目自带的 RMVPE，统一提取源录音和转换输出的 F0。</p>
+<h3 id="32">3.2 音高跟随指标</h3>
+<p>在参考和输出均有声的帧上，计算绝对音分误差：</p>
+<p><code>e(t) = |1200 × log2(输出 F0(t) / 参考 F0(t))|</code>。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acc@50</td>
+<td>输出有声且 e(t) &lt; 50 cent 的帧数 ÷ 参考有声帧数</td>
+</tr>
+<tr>
+<td>F0 MAE</td>
+<td>参考与输出均有声的帧上的平均绝对音分误差</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33">3.3 清浊音错误指标</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浊音覆盖率</td>
+<td>双方有声帧数 ÷ 参考有声帧数</td>
+</tr>
+<tr>
+<td>浊音漏检率</td>
+<td>参考有声、输出无声的帧数 ÷ 参考有声帧数，即 1 − 浊音覆盖率</td>
+</tr>
+<tr>
+<td>清音误报率</td>
+<td>参考无声、输出有声的帧数 ÷ 参考无声帧数</td>
+</tr>
+</tbody>
+</table>
+<p>漏检率与误报率的分母不同，不能直接相加作为总体错误率。本实验未剔除静音帧，因此清音误报率也包含源静音区间中的输出有声检测。</p>
+<h2 id="4">4. 实验结果</h2>
+<h3 id="41">4.1 总体结果</h3>
+<p>以下均为源歌手等权平均；浊音漏检率及其区间由覆盖率取补集得到。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>指标</th>
+<th>实测值</th>
+<th>95% 置信区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>音高跟随</td>
+<td>Acc@50</td>
+<td>93.80%</td>
+<td>93.23%–94.34%</td>
+</tr>
+<tr>
+<td>音高跟随</td>
+<td>F0 MAE</td>
+<td>16.17 cent</td>
+<td>15.49–16.86 cent</td>
+</tr>
+<tr>
+<td>清浊音</td>
+<td>浊音覆盖率</td>
+<td>98.67%</td>
+<td>98.25%–99.03%</td>
+</tr>
+<tr>
+<td>清浊音</td>
+<td>浊音漏检率</td>
+<td>1.33%</td>
+<td>0.97%–1.75%</td>
+</tr>
+<tr>
+<td>清浊音</td>
+<td>清音误报率</td>
+<td>2.40%</td>
+<td>1.97%–2.84%</td>
+</tr>
+<tr>
+<td>歌词内容</td>
+<td>WER</td>
+<td>3.02%</td>
+<td>1.47%–5.07%</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="各源歌手的音高跟随分布：全部 80 个配对的 Acc@50 和 F0 MAE" src="figures/02_pitch_distribution.png" /></p>
+<p>作为补充，将全部配对帧直接累计，得到有声漏检 10,449 帧、无声误报 6,589 帧，共 1,128,260 个参考帧。因此，按帧累计的总体有声／无声不一致率为 1.51%。这是帧级微平均结果，与上表按歌手宏平均且使用不同分母的两项错误率应分开解读。</p>
+<p><img alt="各源歌手的浊音漏检率和清音误报率，含总体宏平均参考线" src="figures/03_voicing_errors.png" /></p>
+<h3 id="42">4.2 按目标歌手分组</h3>
+<table>
+<thead>
+<tr>
+<th>目标歌手</th>
+<th style="text-align: right;">配对数</th>
+<th style="text-align: right;">Acc@50</th>
+<th style="text-align: right;">F0 MAE</th>
+<th style="text-align: right;">浊音覆盖率</th>
+<th style="text-align: right;">清音误报率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADIZ</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">93.58%</td>
+<td style="text-align: right;">16.47 cent</td>
+<td style="text-align: right;">98.80%</td>
+<td style="text-align: right;">2.81%</td>
+</tr>
+<tr>
+<td>JLEE</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">94.02%</td>
+<td style="text-align: right;">15.87 cent</td>
+<td style="text-align: right;">98.55%</td>
+<td style="text-align: right;">1.99%</td>
+</tr>
+</tbody>
+</table>
+<p>最低 Acc@50 配对为 <code>KENN_12_to_ADIZ</code>，为 88.37%；最高 MAE 配对为 <code>MPUR_14_to_ADIZ</code>，为 23.31 cent。这两例可用于后续试听和参考 F0 复核，当前指标不能区分误差来自转换过程还是音高提取。</p>
+<p><img alt="最低 Acc@50 配对 KENN_12_to_ADIZ 的完整 F0 曲线与局部放大，灰色区域标记清浊音不一致" src="figures/04_pitch_example.png" /></p>
+<p><strong>试听：<code>KENN_12_to_ADIZ</code>（最低 Acc@50，+12 半音）</strong></p>
+<p>原音频 KENN（53.27 秒）：</p>
+<p><audio id="audio-1" controls preload="metadata" aria-label="KENN_12 原音频">
+  <source src="audio/mp3/KENN_12_source.mp3" type="audio/mpeg">
+  <source src="audio/wav/KENN_12_source.wav" type="audio/wav">
+</audio></p>
+<p><a href="audio/wav/KENN_12_source.wav">下载原始 WAV</a> · <a href="audio/mp3/KENN_12_source.mp3">打开 MP3 试听副本</a></p>
+<p>转换音频 ADIZ（53.27 秒）：</p>
+<p><audio id="audio-2" controls preload="metadata" aria-label="KENN_12_to_ADIZ 转换音频">
+  <source src="audio/mp3/KENN_12_to_ADIZ_converted.mp3" type="audio/mpeg">
+  <source src="audio/wav/KENN_12_to_ADIZ_converted.wav" type="audio/wav">
+</audio></p>
+<p><a href="audio/wav/KENN_12_to_ADIZ_converted.wav">下载原始 WAV</a> · <a href="audio/mp3/KENN_12_to_ADIZ_converted.mp3">打开 MP3 试听副本</a></p>
+<p><strong>试听：<code>MPUR_14_to_ADIZ</code>（最高 F0 MAE，0 半音）</strong></p>
+<p>原音频 MPUR（154.74 秒）：</p>
+<p><audio id="audio-3" controls preload="metadata" aria-label="MPUR_14 原音频">
+  <source src="audio/mp3/MPUR_14_source.mp3" type="audio/mpeg">
+  <source src="audio/wav/MPUR_14_source.wav" type="audio/wav">
+</audio></p>
+<p><a href="audio/wav/MPUR_14_source.wav">下载原始 WAV</a> · <a href="audio/mp3/MPUR_14_source.mp3">打开 MP3 试听副本</a></p>
+<p>转换音频 ADIZ（154.74 秒）：</p>
+<p><audio id="audio-4" controls preload="metadata" aria-label="MPUR_14_to_ADIZ 转换音频">
+  <source src="audio/mp3/MPUR_14_to_ADIZ_converted.mp3" type="audio/mpeg">
+  <source src="audio/wav/MPUR_14_to_ADIZ_converted.wav" type="audio/wav">
+</audio></p>
+<p><a href="audio/wav/MPUR_14_to_ADIZ_converted.wav">下载原始 WAV</a> · <a href="audio/mp3/MPUR_14_to_ADIZ_converted.mp3">打开 MP3 试听副本</a></p>
+<h2 id="5">5. 歌词自动评估与结果</h2>
+<p>识别使用 <code>openai/whisper-large-v3-turbo</code>。</p>
+<p>仅计算词级 WER：<code>(替换词数 + 删除词数 + 插入词数) / 参考词数</code>。本次参考为源录音的自动转写，因此结果表示词级 ASR 转写差异率。</p>
+<table>
+<thead>
+<tr>
+<th>目标歌手</th>
+<th style="text-align: right;">配对数</th>
+<th style="text-align: right;">WER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADIZ</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">3.10%</td>
+</tr>
+<tr>
+<td>JLEE</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2.95%</td>
+</tr>
+</tbody>
+</table>
+<p>按源歌手分组，MPUR 和 ZHIY 的词级转写差异较高，分别为 8.60% 和 8.34%；其余源歌手为 0.46%–3.41%。差异最大的配对为 <code>MPUR_02_to_JLEE</code>，为 14.71%。</p>
+<p>对差异较大的样本检查编辑项，发现 <code>so/sew</code>、<code>note/knot</code> 等同音拼写变化，以及唱名、非词发声的识别和规范化差异。这些因素可能增大词级差异，不能视为同等程度的发音损失；当前结果保留了预先冻结的规范化规则，未针对这些样本事后调分。</p>
+<p><strong>试听：<code>MPUR_02_to_JLEE</code>（最大 ASR 词级转写差异，0 半音）</strong></p>
+<p>原音频 MPUR（71.65 秒）：</p>
+<p><audio id="audio-5" controls preload="metadata" aria-label="MPUR_02 原音频">
+  <source src="audio/mp3/MPUR_02_source.mp3" type="audio/mpeg">
+  <source src="audio/wav/MPUR_02_source.wav" type="audio/wav">
+</audio></p>
+<p><a href="audio/wav/MPUR_02_source.wav">下载原始 WAV</a> · <a href="audio/mp3/MPUR_02_source.mp3">打开 MP3 试听副本</a></p>
+<p>转换音频 JLEE（71.65 秒）：</p>
+<p><audio id="audio-6" controls preload="metadata" aria-label="MPUR_02_to_JLEE 转换音频">
+  <source src="audio/mp3/MPUR_02_to_JLEE_converted.mp3" type="audio/mpeg">
+  <source src="audio/wav/MPUR_02_to_JLEE_converted.wav" type="audio/wav">
+</audio></p>
+<p><a href="audio/wav/MPUR_02_to_JLEE_converted.wav">下载原始 WAV</a> · <a href="audio/mp3/MPUR_02_to_JLEE_converted.mp3">打开 MP3 试听副本</a></p>
+<h2 id="6">6. 结论</h2>
+<p>在本次 NUS-48E 清唱小子集、固定两个目标参考和单一生成种子条件下，允许项目预先决定全局八度移调后，YingMusic-SVC 的 RMVPE 参考 Acc@50 为 93.80%，双方有声帧上的 F0 MAE 为 16.17 cent；浊音漏检率为 1.33%，清音误报率为 2.40%。源与输出的词级 ASR 转写差异率为 3.02%。</p>
+<p><a href="README.md">Markdown 版本</a> · <a href="media_manifest.json">媒体文件校验清单</a></p>
+</main></body></html>

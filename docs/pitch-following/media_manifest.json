@@ -1,0 +1,104 @@
+{
+  "source_report": "experiments/pitch_following/experiment_report.md",
+  "source_report_sha256": "1ff98d3f5eead3291faee5a10b77c9c84a6097886e9c34d8f0648290bae6807d",
+  "figures": [
+    {
+      "path": "figures/02_pitch_distribution.png",
+      "sha256": "f2877e37798753f5e3c177b96324da3852f74b884643d367d235077935fa9387"
+    },
+    {
+      "path": "figures/03_voicing_errors.png",
+      "sha256": "f79708567ed6b620b9ec2d430b5b64444722ccf7ec4eb5e126637415cad562cf"
+    },
+    {
+      "path": "figures/04_pitch_example.png",
+      "sha256": "0dc055d1837bda717c34f66e0b6c71a09edb1750d7ba001d6133632d35fce6e0"
+    }
+  ],
+  "audio": [
+    {
+      "label": "KENN_12 原音频",
+      "role": "source",
+      "source": "data/NUS-48E/nus-smc-corpus_48/KENN/sing/12.wav",
+      "source_sha256": "4e8d82c9b095eb4421e35e186837ff3c070d4fb31db6aa078d4461c068f3ad66",
+      "wav": "audio/wav/KENN_12_source.wav",
+      "wav_sha256": "4e8d82c9b095eb4421e35e186837ff3c070d4fb31db6aa078d4461c068f3ad66",
+      "mp3": "audio/mp3/KENN_12_source.mp3",
+      "mp3_sha256": "f68b570565ef58ec43430a91d1bfc04eef7d140fec546751206e3375f61acdce",
+      "duration_s": 53.26843537414966,
+      "sample_rate": 44100,
+      "channels": 1,
+      "original_subtype": "PCM_16"
+    },
+    {
+      "label": "KENN_12_to_ADIZ 转换音频",
+      "role": "converted",
+      "source": "experiments/pitch_following/outputs/nus48e_full/conversion/seed_2026/audio/KENN_12_to_ADIZ/12_01_KENN_12_to_ADIZ.wav",
+      "source_sha256": "03fd31212e656cd0f01a3b7e3f9649bd7448a11ca53ee87e0cc541ed46f6eb7d",
+      "wav": "audio/wav/KENN_12_to_ADIZ_converted.wav",
+      "wav_sha256": "03fd31212e656cd0f01a3b7e3f9649bd7448a11ca53ee87e0cc541ed46f6eb7d",
+      "mp3": "audio/mp3/KENN_12_to_ADIZ_converted.mp3",
+      "mp3_sha256": "a75e1261a42964ec9a8b9f4dd5dd2447c1e368cc6646a42f19b4ddd715dd5cb6",
+      "duration_s": 53.26657596371882,
+      "sample_rate": 44100,
+      "channels": 1,
+      "original_subtype": "PCM_16"
+    },
+    {
+      "label": "MPUR_14 原音频",
+      "role": "source",
+      "source": "data/NUS-48E/nus-smc-corpus_48/MPUR/sing/14.wav",
+      "source_sha256": "66f96a9bf9fee538db8c96e597a76c67940e5d6c1210ab027396c11f092108e5",
+      "wav": "audio/wav/MPUR_14_source.wav",
+      "wav_sha256": "66f96a9bf9fee538db8c96e597a76c67940e5d6c1210ab027396c11f092108e5",
+      "mp3": "audio/mp3/MPUR_14_source.mp3",
+      "mp3_sha256": "afd0197b2b9849e9d2ed06b28731a9a00b0e3e07804759811af53acba4331d86",
+      "duration_s": 154.73777777777778,
+      "sample_rate": 44100,
+      "channels": 2,
+      "original_subtype": "PCM_24"
+    },
+    {
+      "label": "MPUR_14_to_ADIZ 转换音频",
+      "role": "converted",
+      "source": "experiments/pitch_following/outputs/nus48e_full/conversion/seed_2026/audio/MPUR_14_to_ADIZ/14_01_MPUR_14_to_ADIZ.wav",
+      "source_sha256": "7ece94d887ab6399ca5540bea8d6e7a947e65ccd9d59e81c98118971ff9f6964",
+      "wav": "audio/wav/MPUR_14_to_ADIZ_converted.wav",
+      "wav_sha256": "7ece94d887ab6399ca5540bea8d6e7a947e65ccd9d59e81c98118971ff9f6964",
+      "mp3": "audio/mp3/MPUR_14_to_ADIZ_converted.mp3",
+      "mp3_sha256": "cb9f3f1a6ca571e88e1af125ccc7c1df288123ca4fb19d9be2fa35f5cb05927d",
+      "duration_s": 154.73777777777778,
+      "sample_rate": 44100,
+      "channels": 1,
+      "original_subtype": "PCM_16"
+    },
+    {
+      "label": "MPUR_02 原音频",
+      "role": "source",
+      "source": "data/NUS-48E/nus-smc-corpus_48/MPUR/sing/02.wav",
+      "source_sha256": "7395e94abbd851c557acd6ec3cd16207dd5810bc02b69aa2ed1e0b64d1fe4006",
+      "wav": "audio/wav/MPUR_02_source.wav",
+      "wav_sha256": "7395e94abbd851c557acd6ec3cd16207dd5810bc02b69aa2ed1e0b64d1fe4006",
+      "mp3": "audio/mp3/MPUR_02_source.mp3",
+      "mp3_sha256": "de741e76273b2c59d8269d072cdc9dd1faaec64c664380bacdd6914510c78e72",
+      "duration_s": 71.64532879818594,
+      "sample_rate": 44100,
+      "channels": 1,
+      "original_subtype": "PCM_24"
+    },
+    {
+      "label": "MPUR_02_to_JLEE 转换音频",
+      "role": "converted",
+      "source": "experiments/pitch_following/outputs/nus48e_full/conversion/seed_2026/audio/MPUR_02_to_JLEE/02_05_MPUR_02_to_JLEE.wav",
+      "source_sha256": "3e2669d7b41d22cc7be7d2b32a56bc79776ea727eafeb1bba0fd3ee516c1e34a",
+      "wav": "audio/wav/MPUR_02_to_JLEE_converted.wav",
+      "wav_sha256": "3e2669d7b41d22cc7be7d2b32a56bc79776ea727eafeb1bba0fd3ee516c1e34a",
+      "mp3": "audio/mp3/MPUR_02_to_JLEE_converted.mp3",
+      "mp3_sha256": "e644d0e8be58c97fa70dfe392f54ddd240e94e256614c3d707fb517a32f2a6f1",
+      "duration_s": 71.64517006802721,
+      "sample_rate": 44100,
+      "channels": 1,
+      "original_subtype": "PCM_16"
+    }
+  ]
+}
