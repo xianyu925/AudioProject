@@ -1,0 +1,50 @@
+# Python-generated files and tool caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Downloaded datasets, large pretrained models and runtime results.
+/data/
+/checkpoints/
+/.cache/
+/outputs/
+/demo/.cache/
+/demo/outputs/
+/experiments/**/outputs/
+/accom_separation/samples/raw-infer/
+*.log
+
+# Separator model weights; keep its YAML configuration under version control.
+/accom_separation/ckpt/**/*.ckpt
+/accom_separation/ckpt/**/*.pt
+/accom_separation/ckpt/**/*.pth
+/accom_separation/ckpt/**/*.bin
+/accom_separation/ckpt/**/*.safetensors
+/accom_separation/ckpt/**/*.onnx
+
+# Ad hoc separation inputs. Keep only the original published example.
+/accom_separation/samples/raw/*
+!/accom_separation/samples/raw/All I Want For Christmas Is You01.MP3
+!/accom_separation/samples/raw/put raw wav here
+
+# Local scratch work, editor preferences and machine-specific configuration.
+/work/
+/.vscode/
+/.idea/
+/.agents/
+/.codex/
+/.aws/
+.env
+.env.*
+!.env.example
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Curated demo/assets, docs media and experiment source code stay trackable.
+# Do not add blanket *.wav, *.mp3, *.png, *.pt or experiments/ exclusions.

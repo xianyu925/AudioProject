@@ -162,7 +162,7 @@ def load_models_api(args, device=torch.device("cuda")):
 
 
 @torch.no_grad()
-def run_inference(args, model_bundle, device=torch.device("cuda")):
+def run_inference(args, model_bundle, device=torch.device("cuda"), pitch_shift_callback=None):
 
     dit_config_path = args.config
     config = yaml.safe_load(open(dit_config_path, "r"))
@@ -267,6 +267,9 @@ def run_inference(args, model_bundle, device=torch.device("cuda")):
             forch_pitch_shift = forch_pitch_shift,
         )
         print(f'automatic pitch shift {pitch_shift} semi tones')
+        # 实验脚本可在生成开始前记录实际移调量；默认调用方式保持不变。
+        if pitch_shift_callback is not None:
+            pitch_shift_callback(float(pitch_shift))
 
 
     else:

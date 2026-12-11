@@ -98,6 +98,47 @@ bash my_infer.sh
 ```bash
 python gradio_app.py
 ```
+
+### 4. **Experiment Studio**
+
+```bash
+python demo/app.py --device cuda:1 --port 7861
+```
+
+The local studio includes the curated experiment listening gallery, microphone
+recording, uploaded-audio SVC, extra semitone control, output gain and the trained
+EnergyAdapter. See [demo/README.md](demo/README.md) for setup, remote VSCode access
+and the distinction between output gain and learned energy editing.
+
+## Repository contents and version control
+
+| Category | Files / directories | Policy |
+|---|---|---|
+| SVC implementation | `my_inference.py`, `hf_utils.py`, `mm4.py`, `modules/`, `configs/`, `Remix/`, `utils/` | Keep tracked; modules can be imported even when their optional model branch is inactive. |
+| Applications | `gradio_app.py`, `demo/*.py`, `demo/style.css`, `demo/vendor/`, CLI shell scripts | Keep tracked. The original app retains the separation/mixing workflow; the studio presents the experiments. |
+| Reproducible experiment sources | `experiments/*/*.py`, `*.js`, `*.md`, experiment-local ignore rules | Commit source code and documentation; ignore each experiment's `outputs/` directory. |
+| Published assets | `demo/assets/`, `docs/`, `figs/`, `prompts/`, `experiments/pitch_following/report_figures/` | Keep the selected audio, images, manifests and small demo Adapter needed by the UI and reports. |
+| Upstream features and documentation | `accom_separation/` sources and YAML config, its published sample, `tech_report/`, `LICENSE.txt`, `requirements.txt` | Retain while the original CLI/app and upstream references remain supported. |
+| Local runtime material | `data/`, `checkpoints/`, `.cache/`, `outputs/`, `demo/outputs/`, `experiments/**/outputs/`, separation outputs | Ignore; retain locally as needed. Main pretrained models and full datasets are downloaded separately. |
+| Machine / scratch material | `.vscode/`, `work/`, local environment files | Ignore. |
+| Generated Python bytecode | `__pycache__/`, `*.pyc`, `*.pyo` | Ignore and remove from the Git index if previously tracked. |
+
+Published report media is intentional: the HTML/Markdown references both MP3
+playback copies and original WAV downloads. Removing either requires updating
+the report and its media manifest together. Do not blanket-ignore all audio,
+images or `.pt` files: `demo/assets/energy_adapter.pt` is a small required
+published artifact.
+
+`accom_separation/meta_datas.txt` and `newmeta_datas.txt` currently have no
+references in the shipped code; they are optional upstream metadata rather than
+runtime dependencies. Keep them until a separate source-pruning change decides
+whether to remove or archive them. Model alternatives also use dynamic imports,
+so an unused-looking filename alone is not sufficient evidence for removal.
+
+The authoritative experiment helpers remain in `experiments/`; the two copies in
+`demo/vendor/` are frozen publication snapshots recorded in `SOURCES.json`.
+Update them with `python demo/prepare_assets.py` when updating the published demo.
+
 ---
 
 ## Benchmark Datasets 📚

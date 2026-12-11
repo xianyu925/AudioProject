@@ -1,0 +1,12 @@
+{
+  "pitch_utils.py": {
+    "source": "experiments/pitch_shift/pitch_utils.py",
+    "sha256": "8392953219d09cffcdc841835a13543fc0be1ee2fde72dad741cd27a7d8025e1",
+    "copy": "byte-identical snapshot"
+  },
+  "adapter.py": {
+    "source": "experiments/energy_adapter/adapter.py",
+    "sha256": "db747aaf76f4db9d7decb0082a6eaffb7f89ceeb8cdcb4f4da7e1257e2384a9b",
+    "copy": "byte-identical snapshot"
+  }
+}

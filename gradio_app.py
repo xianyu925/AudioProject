@@ -2,6 +2,13 @@ import os
 import shutil
 import tempfile
 from typing import Optional, Tuple
+
+# Avoid the shared /tmp/gradio cache, which may belong to another user.
+os.environ.setdefault(
+    "GRADIO_TEMP_DIR",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cache", "gradio"),
+)
+
 import gradio as gr
 
 

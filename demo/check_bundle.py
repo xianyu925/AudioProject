@@ -1,0 +1,91 @@
+"""Validate published assets and build the UI in a clean checkout simulation."""
+import ast
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+import numpy as np
+import soundfile as sf
+from demo.audio_tools import digest, SR
+from demo.catalog import ASSETS, Catalog, CATEGORIES, CONTROLS
+
+
+def main():
+    manifest = json.loads((ASSETS/"catalog.json").read_text())
+    for relative,meta in manifest["files"].items():
+        path = ASSETS/relative
+        assert path.resolve().is_relative_to(ASSETS.resolve())
+        assert path.stat().st_size==meta["bytes"] and digest(path)==meta["sha256"],relative
+        if path.suffix==".wav":
+            wave,sr = sf.read(path,dtype="float32")
+            assert sr==SR and np.isfinite(wave).all() and np.any(wave) and np.max(np.abs(wave))<1,relative
+        elif path.suffix==".png":
+            assert path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"),relative
+    for path in (ROOT/"demo").rglob("*.py"):
+        if ".cache" not in path.parts and "outputs" not in path.parts:
+            ast.parse(path.read_text())
+    sources = json.loads((ROOT/"demo/vendor/SOURCES.json").read_text())
+    for name,meta in sources.items():
+        assert digest(ROOT/"demo/vendor"/name)==meta["sha256"]
+    catalog = Catalog()
+    cases = 0
+    for category in CATEGORIES:
+        for _,identifier in catalog.choices(category):
+            cases += 1
+            for control in CONTROLS:
+                item = catalog.get(identifier,control)
+                assert all(Path(p).is_file() for _,p in item["audio"])
+                assert item["figure"] is None or Path(item["figure"]).is_file()
+    assert cases==16
+    # HEAD contains the repository's original tracked files. Overlay only demo,
+    # exactly what the suggested git add command will publish. The user's other
+    # uncommitted files, source datasets, experiments and model caches stay out.
+    with tempfile.TemporaryDirectory(prefix="yingmusic-publish-") as tmp:
+        tmp = Path(tmp)
+        archive = tmp/"repo.tar"
+        checkout = tmp/"checkout"
+        checkout.mkdir()
+        with archive.open("wb") as f:
+            subprocess.run(["git","archive","HEAD"],cwd=ROOT,stdout=f,check=True)
+        subprocess.run(["tar","-xf",str(archive),"-C",str(checkout)],check=True)
+        shutil.copytree(ROOT/"demo",checkout/"demo",dirs_exist_ok=True,
+            ignore=shutil.ignore_patterns(".cache","outputs","__pycache__"))
+        env = dict(os.environ)
+        for key,relative in (("GRADIO_TEMP_DIR","demo/.cache/gradio"),
+                             ("NUMBA_CACHE_DIR","demo/.cache/numba"),
+                             ("HF_HUB_CACHE","checkpoints/hf_cache")):
+            env[key] = str(checkout/relative)
+        script = '''from pathlib import Path
+import torch
+from demo.app import build_app
+from demo.backend import ADAPTER
+from demo.vendor.adapter import EnergyAdapter
+from demo.vendor.pitch_utils import ROOT
+assert ROOT == Path.cwd()
+assert not (ROOT/"experiments/energy_adapter/outputs").exists()
+assert not (ROOT/"experiments/pitch_shift/outputs").exists()
+assert not (ROOT/"data/NUS-48E").exists()
+app,engine,catalog = build_app()
+assert engine.bundle is None
+payload = torch.load(ADAPTER,map_location="cpu",weights_only=True)
+EnergyAdapter(**payload["adapter_args"]).load_state_dict(payload["adapter"])
+assert all(Path(p).is_file() for p in catalog.sources.values())
+assert all(Path(p).is_file() for p in catalog.references.values())
+assert len(app.config["components"]) >= 75
+print("Clean checkout: UI, assets and adapter loading passed; no original experiment data needed.")
+'''
+        subprocess.run([sys.executable,"-B","-c",script],cwd=checkout,env=env,check=True)
+    print(json.dumps({"status":"passed","cases":cases,"asset_files":len(manifest["files"]),
+        "audio":sum(p.endswith(".wav") for p in manifest["files"]),
+        "figures":sum(p.endswith(".png") for p in manifest["files"]),
+        "size_mib":round(sum(f["bytes"] for f in manifest["files"].values())/2**20,2)},indent=2))
+
+
+if __name__=="__main__":
+    main()

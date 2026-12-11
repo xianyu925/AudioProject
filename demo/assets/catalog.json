@@ -1,0 +1,1263 @@
+{
+  "schema": 1,
+  "items": {
+    "JTAN_07_to_ADIZ": {
+      "category": "音高跟随与歌词",
+      "label": "JTAN → ADIZ · 基线示例",
+      "audio": [
+        [
+          "源歌声",
+          "media/5b815fd931ad936b5ca5d24d6078134e052f5ce4c3e3f1968c36a2bd83efce4b.wav"
+        ],
+        [
+          "目标音色参考",
+          "media/7aeb81217f7d77c91e897e149a5926faaf765820dd555d6caa33a707471c6ef4.wav"
+        ],
+        [
+          "转换后歌声",
+          "media/7fd6d4ba5c1f0c6ce5597ffb57d60bd5db364daf50bcafcaf410178bfd630cb6.wav"
+        ]
+      ],
+      "note": "片段起点 1.0 秒。完整录音：Acc@50 90.49%，F0 MAE 22.18 cent，实际自动移调 +12 半音。词级 ASR 转写差异 WER 0.00%；参考是源录音自动转写，未人工核验。",
+      "figure": null
+    },
+    "KENN_12_to_ADIZ": {
+      "category": "音高跟随与歌词",
+      "label": "KENN → ADIZ · 音高低分样例",
+      "audio": [
+        [
+          "源歌声",
+          "media/ac781fa82b9421157952c7e573f905501c7f26970e4e212c4c48a8ab0f6d1204.wav"
+        ],
+        [
+          "目标音色参考",
+          "media/7aeb81217f7d77c91e897e149a5926faaf765820dd555d6caa33a707471c6ef4.wav"
+        ],
+        [
+          "转换后歌声",
+          "media/15dbb3c360a66641c35bb61fdbf11f992ea88a216b848f3a148c869c5cc11617.wav"
+        ]
+      ],
+      "note": "片段起点 8.0 秒。完整录音：Acc@50 88.37%，F0 MAE 21.27 cent，实际自动移调 +12 半音。词级 ASR 转写差异 WER 3.33%；参考是源录音自动转写，未人工核验。",
+      "figure": "media/0dc055d1837bda717c34f66e0b6c71a09edb1750d7ba001d6133632d35fce6e0.png"
+    },
+    "MPUR_14_to_ADIZ": {
+      "category": "音高跟随与歌词",
+      "label": "MPUR → ADIZ · 音高误差较大",
+      "audio": [
+        [
+          "源歌声",
+          "media/39ec7a8177368cf47759d4f0412326e3297ff1aa0cf2abbb5a5512829ded33ec.wav"
+        ],
+        [
+          "目标音色参考",
+          "media/7aeb81217f7d77c91e897e149a5926faaf765820dd555d6caa33a707471c6ef4.wav"
+        ],
+        [
+          "转换后歌声",
+          "media/60733f6ff582a1f65526c0aededb4839d4f106621c7e05e979d5cfbf88f8081c.wav"
+        ]
+      ],
+      "note": "片段起点 125.0 秒。完整录音：Acc@50 88.91%，F0 MAE 23.31 cent，实际自动移调 +0 半音。词级 ASR 转写差异 WER 2.88%；参考是源录音自动转写，未人工核验。",
+      "figure": null
+    },
+    "MPUR_02_to_JLEE": {
+      "category": "音高跟随与歌词",
+      "label": "MPUR → JLEE · 词级转写差异较大",
+      "audio": [
+        [
+          "源歌声",
+          "media/f3bdecfa94e0f3d3cd20afdde6644bcbf71984ea3a070d8502c590f0dae0dcd8.wav"
+        ],
+        [
+          "目标音色参考",
+          "media/2c7806565957dca08f94875ada4e4266b0207ab35becde3e9e39bae1947a055d.wav"
+        ],
+        [
+          "转换后歌声",
+          "media/4d52fd768da47fcee955dca5e3365da10e65cf68c4dc77c3755e3cd179f3916f.wav"
+        ]
+      ],
+      "note": "片段起点 3.5 秒。完整录音：Acc@50 95.19%，F0 MAE 13.22 cent，实际自动移调 +0 半音。词级 ASR 转写差异 WER 14.71%；参考是源录音自动转写，未人工核验。",
+      "figure": null
+    },
+    "29e489be086576ec12e2": {
+      "category": "EnergyAdapter",
+      "label": "M4Singer 中位数样例",
+      "note": "",
+      "figure": null
+    },
+    "29e489be086576ec12e2/quieter": {
+      "audio": [
+        [
+          "源歌声",
+          "media/f9fa2736006ec928673afc3b7017c978d4367f4fbeaa73c4b75b28563537764e.wav"
+        ],
+        [
+          "目标参考",
+          "media/58031515e3a1fe73f98fc881fabdde474aa1818628b98f477e9edcacb7602f57.wav"
+        ],
+        [
+          "原模型转换",
+          "media/9a7d341c1b7c2223c6402eadc40bf11c088948aa9a5f63833a0969cf8513aeed.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/ca9ca8a5b58892ae51a5d113389b55696ccb6c28f5462065439ccd31ad32a7fb.wav"
+        ],
+        [
+          "直接增益",
+          "media/cdaaa1c8869319ed6f25d2d5f7164888fe585a8011b82f1e75c093053267347e.wav"
+        ]
+      ]
+    },
+    "29e489be086576ec12e2/louder": {
+      "audio": [
+        [
+          "源歌声",
+          "media/45351c3633adbefc027c6351438c5805ea3e9a91be4bdf808f7255c2796765b3.wav"
+        ],
+        [
+          "目标参考",
+          "media/250b3c58a065faaeba748fad29b741ffb563335105499eca026771c9ea1e7c5c.wav"
+        ],
+        [
+          "原模型转换",
+          "media/909945e34551e87dd9ae6e8e880a54a87dbd74b0160a8700a4d45ca1869cba43.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/84f4f5889812b7d0ca0315d58aaa12f96a6cc47bf7b66ac13af6e92e1c0189e2.wav"
+        ],
+        [
+          "直接增益",
+          "media/c755fbf1764a95796f501f0298c882da59e045a619fba1ce09723d813d59fd83.wav"
+        ]
+      ]
+    },
+    "29e489be086576ec12e2/crescendo": {
+      "audio": [
+        [
+          "源歌声",
+          "media/1024900782c8a66b6a68b05af595a10da032ecdb1a08d960678f34a1ce7df0a4.wav"
+        ],
+        [
+          "目标参考",
+          "media/a80ae633887a846565fe5d5ec7d7e29478e87880bbe278e7591d84790f07c929.wav"
+        ],
+        [
+          "原模型转换",
+          "media/e4ba5744926c96b9ab0a9fa43f7efb617a09ea10bf5a7af19a51a08f43ab5169.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/e72c35da1152f04c7f303becced281612e921291e15b1b9300c9d418b1911ebe.wav"
+        ],
+        [
+          "直接增益",
+          "media/98f9388dded2ed39db4c4f8f6d5956f516a412e48bd2c817a7f8be3ab4de42bf.wav"
+        ]
+      ]
+    },
+    "29e489be086576ec12e2/contrast": {
+      "audio": [
+        [
+          "源歌声",
+          "media/79168cfb9f4d5295e58acec8f8b59cf70f22064aed1c9aea733461bca48e2ea7.wav"
+        ],
+        [
+          "目标参考",
+          "media/fbc04a8dc34746cbf1bb69a605e9c204a1eb3403187825f86a7cb717108ecbc5.wav"
+        ],
+        [
+          "原模型转换",
+          "media/3b8b3947cbaeb2b70f00b61b054e0a4b8dd55dff2d4fd69717f83436b0ff5f3a.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/46d7ff4cad5b1bed09ee1f7b9f33ae916cfc5a76ff31d9aeac0026232d17ff47.wav"
+        ],
+        [
+          "直接增益",
+          "media/b3fe075604108536953df925577b9b1e7d667afa3de44c1fdabdba706b5500a0.wav"
+        ]
+      ]
+    },
+    "nus_PMAR_05_to_JLEE": {
+      "category": "EnergyAdapter",
+      "label": "NUS-48E 中位数样例",
+      "note": "",
+      "figure": null
+    },
+    "nus_PMAR_05_to_JLEE/quieter": {
+      "audio": [
+        [
+          "源歌声",
+          "media/422a88b61acbfa3fd839dc018dbad94e4322895d93c3a233bd95b5c8f97de7a6.wav"
+        ],
+        [
+          "目标参考",
+          "media/686ff407ca4c0046b6f49286a7d0aac172e33b912d5a621a8dee6cd6a1952e39.wav"
+        ],
+        [
+          "原模型转换",
+          "media/5dffed2057b9a3efad90d095932e439e4d707235c9d32f2da7712c59631b7268.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/df6adc522b15d6f99e0318328e3d100488729a5b92ffc54c3b5a426db75e207a.wav"
+        ],
+        [
+          "直接增益",
+          "media/86351ae46e0a78d288f726014ab3cf06fbb04940690475df346ca691e1fe52c2.wav"
+        ]
+      ]
+    },
+    "nus_PMAR_05_to_JLEE/louder": {
+      "audio": [
+        [
+          "源歌声",
+          "media/f9ba1a585577f9d42089e30018ba14808ad20bf8293bc68d0b79fac2350e0665.wav"
+        ],
+        [
+          "目标参考",
+          "media/cdf224ad8939c4d625232e55134901cb581ebe7f4eb6b14f99d5f636b0772f56.wav"
+        ],
+        [
+          "原模型转换",
+          "media/eb7284ed4e147ce79b43e0fe4e4ca81f9f794a43b411d8914d62e5c5baa08bd1.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/d8a27471cf7163d34ccdb97dc134206510a72e31878d4080acb1135f2b5c860e.wav"
+        ],
+        [
+          "直接增益",
+          "media/7f909937bb70797cd440e69c6bb7b5fcb2137c239f62b58d7ecd29e31650e72e.wav"
+        ]
+      ]
+    },
+    "nus_PMAR_05_to_JLEE/crescendo": {
+      "audio": [
+        [
+          "源歌声",
+          "media/b09dbdeb99c1a189daa414593b3c71dda616f3befbf36b62fb5dbb93881d1b3a.wav"
+        ],
+        [
+          "目标参考",
+          "media/297222de249f8be15098a7850e6e4b9d456db70a6f4263e3d75d4fb860a6fb24.wav"
+        ],
+        [
+          "原模型转换",
+          "media/69616536e62e36b2cf50039c3697504bb59f36acc4efc4de603a5f548f0f9408.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/d1ec25b1d91bcd024ac9170791f9101b9429bc24eec738f6c7aedb59e4c9d84f.wav"
+        ],
+        [
+          "直接增益",
+          "media/a2970cbce726da4e3722ea5ecd1392fbeb999be7989cc47ed7ef040e74d9efb1.wav"
+        ]
+      ]
+    },
+    "nus_PMAR_05_to_JLEE/contrast": {
+      "audio": [
+        [
+          "源歌声",
+          "media/ef743ad36b7cd9a92c4518e121c0af52f40d8b593fa1fb9a5e520cd93ffd8fba.wav"
+        ],
+        [
+          "目标参考",
+          "media/248f655c4dbc9dcdd03319e88df7890139785e427f60552c8459571d59f17771.wav"
+        ],
+        [
+          "原模型转换",
+          "media/11e77bb5a1068f89d880d3bfec5561714ebbf237325cb38eaf420e0137d3d9d4.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/0cd7b0f85c63d08e75ac41532e76a225ecbecc2e1e2228c91c1a9692e3c84936.wav"
+        ],
+        [
+          "直接增益",
+          "media/23f7b8ff7efe366633a4dd4e99f7fe2912a1255b531f3150b5ca6c7b5f964429.wav"
+        ]
+      ]
+    },
+    "nus_NJAT_07_to_ADIZ": {
+      "category": "EnergyAdapter",
+      "label": "NUS-48E 能量误差最大样例",
+      "note": "",
+      "figure": null
+    },
+    "nus_NJAT_07_to_ADIZ/quieter": {
+      "audio": [
+        [
+          "源歌声",
+          "media/04bc04363fed7adc23fc04e9f0b8809c154bd53191702b9dc1fc98d970dce868.wav"
+        ],
+        [
+          "目标参考",
+          "media/73448f0545fd123c08c170b8de2f06fa7edeb6b51ace338760ffb0e20866ad4b.wav"
+        ],
+        [
+          "原模型转换",
+          "media/01df20b6cbbe26888543e6150951020d11e7895ffe93740147040fb15e87c4b0.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/8388e6c27410d990ec78c070162a15cf0eaf3e405e455e0902ef066f8a28adea.wav"
+        ],
+        [
+          "直接增益",
+          "media/1974556bfabef04406d1219d098c3f3a3d16ff4be9ac557f87a1692b3f2ea40d.wav"
+        ]
+      ]
+    },
+    "nus_NJAT_07_to_ADIZ/louder": {
+      "audio": [
+        [
+          "源歌声",
+          "media/2a477a5575f9e9c5971dec75eb92581d9e052c9cfd3fb105be3e2735178d2f95.wav"
+        ],
+        [
+          "目标参考",
+          "media/82b1cfbf2e5cc31fd41dd701e85cbcdf104e4c6500052efc019e850826240dba.wav"
+        ],
+        [
+          "原模型转换",
+          "media/d52c5213df4ecc06cbf460798d70ff74d6c0e39134fd0f6d5a6363586a689a40.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/9d25284aa99cc34f255538f4b95e5d367bd68e7f12dfec29c682b6a3e14c132a.wav"
+        ],
+        [
+          "直接增益",
+          "media/fa40d54c0f80eca85e179ed925aceeecb76ad7c15f844055ed66318e12116c8d.wav"
+        ]
+      ]
+    },
+    "nus_NJAT_07_to_ADIZ/crescendo": {
+      "audio": [
+        [
+          "源歌声",
+          "media/04bc04363fed7adc23fc04e9f0b8809c154bd53191702b9dc1fc98d970dce868.wav"
+        ],
+        [
+          "目标参考",
+          "media/73448f0545fd123c08c170b8de2f06fa7edeb6b51ace338760ffb0e20866ad4b.wav"
+        ],
+        [
+          "原模型转换",
+          "media/01df20b6cbbe26888543e6150951020d11e7895ffe93740147040fb15e87c4b0.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/cf13e53fb82e5b9b402709ac15d2c2234e31b4a3c6254492ce4dd6fea59936bc.wav"
+        ],
+        [
+          "直接增益",
+          "media/0386bdc52be64a112058912660859925761e11647ee7383093723563bf173894.wav"
+        ]
+      ]
+    },
+    "nus_NJAT_07_to_ADIZ/contrast": {
+      "audio": [
+        [
+          "源歌声",
+          "media/04bc04363fed7adc23fc04e9f0b8809c154bd53191702b9dc1fc98d970dce868.wav"
+        ],
+        [
+          "目标参考",
+          "media/73448f0545fd123c08c170b8de2f06fa7edeb6b51ace338760ffb0e20866ad4b.wav"
+        ],
+        [
+          "原模型转换",
+          "media/01df20b6cbbe26888543e6150951020d11e7895ffe93740147040fb15e87c4b0.wav"
+        ],
+        [
+          "EnergyAdapter",
+          "media/1e87ac83a2c9c6248e9f1c38302eed6314c58dffd29f59d818623d26f0bc4201.wav"
+        ],
+        [
+          "直接增益",
+          "media/981b59308d76de54648d63e080cd81547dcabb67c60544ecb46f91a7c25000dc.wav"
+        ]
+      ]
+    },
+    "nus_KENN_04_to_JLEE": {
+      "category": "小幅移调",
+      "label": "KENN_04_to_JLEE",
+      "audio": [
+        [
+          "源歌声",
+          "media/140e8d12f29a794acd6523642ef009722a8e0b94afc44cb33e77bc5210406fcf.wav"
+        ],
+        [
+          "目标参考",
+          "media/686ff407ca4c0046b6f49286a7d0aac172e33b912d5a621a8dee6cd6a1952e39.wav"
+        ],
+        [
+          "基准：额外 +0",
+          "media/3ab059b5274cb2fcdb2ea0d159ceb535720dd762dd3f15905fc035e9a25f3021.wav"
+        ],
+        [
+          "额外 −2 半音",
+          "media/d3bb29a97dc3e0ca30d9e8302beaab2ccfaae6dc60debc02d08d02d993c9e35b.wav"
+        ],
+        [
+          "额外 −1 半音",
+          "media/8976bb156c241ebe2a5493657a93c9643d56c12bc5764357627f95a23ed51f89.wav"
+        ],
+        [
+          "额外 +1 半音",
+          "media/63b126e29cd1ed15395d573d34ad4d321923816c165eab6c4ba544350c489f1a.wav"
+        ],
+        [
+          "额外 +2 半音",
+          "media/5613a4ff34217e1a1a9540fb5fe093f2fa5c30e3282464eb1486ef076a68417d.wav"
+        ]
+      ],
+      "note": "本例基准自动移调 +12 半音。所有额外移调均相对转换后基准；额外 +0 与源音频可能相差一个八度。",
+      "figure": "media/9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928.png"
+    },
+    "nus_JTAN_07_to_JLEE": {
+      "category": "小幅移调",
+      "label": "JTAN_07_to_JLEE",
+      "audio": [
+        [
+          "源歌声",
+          "media/b7e25bafadd5fd15e6e58c47610fa049c7777f1bc43cb88a83b28a5989745494.wav"
+        ],
+        [
+          "目标参考",
+          "media/686ff407ca4c0046b6f49286a7d0aac172e33b912d5a621a8dee6cd6a1952e39.wav"
+        ],
+        [
+          "基准：额外 +0",
+          "media/2f33ba266172584115fb661d68f2b1495d22d0d8b574e1316a2dbb169cf8c77a.wav"
+        ],
+        [
+          "额外 −2 半音",
+          "media/98b46e31b72c7405db88259be2ab42a64b2db343dd93bd0d57a1572c4240f18f.wav"
+        ],
+        [
+          "额外 −1 半音",
+          "media/973c3579e7665159290210610a79f33ba8bc97d5f7bd1153de796525a9a03d79.wav"
+        ],
+        [
+          "额外 +1 半音",
+          "media/70c3571bc2536b1a16c4eecc8051fcd905c0174735d67701a1b1da1d1ba5614f.wav"
+        ],
+        [
+          "额外 +2 半音",
+          "media/65b959dc17c18f7617e8a0f754f5569110885b8ae2c4292b92f249e14850864f.wav"
+        ]
+      ],
+      "note": "本例基准自动移调 +12 半音。所有额外移调均相对转换后基准；额外 +0 与源音频可能相差一个八度。",
+      "figure": "media/9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928.png"
+    },
+    "nus_MPUR_02_to_ADIZ": {
+      "category": "小幅移调",
+      "label": "MPUR_02_to_ADIZ",
+      "audio": [
+        [
+          "源歌声",
+          "media/798a7431a676ab112acd38b60695114d5f1de048180d5be27bbfac3842ed46a1.wav"
+        ],
+        [
+          "目标参考",
+          "media/73448f0545fd123c08c170b8de2f06fa7edeb6b51ace338760ffb0e20866ad4b.wav"
+        ],
+        [
+          "基准：额外 +0",
+          "media/63df5beba9447cbbb06421e2420cc8a75627ffd264fcb9e05b804989e6dda8f1.wav"
+        ],
+        [
+          "额外 −2 半音",
+          "media/454dd938fcf4a33aa8f40b2b242782640e62d8fda1de10d4ca21116584c7dc3d.wav"
+        ],
+        [
+          "额外 −1 半音",
+          "media/f83f5e58b5937c31df494baa85a984e8d610e30e6c35ff87caf28be3be65f243.wav"
+        ],
+        [
+          "额外 +1 半音",
+          "media/7b1fc30f72bac5f37e194892083a4e7898d629280f56a0e1b7ad1e54d9e812ea.wav"
+        ],
+        [
+          "额外 +2 半音",
+          "media/559793f61373647357764392f7f76a47ba83e6d84cd059caff5af57cdf907802.wav"
+        ]
+      ],
+      "note": "本例基准自动移调 +0 半音。所有额外移调均相对转换后基准；额外 +0 与源音频可能相差一个八度。",
+      "figure": "media/9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928.png"
+    },
+    "Bass-1_lower": {
+      "category": "男声升八度",
+      "label": "Bass-1_lower",
+      "audio": [
+        [
+          "原始男声",
+          "media/0dcfbdcb7cb3e2513647383487ad07bb28369c18ee80ae46bf5674f393e7a903.wav"
+        ],
+        [
+          "同一男声参考",
+          "media/5b2937d570f1484210e6f558e24bc6ff95bf495b2ad58ab0f8e7e69dcc2008f9.wav"
+        ],
+        [
+          "转换基准 +0",
+          "media/b06d1724a86b807dc6fb2fcb00719f0994b2a99128082323772931be2c69b151.wav"
+        ],
+        [
+          "额外 +6 半音",
+          "media/e08c5fa980dc0a0e5d2f1d3b9f4bdc2d4416e9f78e91c61be6ea928d8d7d7e0b.wav"
+        ],
+        [
+          "额外 +12：升八度",
+          "media/b9c07b2c7d9244bece78eb9c1036703cbed6820159e7e0fcade11968931e9391.wav"
+        ],
+        [
+          "+12：固定动态残差对照",
+          "media/db8ca69a094f14039f00b60d3e93d5d21828f07f908ed42706305d8b6990557d.wav"
+        ]
+      ],
+      "note": "这些试听音频已对齐响度。比较轻薄感、气息感、换人感和失真；尚无人工假声标签，音高翻倍本身不能判定假声。",
+      "figure": "media/c436bba8b0e95f4c27bd643faacdcb4224bcf346963a105ff44b59b1a3d9b102.png"
+    },
+    "Bass-1_higher": {
+      "category": "男声升八度",
+      "label": "Bass-1_higher",
+      "audio": [
+        [
+          "原始男声",
+          "media/6a809684101931ee6060d68444d2619efc94b91b6f74aa9c406180bb43e58004.wav"
+        ],
+        [
+          "同一男声参考",
+          "media/d5265d8c90a07517bd265128570d48499e65cdc679e03773bf200d4cff30a42e.wav"
+        ],
+        [
+          "转换基准 +0",
+          "media/1b6ed31c89de8b7eca701aac6cc0d12a4e0b623d45c404e4f1d984b6d4d3ca65.wav"
+        ],
+        [
+          "额外 +6 半音",
+          "media/bb540b61263aa883ee603bd680d05a228b46a959b417e2bd9ec1cbdd3eafae79.wav"
+        ],
+        [
+          "额外 +12：升八度",
+          "media/0de583752899cb00cf72c9f029e9bc1232034ed48cb967167197b24640577adf.wav"
+        ],
+        [
+          "+12：固定动态残差对照",
+          "media/f1e8851965c81f1279c6832300b90cd8907d524fc0eff82d73ea39ce958ca85d.wav"
+        ]
+      ],
+      "note": "这些试听音频已对齐响度。比较轻薄感、气息感、换人感和失真；尚无人工假声标签，音高翻倍本身不能判定假声。",
+      "figure": "media/c6d9522e8293f75b7781f408eb92b4e181245780b9b26610ab35a38feeb167cf.png"
+    },
+    "Tenor-1_lower": {
+      "category": "男声升八度",
+      "label": "Tenor-1_lower",
+      "audio": [
+        [
+          "原始男声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "同一男声参考",
+          "media/04ee75fcf1b67da27235693e47702581cc95bafc8ec2eaa209c13a991af86075.wav"
+        ],
+        [
+          "转换基准 +0",
+          "media/eb61c9dc172528cb0b4dc4fdc57c04849d211131b7d46b9dc969b0faa6823e1b.wav"
+        ],
+        [
+          "额外 +6 半音",
+          "media/0815ca4a45553bc7458f0af7e189e5584cac32e5a4a330ed525bae872eb2d0e8.wav"
+        ],
+        [
+          "额外 +12：升八度",
+          "media/a7d1ea437379fedf65f65ec25de0de23c08b2335f08221f4b9213d2998c15831.wav"
+        ],
+        [
+          "+12：固定动态残差对照",
+          "media/caec22c0cb0c4992afb78b30a56b3d79d79cdddb5fb924e7d1ce49aa09f915de.wav"
+        ]
+      ],
+      "note": "这些试听音频已对齐响度。比较轻薄感、气息感、换人感和失真；尚无人工假声标签，音高翻倍本身不能判定假声。",
+      "figure": "media/bfca8189af92e03d9297ea5b14163a6ee1438a95069362752b3deda275384c72.png"
+    },
+    "Tenor-1_higher": {
+      "category": "男声升八度",
+      "label": "Tenor-1_higher",
+      "audio": [
+        [
+          "原始男声",
+          "media/3a4fca480b35da2ec08e652d9248a83f651fbce7f94328e019a3b91a51e639b7.wav"
+        ],
+        [
+          "同一男声参考",
+          "media/04ee75fcf1b67da27235693e47702581cc95bafc8ec2eaa209c13a991af86075.wav"
+        ],
+        [
+          "转换基准 +0",
+          "media/d263a8df56bae45c02ee6a89c211970723f12502fd7534de2bdd0e3f602404f3.wav"
+        ],
+        [
+          "额外 +6 半音",
+          "media/846d8493ea77573db6894a7d03548127712ce7acd0e3a761dd985f9126bdb54b.wav"
+        ],
+        [
+          "额外 +12：升八度",
+          "media/122aad7527d76a1dbcb1ef6854125f6ead9eee77bd184265120a37fe96fbdc35.wav"
+        ],
+        [
+          "+12：固定动态残差对照",
+          "media/3f46da67cefb30de4f814841845dd32d4415ed7765c98e0df58b413ef5a76cf8.wav"
+        ]
+      ],
+      "note": "这些试听音频已对齐响度。比较轻薄感、气息感、换人感和失真；尚无人工假声标签，音高翻倍本身不能判定假声。",
+      "figure": "media/9f10645716665f49a087bc56bf28553dbbf1d3702d311e101e70c4d8dae283bb.png"
+    },
+    "Tenor-2_lower": {
+      "category": "男声升八度",
+      "label": "Tenor-2_lower",
+      "audio": [
+        [
+          "原始男声",
+          "media/35bea9719aedfc1355c71970bf8a495c337debf2c150ef4d417ab9d9915d3b49.wav"
+        ],
+        [
+          "同一男声参考",
+          "media/f577bb5ab918a62183ec328103844937adca271adf5cdc523d8e214555b8cfee.wav"
+        ],
+        [
+          "转换基准 +0",
+          "media/284af837465209388ad07f730c4ca29cc21365b7adb6f0a68ac7d09cef743db9.wav"
+        ],
+        [
+          "额外 +6 半音",
+          "media/214075eaa1af0361abff446e063db8cdcb7f3f63f531f0cce64151cdb8a2697d.wav"
+        ],
+        [
+          "额外 +12：升八度",
+          "media/987e94f25d9d4cb37bec40480359bc63e793c2b36b5d7db73e1c2f85ae125e7c.wav"
+        ],
+        [
+          "+12：固定动态残差对照",
+          "media/ad82d55ff219324a0be6b57f688bc969d0f52f0b2820fd20d5b3fe4be5901cf9.wav"
+        ]
+      ],
+      "note": "这些试听音频已对齐响度。比较轻薄感、气息感、换人感和失真；尚无人工假声标签，音高翻倍本身不能判定假声。",
+      "figure": "media/18dc58f8cb94b0af2cdc4005f91003f5720ee9341031e53e816c5297777f6a34.png"
+    },
+    "Tenor-2_higher": {
+      "category": "男声升八度",
+      "label": "Tenor-2_higher",
+      "audio": [
+        [
+          "原始男声",
+          "media/085ec3b7dbecdafd235b1a3154ac7813b42115af378e4c1fc91f294f40f3f24d.wav"
+        ],
+        [
+          "同一男声参考",
+          "media/5cc0ec6d306e26af75d00c9a3ac0c61315c3b2423503479d0bae5b36e5a4d34c.wav"
+        ],
+        [
+          "转换基准 +0",
+          "media/00429763d44c5d3db80cfcb2f8024006c0b61544bbe608bc303682a854a6ea36.wav"
+        ],
+        [
+          "额外 +6 半音",
+          "media/7787220e26d1ebc4f100edc98e47929a44b5d7b3a66c9322268a575c69d6b462.wav"
+        ],
+        [
+          "额外 +12：升八度",
+          "media/fae9f47aa6cc3b0f8ca2e8eb8ffd58c189a81b8a0f5f28d71f6d007190b40d44.wav"
+        ],
+        [
+          "+12：固定动态残差对照",
+          "media/b89dc6a2aea481a4965d7add331b3594e733d36eb2d14a9aa0e0156df20e06c6.wav"
+        ]
+      ],
+      "note": "这些试听音频已对齐响度。比较轻薄感、气息感、换人感和失真；尚无人工假声标签，音高翻倍本身不能判定假声。 Tenor-2_higher 的 RMVPE 与 pYIN 均提示较多帧未跟随目标。",
+      "figure": "media/b66ee05fd26ba742f0ec8b51cbe49ec2d8090b60fcba3552c7cc8a7e5721fec2.png"
+    }
+  },
+  "sources": {
+    "英文清唱 · JTAN": "media/b7e25bafadd5fd15e6e58c47610fa049c7777f1bc43cb88a83b28a5989745494.wav",
+    "男低音 · Bass-1": "media/f2ccf1b274c40e370fcbb7ad5613c940d12f4e557d6cc3ce11f129de710c2fee.wav",
+    "男高音 · Tenor-1": "media/1c3ee2983b9d8c9b430e941dd07f4e52f3986302534a96346c3daab705ee3fdb.wav"
+  },
+  "references": {
+    "ADIZ · 英文清唱": "media/73448f0545fd123c08c170b8de2f06fa7edeb6b51ace338760ffb0e20866ad4b.wav",
+    "JLEE · 英文清唱": "media/686ff407ca4c0046b6f49286a7d0aac172e33b912d5a621a8dee6cd6a1952e39.wav",
+    "Bass-1 · 男低音": "media/0ee8de231295529468a11448b3ad31301d674cd9777a9ace31183ffaa1e6cd4c.wav",
+    "Tenor-1 · 男高音": "media/31ff80da1354d88ab1382aa2d13fd5e0346a96829150c84080c5d10c982d7518.wav",
+    "项目示例 · syz": "media/5bd7987a567e38685fb9503b52d9b6d7751a82d1d173084a9191f6933d80be92.wav",
+    "项目示例 · tp": "media/ef917ff3fc74af6b3139ce4e401863d37f2b80971a63a3ca28a11a8ccacb5147.wav"
+  },
+  "energy_examples": [
+    "29e489be086576ec12e2",
+    "nus_PMAR_05_to_JLEE",
+    "nus_NJAT_07_to_ADIZ"
+  ],
+  "overview": {
+    "acc50": 93.79984268889345,
+    "f0_mae": 16.171701659823775,
+    "wer": 3.024622700897723,
+    "energy_m4": 2.0478121424093843,
+    "energy_nus": 3.1904375843703745,
+    "octave_shift": 11.942225816765244,
+    "octave_acc50": 79.47107368368803
+  },
+  "figures": {
+    "energy_response": "media/b871593dd445fd23d422136f881b0ac74dcb52229e0cd2e6b96616a866fada72.png",
+    "energy_error": "media/86ab51f2a2b821deab7691d788c5eef249a3597fe6cc73fb96e9a96871bc3777.png",
+    "pitch_response": "media/9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928.png"
+  },
+  "adapter": "energy_adapter.pt",
+  "files": {
+    "media/5b815fd931ad936b5ca5d24d6078134e052f5ce4c3e3f1968c36a2bd83efce4b.wav": {
+      "sha256": "5b815fd931ad936b5ca5d24d6078134e052f5ce4c3e3f1968c36a2bd83efce4b",
+      "bytes": 1587644
+    },
+    "media/7aeb81217f7d77c91e897e149a5926faaf765820dd555d6caa33a707471c6ef4.wav": {
+      "sha256": "7aeb81217f7d77c91e897e149a5926faaf765820dd555d6caa33a707471c6ef4",
+      "bytes": 441044
+    },
+    "media/7fd6d4ba5c1f0c6ce5597ffb57d60bd5db364daf50bcafcaf410178bfd630cb6.wav": {
+      "sha256": "7fd6d4ba5c1f0c6ce5597ffb57d60bd5db364daf50bcafcaf410178bfd630cb6",
+      "bytes": 1587644
+    },
+    "media/ac781fa82b9421157952c7e573f905501c7f26970e4e212c4c48a8ab0f6d1204.wav": {
+      "sha256": "ac781fa82b9421157952c7e573f905501c7f26970e4e212c4c48a8ab0f6d1204",
+      "bytes": 1587644
+    },
+    "media/15dbb3c360a66641c35bb61fdbf11f992ea88a216b848f3a148c869c5cc11617.wav": {
+      "sha256": "15dbb3c360a66641c35bb61fdbf11f992ea88a216b848f3a148c869c5cc11617",
+      "bytes": 1587644
+    },
+    "media/0dc055d1837bda717c34f66e0b6c71a09edb1750d7ba001d6133632d35fce6e0.png": {
+      "sha256": "0dc055d1837bda717c34f66e0b6c71a09edb1750d7ba001d6133632d35fce6e0",
+      "bytes": 303278
+    },
+    "media/39ec7a8177368cf47759d4f0412326e3297ff1aa0cf2abbb5a5512829ded33ec.wav": {
+      "sha256": "39ec7a8177368cf47759d4f0412326e3297ff1aa0cf2abbb5a5512829ded33ec",
+      "bytes": 1587644
+    },
+    "media/60733f6ff582a1f65526c0aededb4839d4f106621c7e05e979d5cfbf88f8081c.wav": {
+      "sha256": "60733f6ff582a1f65526c0aededb4839d4f106621c7e05e979d5cfbf88f8081c",
+      "bytes": 1587644
+    },
+    "media/f3bdecfa94e0f3d3cd20afdde6644bcbf71984ea3a070d8502c590f0dae0dcd8.wav": {
+      "sha256": "f3bdecfa94e0f3d3cd20afdde6644bcbf71984ea3a070d8502c590f0dae0dcd8",
+      "bytes": 1587644
+    },
+    "media/2c7806565957dca08f94875ada4e4266b0207ab35becde3e9e39bae1947a055d.wav": {
+      "sha256": "2c7806565957dca08f94875ada4e4266b0207ab35becde3e9e39bae1947a055d",
+      "bytes": 441044
+    },
+    "media/4d52fd768da47fcee955dca5e3365da10e65cf68c4dc77c3755e3cd179f3916f.wav": {
+      "sha256": "4d52fd768da47fcee955dca5e3365da10e65cf68c4dc77c3755e3cd179f3916f",
+      "bytes": 1587644
+    },
+    "media/f9fa2736006ec928673afc3b7017c978d4367f4fbeaa73c4b75b28563537764e.wav": {
+      "sha256": "f9fa2736006ec928673afc3b7017c978d4367f4fbeaa73c4b75b28563537764e",
+      "bytes": 288812
+    },
+    "media/58031515e3a1fe73f98fc881fabdde474aa1818628b98f477e9edcacb7602f57.wav": {
+      "sha256": "58031515e3a1fe73f98fc881fabdde474aa1818628b98f477e9edcacb7602f57",
+      "bytes": 131990
+    },
+    "media/9a7d341c1b7c2223c6402eadc40bf11c088948aa9a5f63833a0969cf8513aeed.wav": {
+      "sha256": "9a7d341c1b7c2223c6402eadc40bf11c088948aa9a5f63833a0969cf8513aeed",
+      "bytes": 288812
+    },
+    "media/ca9ca8a5b58892ae51a5d113389b55696ccb6c28f5462065439ccd31ad32a7fb.wav": {
+      "sha256": "ca9ca8a5b58892ae51a5d113389b55696ccb6c28f5462065439ccd31ad32a7fb",
+      "bytes": 288812
+    },
+    "media/cdaaa1c8869319ed6f25d2d5f7164888fe585a8011b82f1e75c093053267347e.wav": {
+      "sha256": "cdaaa1c8869319ed6f25d2d5f7164888fe585a8011b82f1e75c093053267347e",
+      "bytes": 288812
+    },
+    "media/45351c3633adbefc027c6351438c5805ea3e9a91be4bdf808f7255c2796765b3.wav": {
+      "sha256": "45351c3633adbefc027c6351438c5805ea3e9a91be4bdf808f7255c2796765b3",
+      "bytes": 288812
+    },
+    "media/250b3c58a065faaeba748fad29b741ffb563335105499eca026771c9ea1e7c5c.wav": {
+      "sha256": "250b3c58a065faaeba748fad29b741ffb563335105499eca026771c9ea1e7c5c",
+      "bytes": 131990
+    },
+    "media/909945e34551e87dd9ae6e8e880a54a87dbd74b0160a8700a4d45ca1869cba43.wav": {
+      "sha256": "909945e34551e87dd9ae6e8e880a54a87dbd74b0160a8700a4d45ca1869cba43",
+      "bytes": 288812
+    },
+    "media/84f4f5889812b7d0ca0315d58aaa12f96a6cc47bf7b66ac13af6e92e1c0189e2.wav": {
+      "sha256": "84f4f5889812b7d0ca0315d58aaa12f96a6cc47bf7b66ac13af6e92e1c0189e2",
+      "bytes": 288812
+    },
+    "media/c755fbf1764a95796f501f0298c882da59e045a619fba1ce09723d813d59fd83.wav": {
+      "sha256": "c755fbf1764a95796f501f0298c882da59e045a619fba1ce09723d813d59fd83",
+      "bytes": 288812
+    },
+    "media/1024900782c8a66b6a68b05af595a10da032ecdb1a08d960678f34a1ce7df0a4.wav": {
+      "sha256": "1024900782c8a66b6a68b05af595a10da032ecdb1a08d960678f34a1ce7df0a4",
+      "bytes": 288812
+    },
+    "media/a80ae633887a846565fe5d5ec7d7e29478e87880bbe278e7591d84790f07c929.wav": {
+      "sha256": "a80ae633887a846565fe5d5ec7d7e29478e87880bbe278e7591d84790f07c929",
+      "bytes": 131990
+    },
+    "media/e4ba5744926c96b9ab0a9fa43f7efb617a09ea10bf5a7af19a51a08f43ab5169.wav": {
+      "sha256": "e4ba5744926c96b9ab0a9fa43f7efb617a09ea10bf5a7af19a51a08f43ab5169",
+      "bytes": 288812
+    },
+    "media/e72c35da1152f04c7f303becced281612e921291e15b1b9300c9d418b1911ebe.wav": {
+      "sha256": "e72c35da1152f04c7f303becced281612e921291e15b1b9300c9d418b1911ebe",
+      "bytes": 288812
+    },
+    "media/98f9388dded2ed39db4c4f8f6d5956f516a412e48bd2c817a7f8be3ab4de42bf.wav": {
+      "sha256": "98f9388dded2ed39db4c4f8f6d5956f516a412e48bd2c817a7f8be3ab4de42bf",
+      "bytes": 288812
+    },
+    "media/79168cfb9f4d5295e58acec8f8b59cf70f22064aed1c9aea733461bca48e2ea7.wav": {
+      "sha256": "79168cfb9f4d5295e58acec8f8b59cf70f22064aed1c9aea733461bca48e2ea7",
+      "bytes": 288812
+    },
+    "media/fbc04a8dc34746cbf1bb69a605e9c204a1eb3403187825f86a7cb717108ecbc5.wav": {
+      "sha256": "fbc04a8dc34746cbf1bb69a605e9c204a1eb3403187825f86a7cb717108ecbc5",
+      "bytes": 131990
+    },
+    "media/3b8b3947cbaeb2b70f00b61b054e0a4b8dd55dff2d4fd69717f83436b0ff5f3a.wav": {
+      "sha256": "3b8b3947cbaeb2b70f00b61b054e0a4b8dd55dff2d4fd69717f83436b0ff5f3a",
+      "bytes": 288812
+    },
+    "media/46d7ff4cad5b1bed09ee1f7b9f33ae916cfc5a76ff31d9aeac0026232d17ff47.wav": {
+      "sha256": "46d7ff4cad5b1bed09ee1f7b9f33ae916cfc5a76ff31d9aeac0026232d17ff47",
+      "bytes": 288812
+    },
+    "media/b3fe075604108536953df925577b9b1e7d667afa3de44c1fdabdba706b5500a0.wav": {
+      "sha256": "b3fe075604108536953df925577b9b1e7d667afa3de44c1fdabdba706b5500a0",
+      "bytes": 288812
+    },
+    "media/422a88b61acbfa3fd839dc018dbad94e4322895d93c3a233bd95b5c8f97de7a6.wav": {
+      "sha256": "422a88b61acbfa3fd839dc018dbad94e4322895d93c3a233bd95b5c8f97de7a6",
+      "bytes": 705644
+    },
+    "media/686ff407ca4c0046b6f49286a7d0aac172e33b912d5a621a8dee6cd6a1952e39.wav": {
+      "sha256": "686ff407ca4c0046b6f49286a7d0aac172e33b912d5a621a8dee6cd6a1952e39",
+      "bytes": 352844
+    },
+    "media/5dffed2057b9a3efad90d095932e439e4d707235c9d32f2da7712c59631b7268.wav": {
+      "sha256": "5dffed2057b9a3efad90d095932e439e4d707235c9d32f2da7712c59631b7268",
+      "bytes": 705580
+    },
+    "media/df6adc522b15d6f99e0318328e3d100488729a5b92ffc54c3b5a426db75e207a.wav": {
+      "sha256": "df6adc522b15d6f99e0318328e3d100488729a5b92ffc54c3b5a426db75e207a",
+      "bytes": 705580
+    },
+    "media/86351ae46e0a78d288f726014ab3cf06fbb04940690475df346ca691e1fe52c2.wav": {
+      "sha256": "86351ae46e0a78d288f726014ab3cf06fbb04940690475df346ca691e1fe52c2",
+      "bytes": 705580
+    },
+    "media/f9ba1a585577f9d42089e30018ba14808ad20bf8293bc68d0b79fac2350e0665.wav": {
+      "sha256": "f9ba1a585577f9d42089e30018ba14808ad20bf8293bc68d0b79fac2350e0665",
+      "bytes": 705644
+    },
+    "media/cdf224ad8939c4d625232e55134901cb581ebe7f4eb6b14f99d5f636b0772f56.wav": {
+      "sha256": "cdf224ad8939c4d625232e55134901cb581ebe7f4eb6b14f99d5f636b0772f56",
+      "bytes": 352844
+    },
+    "media/eb7284ed4e147ce79b43e0fe4e4ca81f9f794a43b411d8914d62e5c5baa08bd1.wav": {
+      "sha256": "eb7284ed4e147ce79b43e0fe4e4ca81f9f794a43b411d8914d62e5c5baa08bd1",
+      "bytes": 705580
+    },
+    "media/d8a27471cf7163d34ccdb97dc134206510a72e31878d4080acb1135f2b5c860e.wav": {
+      "sha256": "d8a27471cf7163d34ccdb97dc134206510a72e31878d4080acb1135f2b5c860e",
+      "bytes": 705580
+    },
+    "media/7f909937bb70797cd440e69c6bb7b5fcb2137c239f62b58d7ecd29e31650e72e.wav": {
+      "sha256": "7f909937bb70797cd440e69c6bb7b5fcb2137c239f62b58d7ecd29e31650e72e",
+      "bytes": 705580
+    },
+    "media/b09dbdeb99c1a189daa414593b3c71dda616f3befbf36b62fb5dbb93881d1b3a.wav": {
+      "sha256": "b09dbdeb99c1a189daa414593b3c71dda616f3befbf36b62fb5dbb93881d1b3a",
+      "bytes": 705644
+    },
+    "media/297222de249f8be15098a7850e6e4b9d456db70a6f4263e3d75d4fb860a6fb24.wav": {
+      "sha256": "297222de249f8be15098a7850e6e4b9d456db70a6f4263e3d75d4fb860a6fb24",
+      "bytes": 352844
+    },
+    "media/69616536e62e36b2cf50039c3697504bb59f36acc4efc4de603a5f548f0f9408.wav": {
+      "sha256": "69616536e62e36b2cf50039c3697504bb59f36acc4efc4de603a5f548f0f9408",
+      "bytes": 705580
+    },
+    "media/d1ec25b1d91bcd024ac9170791f9101b9429bc24eec738f6c7aedb59e4c9d84f.wav": {
+      "sha256": "d1ec25b1d91bcd024ac9170791f9101b9429bc24eec738f6c7aedb59e4c9d84f",
+      "bytes": 705580
+    },
+    "media/a2970cbce726da4e3722ea5ecd1392fbeb999be7989cc47ed7ef040e74d9efb1.wav": {
+      "sha256": "a2970cbce726da4e3722ea5ecd1392fbeb999be7989cc47ed7ef040e74d9efb1",
+      "bytes": 705580
+    },
+    "media/ef743ad36b7cd9a92c4518e121c0af52f40d8b593fa1fb9a5e520cd93ffd8fba.wav": {
+      "sha256": "ef743ad36b7cd9a92c4518e121c0af52f40d8b593fa1fb9a5e520cd93ffd8fba",
+      "bytes": 705644
+    },
+    "media/248f655c4dbc9dcdd03319e88df7890139785e427f60552c8459571d59f17771.wav": {
+      "sha256": "248f655c4dbc9dcdd03319e88df7890139785e427f60552c8459571d59f17771",
+      "bytes": 352844
+    },
+    "media/11e77bb5a1068f89d880d3bfec5561714ebbf237325cb38eaf420e0137d3d9d4.wav": {
+      "sha256": "11e77bb5a1068f89d880d3bfec5561714ebbf237325cb38eaf420e0137d3d9d4",
+      "bytes": 705580
+    },
+    "media/0cd7b0f85c63d08e75ac41532e76a225ecbecc2e1e2228c91c1a9692e3c84936.wav": {
+      "sha256": "0cd7b0f85c63d08e75ac41532e76a225ecbecc2e1e2228c91c1a9692e3c84936",
+      "bytes": 705580
+    },
+    "media/23f7b8ff7efe366633a4dd4e99f7fe2912a1255b531f3150b5ca6c7b5f964429.wav": {
+      "sha256": "23f7b8ff7efe366633a4dd4e99f7fe2912a1255b531f3150b5ca6c7b5f964429",
+      "bytes": 705580
+    },
+    "media/04bc04363fed7adc23fc04e9f0b8809c154bd53191702b9dc1fc98d970dce868.wav": {
+      "sha256": "04bc04363fed7adc23fc04e9f0b8809c154bd53191702b9dc1fc98d970dce868",
+      "bytes": 705644
+    },
+    "media/73448f0545fd123c08c170b8de2f06fa7edeb6b51ace338760ffb0e20866ad4b.wav": {
+      "sha256": "73448f0545fd123c08c170b8de2f06fa7edeb6b51ace338760ffb0e20866ad4b",
+      "bytes": 352844
+    },
+    "media/01df20b6cbbe26888543e6150951020d11e7895ffe93740147040fb15e87c4b0.wav": {
+      "sha256": "01df20b6cbbe26888543e6150951020d11e7895ffe93740147040fb15e87c4b0",
+      "bytes": 705580
+    },
+    "media/8388e6c27410d990ec78c070162a15cf0eaf3e405e455e0902ef066f8a28adea.wav": {
+      "sha256": "8388e6c27410d990ec78c070162a15cf0eaf3e405e455e0902ef066f8a28adea",
+      "bytes": 705580
+    },
+    "media/1974556bfabef04406d1219d098c3f3a3d16ff4be9ac557f87a1692b3f2ea40d.wav": {
+      "sha256": "1974556bfabef04406d1219d098c3f3a3d16ff4be9ac557f87a1692b3f2ea40d",
+      "bytes": 705580
+    },
+    "media/2a477a5575f9e9c5971dec75eb92581d9e052c9cfd3fb105be3e2735178d2f95.wav": {
+      "sha256": "2a477a5575f9e9c5971dec75eb92581d9e052c9cfd3fb105be3e2735178d2f95",
+      "bytes": 705644
+    },
+    "media/82b1cfbf2e5cc31fd41dd701e85cbcdf104e4c6500052efc019e850826240dba.wav": {
+      "sha256": "82b1cfbf2e5cc31fd41dd701e85cbcdf104e4c6500052efc019e850826240dba",
+      "bytes": 352844
+    },
+    "media/d52c5213df4ecc06cbf460798d70ff74d6c0e39134fd0f6d5a6363586a689a40.wav": {
+      "sha256": "d52c5213df4ecc06cbf460798d70ff74d6c0e39134fd0f6d5a6363586a689a40",
+      "bytes": 705580
+    },
+    "media/9d25284aa99cc34f255538f4b95e5d367bd68e7f12dfec29c682b6a3e14c132a.wav": {
+      "sha256": "9d25284aa99cc34f255538f4b95e5d367bd68e7f12dfec29c682b6a3e14c132a",
+      "bytes": 705580
+    },
+    "media/fa40d54c0f80eca85e179ed925aceeecb76ad7c15f844055ed66318e12116c8d.wav": {
+      "sha256": "fa40d54c0f80eca85e179ed925aceeecb76ad7c15f844055ed66318e12116c8d",
+      "bytes": 705580
+    },
+    "media/cf13e53fb82e5b9b402709ac15d2c2234e31b4a3c6254492ce4dd6fea59936bc.wav": {
+      "sha256": "cf13e53fb82e5b9b402709ac15d2c2234e31b4a3c6254492ce4dd6fea59936bc",
+      "bytes": 705580
+    },
+    "media/0386bdc52be64a112058912660859925761e11647ee7383093723563bf173894.wav": {
+      "sha256": "0386bdc52be64a112058912660859925761e11647ee7383093723563bf173894",
+      "bytes": 705580
+    },
+    "media/1e87ac83a2c9c6248e9f1c38302eed6314c58dffd29f59d818623d26f0bc4201.wav": {
+      "sha256": "1e87ac83a2c9c6248e9f1c38302eed6314c58dffd29f59d818623d26f0bc4201",
+      "bytes": 705580
+    },
+    "media/981b59308d76de54648d63e080cd81547dcabb67c60544ecb46f91a7c25000dc.wav": {
+      "sha256": "981b59308d76de54648d63e080cd81547dcabb67c60544ecb46f91a7c25000dc",
+      "bytes": 705580
+    },
+    "media/140e8d12f29a794acd6523642ef009722a8e0b94afc44cb33e77bc5210406fcf.wav": {
+      "sha256": "140e8d12f29a794acd6523642ef009722a8e0b94afc44cb33e77bc5210406fcf",
+      "bytes": 705644
+    },
+    "media/3ab059b5274cb2fcdb2ea0d159ceb535720dd762dd3f15905fc035e9a25f3021.wav": {
+      "sha256": "3ab059b5274cb2fcdb2ea0d159ceb535720dd762dd3f15905fc035e9a25f3021",
+      "bytes": 705580
+    },
+    "media/d3bb29a97dc3e0ca30d9e8302beaab2ccfaae6dc60debc02d08d02d993c9e35b.wav": {
+      "sha256": "d3bb29a97dc3e0ca30d9e8302beaab2ccfaae6dc60debc02d08d02d993c9e35b",
+      "bytes": 705580
+    },
+    "media/8976bb156c241ebe2a5493657a93c9643d56c12bc5764357627f95a23ed51f89.wav": {
+      "sha256": "8976bb156c241ebe2a5493657a93c9643d56c12bc5764357627f95a23ed51f89",
+      "bytes": 705580
+    },
+    "media/63b126e29cd1ed15395d573d34ad4d321923816c165eab6c4ba544350c489f1a.wav": {
+      "sha256": "63b126e29cd1ed15395d573d34ad4d321923816c165eab6c4ba544350c489f1a",
+      "bytes": 705580
+    },
+    "media/5613a4ff34217e1a1a9540fb5fe093f2fa5c30e3282464eb1486ef076a68417d.wav": {
+      "sha256": "5613a4ff34217e1a1a9540fb5fe093f2fa5c30e3282464eb1486ef076a68417d",
+      "bytes": 705580
+    },
+    "media/9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928.png": {
+      "sha256": "9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928",
+      "bytes": 80862
+    },
+    "media/b7e25bafadd5fd15e6e58c47610fa049c7777f1bc43cb88a83b28a5989745494.wav": {
+      "sha256": "b7e25bafadd5fd15e6e58c47610fa049c7777f1bc43cb88a83b28a5989745494",
+      "bytes": 705644
+    },
+    "media/2f33ba266172584115fb661d68f2b1495d22d0d8b574e1316a2dbb169cf8c77a.wav": {
+      "sha256": "2f33ba266172584115fb661d68f2b1495d22d0d8b574e1316a2dbb169cf8c77a",
+      "bytes": 705580
+    },
+    "media/98b46e31b72c7405db88259be2ab42a64b2db343dd93bd0d57a1572c4240f18f.wav": {
+      "sha256": "98b46e31b72c7405db88259be2ab42a64b2db343dd93bd0d57a1572c4240f18f",
+      "bytes": 705580
+    },
+    "media/973c3579e7665159290210610a79f33ba8bc97d5f7bd1153de796525a9a03d79.wav": {
+      "sha256": "973c3579e7665159290210610a79f33ba8bc97d5f7bd1153de796525a9a03d79",
+      "bytes": 705580
+    },
+    "media/70c3571bc2536b1a16c4eecc8051fcd905c0174735d67701a1b1da1d1ba5614f.wav": {
+      "sha256": "70c3571bc2536b1a16c4eecc8051fcd905c0174735d67701a1b1da1d1ba5614f",
+      "bytes": 705580
+    },
+    "media/65b959dc17c18f7617e8a0f754f5569110885b8ae2c4292b92f249e14850864f.wav": {
+      "sha256": "65b959dc17c18f7617e8a0f754f5569110885b8ae2c4292b92f249e14850864f",
+      "bytes": 705580
+    },
+    "media/798a7431a676ab112acd38b60695114d5f1de048180d5be27bbfac3842ed46a1.wav": {
+      "sha256": "798a7431a676ab112acd38b60695114d5f1de048180d5be27bbfac3842ed46a1",
+      "bytes": 705644
+    },
+    "media/63df5beba9447cbbb06421e2420cc8a75627ffd264fcb9e05b804989e6dda8f1.wav": {
+      "sha256": "63df5beba9447cbbb06421e2420cc8a75627ffd264fcb9e05b804989e6dda8f1",
+      "bytes": 705580
+    },
+    "media/454dd938fcf4a33aa8f40b2b242782640e62d8fda1de10d4ca21116584c7dc3d.wav": {
+      "sha256": "454dd938fcf4a33aa8f40b2b242782640e62d8fda1de10d4ca21116584c7dc3d",
+      "bytes": 705580
+    },
+    "media/f83f5e58b5937c31df494baa85a984e8d610e30e6c35ff87caf28be3be65f243.wav": {
+      "sha256": "f83f5e58b5937c31df494baa85a984e8d610e30e6c35ff87caf28be3be65f243",
+      "bytes": 705580
+    },
+    "media/7b1fc30f72bac5f37e194892083a4e7898d629280f56a0e1b7ad1e54d9e812ea.wav": {
+      "sha256": "7b1fc30f72bac5f37e194892083a4e7898d629280f56a0e1b7ad1e54d9e812ea",
+      "bytes": 705580
+    },
+    "media/559793f61373647357764392f7f76a47ba83e6d84cd059caff5af57cdf907802.wav": {
+      "sha256": "559793f61373647357764392f7f76a47ba83e6d84cd059caff5af57cdf907802",
+      "bytes": 705580
+    },
+    "media/0dcfbdcb7cb3e2513647383487ad07bb28369c18ee80ae46bf5674f393e7a903.wav": {
+      "sha256": "0dcfbdcb7cb3e2513647383487ad07bb28369c18ee80ae46bf5674f393e7a903",
+      "bytes": 354608
+    },
+    "media/5b2937d570f1484210e6f558e24bc6ff95bf495b2ad58ab0f8e7e69dcc2008f9.wav": {
+      "sha256": "5b2937d570f1484210e6f558e24bc6ff95bf495b2ad58ab0f8e7e69dcc2008f9",
+      "bytes": 352844
+    },
+    "media/b06d1724a86b807dc6fb2fcb00719f0994b2a99128082323772931be2c69b151.wav": {
+      "sha256": "b06d1724a86b807dc6fb2fcb00719f0994b2a99128082323772931be2c69b151",
+      "bytes": 354348
+    },
+    "media/e08c5fa980dc0a0e5d2f1d3b9f4bdc2d4416e9f78e91c61be6ea928d8d7d7e0b.wav": {
+      "sha256": "e08c5fa980dc0a0e5d2f1d3b9f4bdc2d4416e9f78e91c61be6ea928d8d7d7e0b",
+      "bytes": 354348
+    },
+    "media/b9c07b2c7d9244bece78eb9c1036703cbed6820159e7e0fcade11968931e9391.wav": {
+      "sha256": "b9c07b2c7d9244bece78eb9c1036703cbed6820159e7e0fcade11968931e9391",
+      "bytes": 354348
+    },
+    "media/db8ca69a094f14039f00b60d3e93d5d21828f07f908ed42706305d8b6990557d.wav": {
+      "sha256": "db8ca69a094f14039f00b60d3e93d5d21828f07f908ed42706305d8b6990557d",
+      "bytes": 354348
+    },
+    "media/c436bba8b0e95f4c27bd643faacdcb4224bcf346963a105ff44b59b1a3d9b102.png": {
+      "sha256": "c436bba8b0e95f4c27bd643faacdcb4224bcf346963a105ff44b59b1a3d9b102",
+      "bytes": 74816
+    },
+    "media/6a809684101931ee6060d68444d2619efc94b91b6f74aa9c406180bb43e58004.wav": {
+      "sha256": "6a809684101931ee6060d68444d2619efc94b91b6f74aa9c406180bb43e58004",
+      "bytes": 610828
+    },
+    "media/d5265d8c90a07517bd265128570d48499e65cdc679e03773bf200d4cff30a42e.wav": {
+      "sha256": "d5265d8c90a07517bd265128570d48499e65cdc679e03773bf200d4cff30a42e",
+      "bytes": 352844
+    },
+    "media/1b6ed31c89de8b7eca701aac6cc0d12a4e0b623d45c404e4f1d984b6d4d3ca65.wav": {
+      "sha256": "1b6ed31c89de8b7eca701aac6cc0d12a4e0b623d45c404e4f1d984b6d4d3ca65",
+      "bytes": 610348
+    },
+    "media/bb540b61263aa883ee603bd680d05a228b46a959b417e2bd9ec1cbdd3eafae79.wav": {
+      "sha256": "bb540b61263aa883ee603bd680d05a228b46a959b417e2bd9ec1cbdd3eafae79",
+      "bytes": 610348
+    },
+    "media/0de583752899cb00cf72c9f029e9bc1232034ed48cb967167197b24640577adf.wav": {
+      "sha256": "0de583752899cb00cf72c9f029e9bc1232034ed48cb967167197b24640577adf",
+      "bytes": 610348
+    },
+    "media/f1e8851965c81f1279c6832300b90cd8907d524fc0eff82d73ea39ce958ca85d.wav": {
+      "sha256": "f1e8851965c81f1279c6832300b90cd8907d524fc0eff82d73ea39ce958ca85d",
+      "bytes": 610348
+    },
+    "media/c6d9522e8293f75b7781f408eb92b4e181245780b9b26610ab35a38feeb167cf.png": {
+      "sha256": "c6d9522e8293f75b7781f408eb92b4e181245780b9b26610ab35a38feeb167cf",
+      "bytes": 90587
+    },
+    "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav": {
+      "sha256": "202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020",
+      "bytes": 355932
+    },
+    "media/04ee75fcf1b67da27235693e47702581cc95bafc8ec2eaa209c13a991af86075.wav": {
+      "sha256": "04ee75fcf1b67da27235693e47702581cc95bafc8ec2eaa209c13a991af86075",
+      "bytes": 352844
+    },
+    "media/eb61c9dc172528cb0b4dc4fdc57c04849d211131b7d46b9dc969b0faa6823e1b.wav": {
+      "sha256": "eb61c9dc172528cb0b4dc4fdc57c04849d211131b7d46b9dc969b0faa6823e1b",
+      "bytes": 355372
+    },
+    "media/0815ca4a45553bc7458f0af7e189e5584cac32e5a4a330ed525bae872eb2d0e8.wav": {
+      "sha256": "0815ca4a45553bc7458f0af7e189e5584cac32e5a4a330ed525bae872eb2d0e8",
+      "bytes": 355372
+    },
+    "media/a7d1ea437379fedf65f65ec25de0de23c08b2335f08221f4b9213d2998c15831.wav": {
+      "sha256": "a7d1ea437379fedf65f65ec25de0de23c08b2335f08221f4b9213d2998c15831",
+      "bytes": 355372
+    },
+    "media/caec22c0cb0c4992afb78b30a56b3d79d79cdddb5fb924e7d1ce49aa09f915de.wav": {
+      "sha256": "caec22c0cb0c4992afb78b30a56b3d79d79cdddb5fb924e7d1ce49aa09f915de",
+      "bytes": 355372
+    },
+    "media/bfca8189af92e03d9297ea5b14163a6ee1438a95069362752b3deda275384c72.png": {
+      "sha256": "bfca8189af92e03d9297ea5b14163a6ee1438a95069362752b3deda275384c72",
+      "bytes": 78155
+    },
+    "media/3a4fca480b35da2ec08e652d9248a83f651fbce7f94328e019a3b91a51e639b7.wav": {
+      "sha256": "3a4fca480b35da2ec08e652d9248a83f651fbce7f94328e019a3b91a51e639b7",
+      "bytes": 579078
+    },
+    "media/d263a8df56bae45c02ee6a89c211970723f12502fd7534de2bdd0e3f602404f3.wav": {
+      "sha256": "d263a8df56bae45c02ee6a89c211970723f12502fd7534de2bdd0e3f602404f3",
+      "bytes": 578604
+    },
+    "media/846d8493ea77573db6894a7d03548127712ce7acd0e3a761dd985f9126bdb54b.wav": {
+      "sha256": "846d8493ea77573db6894a7d03548127712ce7acd0e3a761dd985f9126bdb54b",
+      "bytes": 578604
+    },
+    "media/122aad7527d76a1dbcb1ef6854125f6ead9eee77bd184265120a37fe96fbdc35.wav": {
+      "sha256": "122aad7527d76a1dbcb1ef6854125f6ead9eee77bd184265120a37fe96fbdc35",
+      "bytes": 578604
+    },
+    "media/3f46da67cefb30de4f814841845dd32d4415ed7765c98e0df58b413ef5a76cf8.wav": {
+      "sha256": "3f46da67cefb30de4f814841845dd32d4415ed7765c98e0df58b413ef5a76cf8",
+      "bytes": 578604
+    },
+    "media/9f10645716665f49a087bc56bf28553dbbf1d3702d311e101e70c4d8dae283bb.png": {
+      "sha256": "9f10645716665f49a087bc56bf28553dbbf1d3702d311e101e70c4d8dae283bb",
+      "bytes": 81281
+    },
+    "media/35bea9719aedfc1355c71970bf8a495c337debf2c150ef4d417ab9d9915d3b49.wav": {
+      "sha256": "35bea9719aedfc1355c71970bf8a495c337debf2c150ef4d417ab9d9915d3b49",
+      "bytes": 361664
+    },
+    "media/f577bb5ab918a62183ec328103844937adca271adf5cdc523d8e214555b8cfee.wav": {
+      "sha256": "f577bb5ab918a62183ec328103844937adca271adf5cdc523d8e214555b8cfee",
+      "bytes": 352844
+    },
+    "media/284af837465209388ad07f730c4ca29cc21365b7adb6f0a68ac7d09cef743db9.wav": {
+      "sha256": "284af837465209388ad07f730c4ca29cc21365b7adb6f0a68ac7d09cef743db9",
+      "bytes": 361516
+    },
+    "media/214075eaa1af0361abff446e063db8cdcb7f3f63f531f0cce64151cdb8a2697d.wav": {
+      "sha256": "214075eaa1af0361abff446e063db8cdcb7f3f63f531f0cce64151cdb8a2697d",
+      "bytes": 361516
+    },
+    "media/987e94f25d9d4cb37bec40480359bc63e793c2b36b5d7db73e1c2f85ae125e7c.wav": {
+      "sha256": "987e94f25d9d4cb37bec40480359bc63e793c2b36b5d7db73e1c2f85ae125e7c",
+      "bytes": 361516
+    },
+    "media/ad82d55ff219324a0be6b57f688bc969d0f52f0b2820fd20d5b3fe4be5901cf9.wav": {
+      "sha256": "ad82d55ff219324a0be6b57f688bc969d0f52f0b2820fd20d5b3fe4be5901cf9",
+      "bytes": 361516
+    },
+    "media/18dc58f8cb94b0af2cdc4005f91003f5720ee9341031e53e816c5297777f6a34.png": {
+      "sha256": "18dc58f8cb94b0af2cdc4005f91003f5720ee9341031e53e816c5297777f6a34",
+      "bytes": 61037
+    },
+    "media/085ec3b7dbecdafd235b1a3154ac7813b42115af378e4c1fc91f294f40f3f24d.wav": {
+      "sha256": "085ec3b7dbecdafd235b1a3154ac7813b42115af378e4c1fc91f294f40f3f24d",
+      "bytes": 426932
+    },
+    "media/5cc0ec6d306e26af75d00c9a3ac0c61315c3b2423503479d0bae5b36e5a4d34c.wav": {
+      "sha256": "5cc0ec6d306e26af75d00c9a3ac0c61315c3b2423503479d0bae5b36e5a4d34c",
+      "bytes": 352844
+    },
+    "media/00429763d44c5d3db80cfcb2f8024006c0b61544bbe608bc303682a854a6ea36.wav": {
+      "sha256": "00429763d44c5d3db80cfcb2f8024006c0b61544bbe608bc303682a854a6ea36",
+      "bytes": 426028
+    },
+    "media/7787220e26d1ebc4f100edc98e47929a44b5d7b3a66c9322268a575c69d6b462.wav": {
+      "sha256": "7787220e26d1ebc4f100edc98e47929a44b5d7b3a66c9322268a575c69d6b462",
+      "bytes": 426028
+    },
+    "media/fae9f47aa6cc3b0f8ca2e8eb8ffd58c189a81b8a0f5f28d71f6d007190b40d44.wav": {
+      "sha256": "fae9f47aa6cc3b0f8ca2e8eb8ffd58c189a81b8a0f5f28d71f6d007190b40d44",
+      "bytes": 426028
+    },
+    "media/b89dc6a2aea481a4965d7add331b3594e733d36eb2d14a9aa0e0156df20e06c6.wav": {
+      "sha256": "b89dc6a2aea481a4965d7add331b3594e733d36eb2d14a9aa0e0156df20e06c6",
+      "bytes": 426028
+    },
+    "media/b66ee05fd26ba742f0ec8b51cbe49ec2d8090b60fcba3552c7cc8a7e5721fec2.png": {
+      "sha256": "b66ee05fd26ba742f0ec8b51cbe49ec2d8090b60fcba3552c7cc8a7e5721fec2",
+      "bytes": 84048
+    },
+    "energy_adapter.pt": {
+      "sha256": "384f922be2ad7f62e73476b4fd0d1599456b6c5d7aee7920bef8dacb594c1303",
+      "bytes": 1001203
+    },
+    "media/f2ccf1b274c40e370fcbb7ad5613c940d12f4e557d6cc3ce11f129de710c2fee.wav": {
+      "sha256": "f2ccf1b274c40e370fcbb7ad5613c940d12f4e557d6cc3ce11f129de710c2fee",
+      "bytes": 354608
+    },
+    "media/1c3ee2983b9d8c9b430e941dd07f4e52f3986302534a96346c3daab705ee3fdb.wav": {
+      "sha256": "1c3ee2983b9d8c9b430e941dd07f4e52f3986302534a96346c3daab705ee3fdb",
+      "bytes": 355932
+    },
+    "media/0ee8de231295529468a11448b3ad31301d674cd9777a9ace31183ffaa1e6cd4c.wav": {
+      "sha256": "0ee8de231295529468a11448b3ad31301d674cd9777a9ace31183ffaa1e6cd4c",
+      "bytes": 352844
+    },
+    "media/31ff80da1354d88ab1382aa2d13fd5e0346a96829150c84080c5d10c982d7518.wav": {
+      "sha256": "31ff80da1354d88ab1382aa2d13fd5e0346a96829150c84080c5d10c982d7518",
+      "bytes": 352844
+    },
+    "media/5bd7987a567e38685fb9503b52d9b6d7751a82d1d173084a9191f6933d80be92.wav": {
+      "sha256": "5bd7987a567e38685fb9503b52d9b6d7751a82d1d173084a9191f6933d80be92",
+      "bytes": 441044
+    },
+    "media/ef917ff3fc74af6b3139ce4e401863d37f2b80971a63a3ca28a11a8ccacb5147.wav": {
+      "sha256": "ef917ff3fc74af6b3139ce4e401863d37f2b80971a63a3ca28a11a8ccacb5147",
+      "bytes": 441044
+    },
+    "media/b871593dd445fd23d422136f881b0ac74dcb52229e0cd2e6b96616a866fada72.png": {
+      "sha256": "b871593dd445fd23d422136f881b0ac74dcb52229e0cd2e6b96616a866fada72",
+      "bytes": 111541
+    },
+    "media/86ab51f2a2b821deab7691d788c5eef249a3597fe6cc73fb96e9a96871bc3777.png": {
+      "sha256": "86ab51f2a2b821deab7691d788c5eef249a3597fe6cc73fb96e9a96871bc3777",
+      "bytes": 58607
+    }
+  },
+  "provenance": "Curated NUS-48E, M4Singer and project-prompt excerpts, existing experimental outputs and plots; original preview scaling preserved."
+}
