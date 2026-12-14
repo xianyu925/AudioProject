@@ -42,10 +42,16 @@ def main():
                 item = catalog.get(identifier,control)
                 assert all(Path(p).is_file() for _,p in item["audio"])
                 assert item["figure"] is None or Path(item["figure"]).is_file()
-    assert cases==16
-    # HEAD contains the repository's original tracked files. Overlay only demo,
-    # exactly what the suggested git add command will publish. The user's other
-    # uncommitted files, source datasets, experiments and model caches stay out.
+    assert cases==20
+    from demo.breathy import read_direction, inject_breathy
+    import torch
+    direction,payload = read_direction()
+    assert payload["dataset"]=="GTSinger/GTSinger" and payload["dimension"]==192
+    style = torch.ones(1,192)
+    assert torch.equal(inject_breathy(style,direction,0),style)
+    assert torch.allclose(inject_breathy(style,direction,6).norm(),style.norm())
+    # Mirror tracked working-tree changes, including deletions, plus the demo
+    # publication tree. Untracked datasets, experiment results and caches stay out.
     with tempfile.TemporaryDirectory(prefix="yingmusic-publish-") as tmp:
         tmp = Path(tmp)
         archive = tmp/"repo.tar"
@@ -54,19 +60,33 @@ def main():
         with archive.open("wb") as f:
             subprocess.run(["git","archive","HEAD"],cwd=ROOT,stdout=f,check=True)
         subprocess.run(["tar","-xf",str(archive),"-C",str(checkout)],check=True)
+        changed = subprocess.check_output(["git","diff","HEAD","--name-only","-z"],cwd=ROOT)
+        for relative in filter(None,changed.decode().split("\0")):
+            source,dest = ROOT/relative,checkout/relative
+            if source.is_file():
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copy2(source,dest)
+            elif dest.is_file():
+                dest.unlink()
         shutil.copytree(ROOT/"demo",checkout/"demo",dirs_exist_ok=True,
             ignore=shutil.ignore_patterns(".cache","outputs","__pycache__"))
         env = dict(os.environ)
         for key,relative in (("GRADIO_TEMP_DIR","demo/.cache/gradio"),
                              ("NUMBA_CACHE_DIR","demo/.cache/numba"),
+                             ("MPLCONFIGDIR","demo/.cache/matplotlib"),
                              ("HF_HUB_CACHE","checkpoints/hf_cache")):
             env[key] = str(checkout/relative)
         script = '''from pathlib import Path
 import torch
 from demo.app import build_app
 from demo.backend import ADAPTER
+from demo.breathy import read_direction
 from demo.vendor.adapter import EnergyAdapter
 from demo.vendor.pitch_utils import ROOT
+import my_inference
+from modules.bigvgan.bigvgan import BigVGAN
+import accom_separation.inference
+from models.bs_roformer import BSRoformer
 assert ROOT == Path.cwd()
 assert not (ROOT/"experiments/energy_adapter/outputs").exists()
 assert not (ROOT/"experiments/pitch_shift/outputs").exists()
@@ -75,10 +95,14 @@ app,engine,catalog = build_app()
 assert engine.bundle is None
 payload = torch.load(ADAPTER,map_location="cpu",weights_only=True)
 EnergyAdapter(**payload["adapter_args"]).load_state_dict(payload["adapter"])
+direction,breathy = read_direction()
+assert direction.shape == (192,) and breathy["alpha_range"] == [0,6]
+assert not (ROOT/"experiments/style_vector/outputs").exists()
 assert all(Path(p).is_file() for p in catalog.sources.values())
 assert all(Path(p).is_file() for p in catalog.references.values())
 assert len(app.config["components"]) >= 75
-print("Clean checkout: UI, assets and adapter loading passed; no original experiment data needed.")
+assert callable(my_inference.load_models_api) and callable(BSRoformer)
+print("Clean checkout: UI, SVC/separator imports, assets, adapter and breathy direction loading passed.")
 '''
         subprocess.run([sys.executable,"-B","-c",script],cwd=checkout,env=env,check=True)
     print(json.dumps({"status":"passed","cases":cases,"asset_files":len(manifest["files"]),

@@ -10,6 +10,26 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from demo.audio_tools import digest
 from demo.catalog import Catalog, ASSETS, ENERGY
+import torch
+
+
+def export_breathy(output):
+    source = ROOT/"experiments/style_vector/outputs/gtsinger_breathy_v1"
+    vectors = torch.load(source/"style_vectors.pt",map_location="cpu",weights_only=True)
+    spec = json.loads((source/"spec.json").read_text())
+    if vectors["manifest_sha256"] != digest(source/"manifest.json"):
+        raise ValueError("Style-vector manifest fingerprint changed")
+    path = output/"breathy_direction.pt"
+    payload = {"schema":1,"direction":vectors["direction"].float().contiguous(),
+        "base_checkpoint_sha256":spec["checkpoint_sha256"],"config_sha256":spec["config_sha256"],
+        "campplus_sha256":vectors["campplus_sha256"],"alpha_range":[0,6],
+        "source_vectors_sha256":digest(source/"style_vectors.pt"),
+        "dataset":"GTSinger/GTSinger","dataset_revision":vectors["dataset_revision"],
+        "license":"CC-BY-NC-SA-4.0","dataset_url":"https://huggingface.co/datasets/GTSinger/GTSinger",
+        "definition":vectors["definition"],"extraction_pairs":18,"extraction_songs":6,
+        "singers":["ZH-Alto-1","ZH-Tenor-1"],"dimension":192}
+    torch.save(payload,path)
+    return path
 
 
 def main():
@@ -41,13 +61,15 @@ def main():
     adapter_dest = a.output/"energy_adapter.pt"
     shutil.copyfile(adapter_source,adapter_dest)
     files["energy_adapter.pt"] = {"sha256":digest(adapter_dest),"bytes":adapter_dest.stat().st_size}
+    breathy_path = export_breathy(a.output)
+    files["breathy_direction.pt"] = {"sha256":digest(breathy_path),"bytes":breathy_path.stat().st_size}
     manifest = {"schema":1,"items":items,
         "sources":{label:publish(path) for label,path in catalog.sources.items()},
         "references":{label:publish(path) for label,path in catalog.references.items()},
         "energy_examples":list(catalog.energy_examples),"overview":catalog.overview(),
         "figures":{name:publish(catalog.figure(name)) for name in ("energy_response","energy_error","pitch_response")},
-        "adapter":"energy_adapter.pt","files":files,
-        "provenance":"Curated NUS-48E, M4Singer and project-prompt excerpts, existing experimental outputs and plots; original preview scaling preserved."}
+        "adapter":"energy_adapter.pt","breathy_direction":"breathy_direction.pt","files":files,
+        "provenance":"Curated NUS-48E, M4Singer, GTSinger and project-prompt excerpts; existing experimental outputs, plots and paired breathy direction; original preview scaling preserved."}
     (a.output/"catalog.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
     vendor = ROOT/"demo/vendor"
     origins = {}

@@ -686,6 +686,166 @@
       ],
       "note": "这些试听音频已对齐响度。比较轻薄感、气息感、换人感和失真；尚无人工假声标签，音高翻倍本身不能判定假声。 Tenor-2_higher 的 RMVPE 与 pYIN 均提示较多帧未跟随目标。",
       "figure": "media/b66ee05fd26ba742f0ec8b51cbe49ec2d8090b60fcba3552c7cc8a7e5721fec2.png"
+    },
+    "breathy_ZH-Alto-1_ef40e387_0000": {
+      "category": "气声风格",
+      "label": "ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "真实气声参考",
+          "media/348128ff3b1139bf8457ad4863282650aa9ea6c280205dfd89795265e1bff0f4.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "气声 · α=2",
+          "media/48bdd1a93dc2ab99c1581d699311a0d5d47a6442019939a1537c378ba0ff5742.wav"
+        ],
+        [
+          "气声 · α=4",
+          "media/50698d1328c792b8a32e78b0b2991af0925fe1dffb00d183c7bd433dfb5f6ad6.wav"
+        ],
+        [
+          "气声 · α=6",
+          "media/29ffcb9f464ab1b393a69c668e21cd5688b9a085b1fbc89ce921f1281049659d.wav"
+        ],
+        [
+          "替换为气声参考",
+          "media/a237f6453e70524710b44c9d6dd0c2bdbe7de6a95b7c189872b521aa6a788674.wav"
+        ]
+      ],
+      "note": "各例使用同一个总体气声方向，源 F0、自然参考提示和随机种子固定。按 α=0 → 2 → 4 → 6 比较气声感与声线变化；试听已对齐响度。",
+      "figure": "media/6eebad17861c8b6073fbbbc51a82a8558fc778dc850fcd4c8461a366e0120e7e.png"
+    },
+    "breathy_ZH-Alto-1_eaa28f54_0000": {
+      "category": "气声风格",
+      "label": "ZH-Alto-1 · 慢慢喜欢你",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "自然参考",
+          "media/8fd7a378d08d03ffc67f06a5ec0f1ae3e500726b381ff4a734e93564e628fd2e.wav"
+        ],
+        [
+          "真实气声参考",
+          "media/bbd979bbf48e6ba4b8a25f25f36e41579f117605333609dfe52ef8ce23819d8f.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/8c7d8739dbdd0e8d68b9f8826d90a20dc52b4f7d66c2d3d29256b2286a03c85e.wav"
+        ],
+        [
+          "气声 · α=2",
+          "media/467220bb48ef91865e97d3a3862eca646f3b11b59adba03a929289ba7758438b.wav"
+        ],
+        [
+          "气声 · α=4",
+          "media/065e702239c4ec7f4dc90abcd15a9fbd0f2dfc9ab877d8e76336108cb880e311.wav"
+        ],
+        [
+          "气声 · α=6",
+          "media/4a0f10e905e1d03b282b3b496540c9f742d26661a001b294f7d45cf761c37cd1.wav"
+        ],
+        [
+          "替换为气声参考",
+          "media/89121519d6410ae372ad3e8ce165b20505b65027080a5e3d03143a1576000d76.wav"
+        ]
+      ],
+      "note": "各例使用同一个总体气声方向，源 F0、自然参考提示和随机种子固定。按 α=0 → 2 → 4 → 6 比较气声感与声线变化；试听已对齐响度。",
+      "figure": "media/6eebad17861c8b6073fbbbc51a82a8558fc778dc850fcd4c8461a366e0120e7e.png"
+    },
+    "breathy_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "气声风格",
+      "label": "ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "真实气声参考",
+          "media/54bb177f42e81ec13f2796a70839177b74030447adf1121067095c344a86c6c1.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "气声 · α=2",
+          "media/74e4af80e1248e4d280a46bbbae8d188a01685714d6dd161445cce181983b0a2.wav"
+        ],
+        [
+          "气声 · α=4",
+          "media/effff7dae813877cbc1f6e190022f73f4aa4dd1130b9678ccd5d08047bdc7f7e.wav"
+        ],
+        [
+          "气声 · α=6",
+          "media/3934c01a331cb79acb05afc54901ed9d4a63d600b8c599c10939cdcf36f568bf.wav"
+        ],
+        [
+          "替换为气声参考",
+          "media/5b0222f252952c9b17db829ecf38f7ef6ede90805ab9ce57d4b2704a77b95bd5.wav"
+        ]
+      ],
+      "note": "各例使用同一个总体气声方向，源 F0、自然参考提示和随机种子固定。按 α=0 → 2 → 4 → 6 比较气声感与声线变化；试听已对齐响度。",
+      "figure": "media/6eebad17861c8b6073fbbbc51a82a8558fc778dc850fcd4c8461a366e0120e7e.png"
+    },
+    "breathy_ZH-Tenor-1_120836ee_0000": {
+      "category": "气声风格",
+      "label": "ZH-Tenor-1 · 如果爱忘了",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "自然参考",
+          "media/a9adf3f4dc47e7b8d0a495e88c3e15a8e2fbaa5a8c87bb6f86e21ad16ec7c1dd.wav"
+        ],
+        [
+          "真实气声参考",
+          "media/392c67ea8a13da92ff9eb1d6724fd38aa3df86ae7aefcad271551e5b8c66c678.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/c5ce03fb5247fa6e58628338d8fb61e55643ac772dfcdc3c4948838390aa748d.wav"
+        ],
+        [
+          "气声 · α=2",
+          "media/d29d2ee344f22919373cf33f2fea7514c26506c91ddb608fc0de4359e58ef857.wav"
+        ],
+        [
+          "气声 · α=4",
+          "media/9798789b7e5c5cd7dbcd23da692cd7758f0f999541bcac2af04143e1293bd280.wav"
+        ],
+        [
+          "气声 · α=6",
+          "media/a449d12f15958ef5e085d3012d10b24f4f057770a8e72e040e49c7965e8a6b0b.wav"
+        ],
+        [
+          "替换为气声参考",
+          "media/5292b93af9ff65a26f6d46d1178acf27f35dbb0a8bad497a35b95a3e49b0812b.wav"
+        ]
+      ],
+      "note": "各例使用同一个总体气声方向，源 F0、自然参考提示和随机种子固定。按 α=0 → 2 → 4 → 6 比较气声感与声线变化；试听已对齐响度。",
+      "figure": "media/6eebad17861c8b6073fbbbc51a82a8558fc778dc850fcd4c8461a366e0120e7e.png"
     }
   },
   "sources": {
@@ -721,6 +881,7 @@
     "pitch_response": "media/9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928.png"
   },
   "adapter": "energy_adapter.pt",
+  "breathy_direction": "breathy_direction.pt",
   "files": {
     "media/5b815fd931ad936b5ca5d24d6078134e052f5ce4c3e3f1968c36a2bd83efce4b.wav": {
       "sha256": "5b815fd931ad936b5ca5d24d6078134e052f5ce4c3e3f1968c36a2bd83efce4b",
@@ -1222,9 +1383,133 @@
       "sha256": "b66ee05fd26ba742f0ec8b51cbe49ec2d8090b60fcba3552c7cc8a7e5721fec2",
       "bytes": 84048
     },
+    "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav": {
+      "sha256": "e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103",
+      "bytes": 420758
+    },
+    "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav": {
+      "sha256": "25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc",
+      "bytes": 441044
+    },
+    "media/348128ff3b1139bf8457ad4863282650aa9ea6c280205dfd89795265e1bff0f4.wav": {
+      "sha256": "348128ff3b1139bf8457ad4863282650aa9ea6c280205dfd89795265e1bff0f4",
+      "bytes": 441044
+    },
+    "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav": {
+      "sha256": "9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330",
+      "bytes": 419884
+    },
+    "media/48bdd1a93dc2ab99c1581d699311a0d5d47a6442019939a1537c378ba0ff5742.wav": {
+      "sha256": "48bdd1a93dc2ab99c1581d699311a0d5d47a6442019939a1537c378ba0ff5742",
+      "bytes": 419884
+    },
+    "media/50698d1328c792b8a32e78b0b2991af0925fe1dffb00d183c7bd433dfb5f6ad6.wav": {
+      "sha256": "50698d1328c792b8a32e78b0b2991af0925fe1dffb00d183c7bd433dfb5f6ad6",
+      "bytes": 419884
+    },
+    "media/29ffcb9f464ab1b393a69c668e21cd5688b9a085b1fbc89ce921f1281049659d.wav": {
+      "sha256": "29ffcb9f464ab1b393a69c668e21cd5688b9a085b1fbc89ce921f1281049659d",
+      "bytes": 419884
+    },
+    "media/a237f6453e70524710b44c9d6dd0c2bdbe7de6a95b7c189872b521aa6a788674.wav": {
+      "sha256": "a237f6453e70524710b44c9d6dd0c2bdbe7de6a95b7c189872b521aa6a788674",
+      "bytes": 419884
+    },
+    "media/6eebad17861c8b6073fbbbc51a82a8558fc778dc850fcd4c8461a366e0120e7e.png": {
+      "sha256": "6eebad17861c8b6073fbbbc51a82a8558fc778dc850fcd4c8461a366e0120e7e",
+      "bytes": 151666
+    },
+    "media/8fd7a378d08d03ffc67f06a5ec0f1ae3e500726b381ff4a734e93564e628fd2e.wav": {
+      "sha256": "8fd7a378d08d03ffc67f06a5ec0f1ae3e500726b381ff4a734e93564e628fd2e",
+      "bytes": 441044
+    },
+    "media/bbd979bbf48e6ba4b8a25f25f36e41579f117605333609dfe52ef8ce23819d8f.wav": {
+      "sha256": "bbd979bbf48e6ba4b8a25f25f36e41579f117605333609dfe52ef8ce23819d8f",
+      "bytes": 441044
+    },
+    "media/8c7d8739dbdd0e8d68b9f8826d90a20dc52b4f7d66c2d3d29256b2286a03c85e.wav": {
+      "sha256": "8c7d8739dbdd0e8d68b9f8826d90a20dc52b4f7d66c2d3d29256b2286a03c85e",
+      "bytes": 419884
+    },
+    "media/467220bb48ef91865e97d3a3862eca646f3b11b59adba03a929289ba7758438b.wav": {
+      "sha256": "467220bb48ef91865e97d3a3862eca646f3b11b59adba03a929289ba7758438b",
+      "bytes": 419884
+    },
+    "media/065e702239c4ec7f4dc90abcd15a9fbd0f2dfc9ab877d8e76336108cb880e311.wav": {
+      "sha256": "065e702239c4ec7f4dc90abcd15a9fbd0f2dfc9ab877d8e76336108cb880e311",
+      "bytes": 419884
+    },
+    "media/4a0f10e905e1d03b282b3b496540c9f742d26661a001b294f7d45cf761c37cd1.wav": {
+      "sha256": "4a0f10e905e1d03b282b3b496540c9f742d26661a001b294f7d45cf761c37cd1",
+      "bytes": 419884
+    },
+    "media/89121519d6410ae372ad3e8ce165b20505b65027080a5e3d03143a1576000d76.wav": {
+      "sha256": "89121519d6410ae372ad3e8ce165b20505b65027080a5e3d03143a1576000d76",
+      "bytes": 419884
+    },
+    "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav": {
+      "sha256": "a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d",
+      "bytes": 441044
+    },
+    "media/54bb177f42e81ec13f2796a70839177b74030447adf1121067095c344a86c6c1.wav": {
+      "sha256": "54bb177f42e81ec13f2796a70839177b74030447adf1121067095c344a86c6c1",
+      "bytes": 441044
+    },
+    "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav": {
+      "sha256": "0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7",
+      "bytes": 355372
+    },
+    "media/74e4af80e1248e4d280a46bbbae8d188a01685714d6dd161445cce181983b0a2.wav": {
+      "sha256": "74e4af80e1248e4d280a46bbbae8d188a01685714d6dd161445cce181983b0a2",
+      "bytes": 355372
+    },
+    "media/effff7dae813877cbc1f6e190022f73f4aa4dd1130b9678ccd5d08047bdc7f7e.wav": {
+      "sha256": "effff7dae813877cbc1f6e190022f73f4aa4dd1130b9678ccd5d08047bdc7f7e",
+      "bytes": 355372
+    },
+    "media/3934c01a331cb79acb05afc54901ed9d4a63d600b8c599c10939cdcf36f568bf.wav": {
+      "sha256": "3934c01a331cb79acb05afc54901ed9d4a63d600b8c599c10939cdcf36f568bf",
+      "bytes": 355372
+    },
+    "media/5b0222f252952c9b17db829ecf38f7ef6ede90805ab9ce57d4b2704a77b95bd5.wav": {
+      "sha256": "5b0222f252952c9b17db829ecf38f7ef6ede90805ab9ce57d4b2704a77b95bd5",
+      "bytes": 355372
+    },
+    "media/a9adf3f4dc47e7b8d0a495e88c3e15a8e2fbaa5a8c87bb6f86e21ad16ec7c1dd.wav": {
+      "sha256": "a9adf3f4dc47e7b8d0a495e88c3e15a8e2fbaa5a8c87bb6f86e21ad16ec7c1dd",
+      "bytes": 441044
+    },
+    "media/392c67ea8a13da92ff9eb1d6724fd38aa3df86ae7aefcad271551e5b8c66c678.wav": {
+      "sha256": "392c67ea8a13da92ff9eb1d6724fd38aa3df86ae7aefcad271551e5b8c66c678",
+      "bytes": 441044
+    },
+    "media/c5ce03fb5247fa6e58628338d8fb61e55643ac772dfcdc3c4948838390aa748d.wav": {
+      "sha256": "c5ce03fb5247fa6e58628338d8fb61e55643ac772dfcdc3c4948838390aa748d",
+      "bytes": 355372
+    },
+    "media/d29d2ee344f22919373cf33f2fea7514c26506c91ddb608fc0de4359e58ef857.wav": {
+      "sha256": "d29d2ee344f22919373cf33f2fea7514c26506c91ddb608fc0de4359e58ef857",
+      "bytes": 355372
+    },
+    "media/9798789b7e5c5cd7dbcd23da692cd7758f0f999541bcac2af04143e1293bd280.wav": {
+      "sha256": "9798789b7e5c5cd7dbcd23da692cd7758f0f999541bcac2af04143e1293bd280",
+      "bytes": 355372
+    },
+    "media/a449d12f15958ef5e085d3012d10b24f4f057770a8e72e040e49c7965e8a6b0b.wav": {
+      "sha256": "a449d12f15958ef5e085d3012d10b24f4f057770a8e72e040e49c7965e8a6b0b",
+      "bytes": 355372
+    },
+    "media/5292b93af9ff65a26f6d46d1178acf27f35dbb0a8bad497a35b95a3e49b0812b.wav": {
+      "sha256": "5292b93af9ff65a26f6d46d1178acf27f35dbb0a8bad497a35b95a3e49b0812b",
+      "bytes": 355372
+    },
     "energy_adapter.pt": {
       "sha256": "384f922be2ad7f62e73476b4fd0d1599456b6c5d7aee7920bef8dacb594c1303",
       "bytes": 1001203
+    },
+    "breathy_direction.pt": {
+      "sha256": "b4d9a044e3457dc503186c37a23e3b8397bfaf0b02c9cbf0a70a7fd8ef47b109",
+      "bytes": 3247
     },
     "media/f2ccf1b274c40e370fcbb7ad5613c940d12f4e557d6cc3ce11f129de710c2fee.wav": {
       "sha256": "f2ccf1b274c40e370fcbb7ad5613c940d12f4e557d6cc3ce11f129de710c2fee",
@@ -1259,5 +1544,5 @@
       "bytes": 58607
     }
   },
-  "provenance": "Curated NUS-48E, M4Singer and project-prompt excerpts, existing experimental outputs and plots; original preview scaling preserved."
+  "provenance": "Curated NUS-48E, M4Singer, GTSinger and project-prompt excerpts; existing experimental outputs, plots and paired breathy direction; original preview scaling preserved."
 }

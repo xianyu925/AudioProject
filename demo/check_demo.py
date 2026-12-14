@@ -42,10 +42,11 @@ def decoded(value):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--url",default="http://127.0.0.1:7861")
-    p.add_argument("--device",default="cuda:1")
+    p.add_argument("--device",default="cuda:0")
     p.add_argument("--skip-long",action="store_true")
+    p.add_argument("--output-dir",type=Path,default=ROOT/"demo/outputs/verification")
     a = p.parse_args()
-    out = ROOT/"demo/outputs/verification"
+    out = a.output_dir
     out.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4)
     catalog = Catalog()
@@ -56,6 +57,9 @@ def main():
         assert page.status_code==200 and "YingMusic" in page.text
         config = http.get(a.url+"/config").json()
         assert any(c["type"]=="audio" and "microphone" in c["props"].get("sources",[]) for c in config["components"])
+        alpha_slider = next(c for c in config["components"] if c["type"]=="slider" and c["props"].get("label")=="气声强度 · α")
+        assert alpha_slider["props"]["minimum"]==0 and alpha_slider["props"]["maximum"]==6
+        assert alpha_slider["props"]["value"]==0
         result["checks"]["homepage_and_recording_component"] = "passed"
         # Real same-origin media delivery, including Range support used by players.
         sample = next(iter(catalog.sources.values()))
@@ -97,7 +101,7 @@ def main():
     assert meta["extra_semitones"]==0 and meta["total_semitones"]==meta["baseline_shift_semitones"]
     result["checks"]["upload_and_conversion"] = {"baseline_shift":meta["baseline_shift_semitones"],"duration":len(b0)/SR}
     print("Applying +1 semitone relative to converted baseline…",flush=True)
-    shifted = client.predict(handle_file(src),handle_file(ref),1,False,0,"均匀",0,api_name="/apply_controls")
+    shifted = client.predict(handle_file(src),handle_file(ref),1,False,0,"均匀",0,0,api_name="/apply_controls")
     sm = json.loads(Path(path(shifted[2])).read_text())
     assert sm["total_semitones"]==meta["baseline_shift_semitones"]+1
     decoded(shifted[0]); before_gain = decoded(shifted[1])
@@ -110,23 +114,45 @@ def main():
     result["checks"]["output_gain"] = {"requested_db":6,"measured_db":gain,"baseline_unchanged":True}
     restored = client.predict(handle_file(src),handle_file(ref),api_name="/restore_baseline")
     assert np.array_equal(decoded(restored[0]),decoded(restored[1]))
-    neutral = client.predict(handle_file(src),handle_file(ref),0,True,0,"均匀",0,api_name="/apply_controls")
+    neutral = client.predict(handle_file(src),handle_file(ref),0,True,0,"均匀",0,0,api_name="/apply_controls")
     assert np.array_equal(decoded(neutral[0]),decoded(neutral[1]))
     result["checks"]["restore_and_zero_energy_exact"] = "passed"
-    print("Testing trained EnergyAdapter and joint +1 pitch / +3 energy controls…",flush=True)
-    adapted = client.predict(handle_file(src),handle_file(ref),1,True,3,"均匀",0,api_name="/apply_controls")
+    print("Testing breathy alpha=2 / 6, cached variants and output gain…",flush=True)
+    breathy = client.predict(handle_file(src),handle_file(ref),0,False,0,"均匀",0,2,api_name="/apply_controls")
+    bw = decoded(breathy[1])
+    bm = json.loads(Path(path(breathy[2])).read_text())
+    assert bm["breathy_alpha"]==2 and bm["breathy_direction_sha256"] and bm["extra_semitones"]==0
+    assert not np.array_equal(decoded(breathy[0]),bw)
+    strong = client.predict(handle_file(src),handle_file(ref),0,False,0,"均匀",0,6,api_name="/apply_controls")
+    sw = decoded(strong[1])
+    assert not np.array_equal(sw,bw)
+    cached = client.predict(handle_file(src),handle_file(ref),0,False,0,"均匀",0,6,api_name="/apply_controls")
+    assert np.array_equal(decoded(cached[1]),sw)
+    louder = client.predict(handle_file(src),handle_file(ref),6,api_name="/set_volume")
+    lm = json.loads(Path(path(louder[2])).read_text())
+    assert lm["breathy_alpha"]==6
+    lw = decoded(louder[1]); active = np.abs(sw)>1e-3
+    measured = float(np.median(20*np.log10(np.abs(lw[active]/sw[active]))))
+    assert abs(measured-6)<0.05
+    reset = client.predict(handle_file(src),handle_file(ref),api_name="/restore_baseline")
+    rm = json.loads(Path(path(reset[2])).read_text())
+    assert rm["breathy_alpha"]==0 and reset[-1]==0 and np.array_equal(decoded(reset[0]),decoded(reset[1]))
+    result["checks"]["breathy_alpha_cache_gain_and_restore"] = {"alphas":[2,6],"cached_exact":True,
+        "output_gain_db":measured,"reset_alpha":0}
+    print("Testing joint +1 pitch / +3 energy / alpha=2 controls…",flush=True)
+    adapted = client.predict(handle_file(src),handle_file(ref),1,True,3,"均匀",0,2,api_name="/apply_controls")
     decoded(adapted[1])
     am = json.loads(Path(path(adapted[2])).read_text())
-    assert am["energy_adapter"] and am["energy_target_db"]==3 and am["extra_semitones"]==1
-    result["checks"]["trained_energy_adapter_joint_control"] = "passed"
+    assert am["energy_adapter"] and am["energy_target_db"]==3 and am["extra_semitones"]==1 and am["breathy_alpha"]==2
+    result["checks"]["pitch_energy_breathy_joint_control"] = "passed"
     # A second browser client has an independent fixed baseline and session ID.
     second = Client(a.url,verbose=False,httpx_kwargs={"trust_env":False},download_files=out/"second_client")
     bass = catalog.sources["男低音 · Bass-1"]
     bassref = catalog.references["Bass-1 · 男低音"]
     male_base = second.predict(handle_file(bass),handle_file(bassref),False,30,2026,api_name="/convert")
     print("Testing octave up on a male baseline…",flush=True)
-    male_up = second.predict(handle_file(bass),handle_file(bassref),12,False,0,"均匀",0,api_name="/apply_controls")
-    client.predict(handle_file(src),handle_file(ref),0,False,0,"均匀",0,api_name="/apply_controls")
+    male_up = second.predict(handle_file(bass),handle_file(bassref),12,False,0,"均匀",0,0,api_name="/apply_controls")
+    client.predict(handle_file(src),handle_file(ref),0,False,0,"均匀",0,0,api_name="/apply_controls")
     result["checks"]["two_client_session_isolation"] = "passed"
     from hf_utils import load_custom_model_from_hf
     from modules.rmvpe import RMVPE
@@ -160,7 +186,13 @@ def main():
         long_result = second.predict(handle_file(str(fixture)),handle_file(ref),True,20,2026,api_name="/convert")
         long_decoded = decoded(long_result[1])
         assert abs(len(long_decoded)/SR-34)<0.06
-        result["checks"]["long_audio_chunk_stitching"] = {"source_seconds":34,"output_seconds":len(long_decoded)/SR}
+        long_breathy = second.predict(handle_file(str(fixture)),handle_file(ref),0,False,0,"均匀",0,4,api_name="/apply_controls")
+        long_bw = decoded(long_breathy[1])
+        assert len(long_bw)==len(long_decoded) and not np.array_equal(long_bw,long_decoded)
+        long_meta = json.loads(Path(path(long_breathy[2])).read_text())
+        assert long_meta["breathy_alpha"]==4
+        result["checks"]["long_audio_chunk_stitching"] = {"source_seconds":34,"output_seconds":len(long_decoded)/SR,
+            "breathy_alpha":4,"breathy_output_seconds":len(long_bw)/SR}
     passed = all(result["checks"][k]["passed"] for k in ("pitch_plus_one","male_octave_up"))
     weak = result["checks"]["male_octave_up"]["frame_following_weak"]
     result["status"] = ("passed_with_model_limits" if weak else "passed") if passed else "failed_pitch_check"

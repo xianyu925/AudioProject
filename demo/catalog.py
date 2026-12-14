@@ -16,8 +16,9 @@ ENERGY = ROOT/"experiments/energy_adapter/outputs/m4_energy_v1"
 PITCH = ROOT/"experiments/pitch_shift/outputs/nus20_v1"
 OCTAVE = ROOT/"experiments/octave_style/outputs/male_octave_v1"
 FOLLOW = ROOT/"experiments/pitch_following/outputs/nus48e_full"
+BREATHY = ROOT/"experiments/style_vector/outputs/gtsinger_breathy_alpha_v1"
 CONVERSION = FOLLOW/"conversion/seed_2026"
-CATEGORIES = ["音高跟随与歌词", "EnergyAdapter", "小幅移调", "男声升八度"]
+CATEGORIES = ["音高跟随与歌词", "EnergyAdapter", "小幅移调", "男声升八度", "气声风格"]
 CONTROLS = {"整体变轻 −6 dB":"quieter", "整体增强 +6 dB":"louder", "由轻到强":"crescendo", "增强起伏":"contrast"}
 
 
@@ -167,6 +168,18 @@ class Catalog:
                 "note":"这些试听音频已对齐响度。比较轻薄感、气息感、换人感和失真；尚无人工假声标签，音高翻倍本身不能判定假声。"+
                     (" Tenor-2_higher 的 RMVPE 与 pYIN 均提示较多帧未跟随目标。" if identifier=="Tenor-2_higher" else ""),
                 "figure":image(OCTAVE/"report_assets"/(identifier+".png"))}
+        for case in load(BREATHY/"spec.json")["cases"]:
+            identifier = "breathy_"+case["case_id"]
+            d = BREATHY/"preview_audio"/case["case_id"]
+            names = [("源歌声","source"),("自然参考","natural_reference"),("真实气声参考","breathy_reference"),
+                ("转换基准 · α=0","alpha_0"),("气声 · α=2","alpha_2"),
+                ("气声 · α=4","alpha_4"),("气声 · α=6","alpha_6"),
+                ("替换为气声参考","generated_breathy_reference")]
+            self.items[identifier] = {"category":CATEGORIES[4],
+                "label":case["target_singer"]+" · "+case["reference_song"],
+                "audio":listening_group(identifier,[(label,d/(name+".wav"),0,None) for label,name in names]),
+                "note":"各例使用同一个总体气声方向，源 F0、自然参考提示和随机种子固定。按 α=0 → 2 → 4 → 6 比较气声感与声线变化；试听已对齐响度。",
+                "figure":image(BREATHY/"figures/acoustic_response.png")}
         # Fast, short inputs for live conversion, physically copied into the cache.
         for label,src in (("英文清唱 · JTAN",PITCH/"audio/nus_JTAN_07_to_JLEE/source.wav"),
                           ("男低音 · Bass-1",OCTAVE/"audio/Bass-1_lower/source.wav"),

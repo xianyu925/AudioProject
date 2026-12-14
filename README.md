@@ -1,216 +1,106 @@
-# YingMusic-SVC: Real-World Robust Zero-Shot Singing Voice Conversion with Flow-GRPO and Singing-Specific Inductive Biases
+# YingMusic Studio
 
----
-
-<div align="center">
-
-[![Paper](https://img.shields.io/badge/Paper-YingMusic--SVC-blue)](https://arxiv.org/abs/2512.04793)
-[![Hugging Face](https://img.shields.io/badge/🤗%20HuggingFace-YingMusic--SVC-yellow)](https://huggingface.co/GiantAILab/YingMusic-SVC)
-[![ModelScope](https://img.shields.io/badge/🔮%20ModelScope-YingMusic--SVC-purple)](https://www.modelscope.cn/models/giantailab/YingMusic-SVC/)
-[![Demo Page](https://img.shields.io/badge/🎧%20Demo%20Page-YingMusic--SVC-brightgreen)](https://giantailab.github.io/YingMusic-SVC)
-
-
-
-[//]: # ([![Hugging Face]&#40;https://img.shields.io/badge/Demo-YingMusic--SVC-green&#41;]&#40;&#41;)
-
-</div>
-
----
-
-## Overview ✨
-
-<p align="center">
-  <img src="figs/head.jpeg" width="720" alt="pipeline">
-</p>
-
-Singing voice conversion (SVC) aims to render the target singer’s timbre while preserving melody and lyrics. However, existing zero-shot SVC systems remain fragile in real songs due to harmony interference, F0 errors, and the lack of inductive biases for singing.
-We propose **YingMusic-SVC**, a robust zero-shot framework that unifies continuous pre-training, robust supervised fine-tuning, and Flow-GRPO reinforcement learning. Our model introduces a singing-trained RVC timbre shifter for timbre–content disentanglement, an F0-aware timbre adaptor for dynamic vocal expression, and an energy-balanced rectified flow matching loss to enhance high-frequency fidelity.
-Experiments on a graded multi-track benchmark show that YingMusic-SVC achieves consistent improvements over strong open-source baselines in timbre similarity, intelligibility, and perceptual naturalness—especially under accompanied and harmony-contaminated conditions—demonstrating its effectiveness for real-world SVC deployment.
-
-### 🔧 Key Features  
-- **Three‑Stage Training Pipeline**  
-  - **CPT**: Continuous Pre-Training with singing‑trained modules  
-  - **SFT**: Robust Supervised Fine-Tuning with *F0 perturbation* & *harmony augmentation*  
-  - **RL (Flow‑GRPO)**: Multi-reward reinforcement learning for perceptual quality  
-
-- **Singing-Specific Inductive Biases**  
-  - 🎼 **RVC-based Timbre Shifter** (trained on 120 singers)  
-  - 🎚️ **F0‑Aware Fine-Grained Timbre Adaptor**  
-  - 🔊 **Energy-balanced Flow Matching Loss** (enhanced high-frequency details)
-
----
-
-
-<p align="center">
-  <img src="figs/svc_main.jpg" width="720" alt="pipeline">
-</p>
-
----
-
-## News & Updates 🗞️
-- **2025-11-26**: Released our accompany separator inference CLI and model ckpt
-- **2025-11-26**: Released gradio app for easy try    
-- **2025-11-25**: Released technical report
-- **2025-11-25**: Initial YingMusic-SVC inference CLI  
-- **2025-11-25**: Released model checkpoint  
-- **2025-11-25**: Released multi-track benchmark
-
----
-
-## Installation 🛠️
+基于 [YingMusic-SVC](https://github.com/GiantAILab/YingMusic-SVC) 构建的歌声转换 Demo，支持录音、音频上传、参考音色转换、气声控制、音高与音量调整，以及实验对照试听。
 
 ```bash
-git clone https://github.com/GiantAILab/YingMusic-SVC.git
-cd YingMusic-SVC
-
-conda create -n ymsvc python=3.10
-conda activate ymsvc
-pip install -r requirements.txt
-
-# install ffmpeg & sox
-sudo apt update
-sudo apt install -y sox libsox-fmt-all
-sudo apt install -y ffmpeg
+git clone https://github.com/xianyu925/AudioProject.git
+cd AudioProject
 ```
 
----
+## 环境配置
 
-## Quick Start 🚀
+当前验证环境：Linux、Python 3.10、PyTorch 2.7.1（CUDA 12.8）、RTX 5090。新机器按以下步骤配置，命令在项目根目录执行。
 
-### 1. **accompany separation**
+歌声转换使用 NVIDIA 显卡；试听素材随仓库提供。
 
+**1. 安装系统依赖（Ubuntu / Debian）**
 
 ```bash
-
-cd accom_separation
-bash infer.sh
-
+sudo apt-get update
+sudo apt-get install -y ffmpeg sox libsox-fmt-all libsndfile1
 ```
 
-### 2. **SVC Inference**
+**2. 创建 Python 环境**
 
 ```bash
-bash my_infer.sh
+conda create -n ymsvc-pitch python=3.10 -y
+conda activate ymsvc-pitch
+python -m pip install --upgrade pip
 ```
 
-### 3. **Gradio APP**
+**3. 安装 PyTorch 和项目依赖**
 
 ```bash
-python gradio_app.py
+python -m pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 \
+  --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### 4. **Experiment Studio**
+PyTorch 安装命令采用[官方版本组合](https://pytorch.org/get-started/previous-versions/#v271)。
+
+**4. 检查 CUDA 计算**
 
 ```bash
-python demo/app.py --device cuda:1 --port 7861
+python - <<'PY'
+import torch
+print("PyTorch:", torch.__version__)
+print("GPU:", torch.cuda.get_device_name(0))
+print("CUDA 计算:", (torch.ones(1, device="cuda:0") * 2).item())
+PY
 ```
 
-The local studio includes the curated experiment listening gallery, microphone
-recording, uploaded-audio SVC, extra semitone control, output gain and the trained
-EnergyAdapter. See [demo/README.md](demo/README.md) for setup, remote VSCode access
-and the distinction between output gain and learned energy editing.
+## 模型准备
 
-## Repository contents and version control
+激活 `ymsvc-pitch` 环境后，在项目根目录联网下载模型：
 
-| Category | Files / directories | Policy |
-|---|---|---|
-| SVC implementation | `my_inference.py`, `hf_utils.py`, `mm4.py`, `modules/`, `configs/`, `Remix/`, `utils/` | Keep tracked; modules can be imported even when their optional model branch is inactive. |
-| Applications | `gradio_app.py`, `demo/*.py`, `demo/style.css`, `demo/vendor/`, CLI shell scripts | Keep tracked. The original app retains the separation/mixing workflow; the studio presents the experiments. |
-| Reproducible experiment sources | `experiments/*/*.py`, `*.js`, `*.md`, experiment-local ignore rules | Commit source code and documentation; ignore each experiment's `outputs/` directory. |
-| Published assets | `demo/assets/`, `docs/`, `figs/`, `prompts/`, `experiments/pitch_following/report_figures/` | Keep the selected audio, images, manifests and small demo Adapter needed by the UI and reports. |
-| Upstream features and documentation | `accom_separation/` sources and YAML config, its published sample, `tech_report/`, `LICENSE.txt`, `requirements.txt` | Retain while the original CLI/app and upstream references remain supported. |
-| Local runtime material | `data/`, `checkpoints/`, `.cache/`, `outputs/`, `demo/outputs/`, `experiments/**/outputs/`, separation outputs | Ignore; retain locally as needed. Main pretrained models and full datasets are downloaded separately. |
-| Machine / scratch material | `.vscode/`, `work/`, local environment files | Ignore. |
-| Generated Python bytecode | `__pycache__/`, `*.pyc`, `*.pyo` | Ignore and remove from the Git index if previously tracked. |
+```bash
+export HF_HUB_OFFLINE=0
+export TRANSFORMERS_OFFLINE=0
 
-Published report media is intentional: the HTML/Markdown references both MP3
-playback copies and original WAV downloads. Removing either requires updating
-the report and its media manifest together. Do not blanket-ignore all audio,
-images or `.pt` files: `demo/assets/energy_adapter.pt` is a small required
-published artifact.
+hf download GiantAILab/YingMusic-SVC YingMusic-SVC-full.pt \
+  --revision da6b73938afeb7ede4c8d93ef007af2abb04ef49 \
+  --local-dir checkpoints/YingMusic-SVC
 
-`accom_separation/meta_datas.txt` and `newmeta_datas.txt` currently have no
-references in the shipped code; they are optional upstream metadata rather than
-runtime dependencies. Keep them until a separate source-pruning change decides
-whether to remove or archive them. Model alternatives also use dynamic imports,
-so an unused-looking filename alone is not sufficient evidence for removal.
+hf download lj1995/VoiceConversionWebUI rmvpe.pt \
+  --cache-dir checkpoints
 
-The authoritative experiment helpers remain in `experiments/`; the two copies in
-`demo/vendor/` are frozen publication snapshots recorded in `SOURCES.json`.
-Update them with `python demo/prepare_assets.py` when updating the published demo.
+hf download funasr/campplus campplus_cn_common.bin \
+  --cache-dir checkpoints
 
----
+hf download nvidia/bigvgan_v2_44khz_128band_512x config.json bigvgan_generator.pt \
+  --cache-dir checkpoints/hf_cache
 
-## Benchmark Datasets 📚
-
-We provide a **graded difficulty benchmark**, derived from 100+ multi-track studio songs:
-
-[🤗 Download](https://huggingface.co/datasets/GiantAILab/YingMusic-SVC_Difficulty-Graded_Benchmark)
-[🔮 Download](https://www.modelscope.cn/datasets/giantailab/YingMusic-SVC_Difficulty-Graded_Benchmark)
-
-| Level | Description |
-|-------|-------------|
-| **GT Leading** | Clean studio lead vocals |
-| **Mix Vocal** | Lead + harmony contamination |
-| **Ours Leading** | Extracted via our Band RoFormer separator |
-
-
----
-
-## Pretrained Models 🧪
-
-| Model              | Description                     | Link |
-|--------------------|--------------------------------|------|
-| **YingMusic-SVC-full** | RL-enhanced final model         | [![Hugging Face](https://img.shields.io/badge/🤗%20HuggingFace-YingMusic--SVC--Full-yellow)](https://huggingface.co/GiantAILab/YingMusic-SVC/blob/main/YingMusic-SVC-full.pt) |
-| **our BR separator** | Our accompany separation model | [![Hugging Face](https://img.shields.io/badge/🤗%20HuggingFace-BR--separator-yellow)](https://huggingface.co/GiantAILab/YingMusic-SVC/blob/main/bs_roformer.ckpt) |
-
-
----
-
-## Development Roadmap & TODO 🗺️
-- [x] our stem-separator inference CLI & model ckpt
-- [x] develop gradio app for YingMusic-SVC
-- [ ] benchmark one-click eval script
-
----
-
-## Acknowledgements 🙏  
-
-This project is built upon:
-
-- [Seed-VC](https://github.com/Plachtaa/seed-vc)
-
-[//]: # (- BigVGAN Vocoder  )
-
-[//]: # ()
-[//]: # (---)
-
-[//]: # ()
-[//]: # ()
-
-
-## Star 🌟 History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=GiantAILab/YingMusic-SVC&type=date&legend=top-left)](https://www.star-history.com/#GiantAILab/YingMusic-SVC&type=date&legend=top-left)
-
-
-## Citation 🧾
-
-
-If you use YingMusic‑SVC for research, please cite:
-
+hf download openai/whisper-small config.json model.safetensors preprocessor_config.json \
+  --cache-dir checkpoints/hf_cache
 ```
 
-@article{chen2025yingmusicsvc,
-  title={YingMusic-SVC: Real-World Robust Zero-Shot Singing Voice Conversion with Flow-GRPO and Singing-Specific Inductive Biases},
-  author={Chen, Gongyu and Zhang, Xiaoyu and Weng, Zhenqiang and Zheng, Junjie and Shen, Da and Ding, Chaofan and Zhang, Wei-Qiang and Chen, Zihao},
-  journal={arXiv preprint arXiv:2512.04793},
-  year={2025}
-}
+模型下载后从本地加载。精选试听音频、EnergyAdapter 权重和气声方向文件随仓库提供。
 
+## 启动 Demo
+
+在项目根目录执行：
+
+```bash
+conda activate ymsvc-pitch
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+python -B -u demo/app.py --device cuda:0 --port 7861
 ```
 
----
+浏览器访问 <http://127.0.0.1:7861>，即可上传或录制歌声进行转换、调整音高与音量、试听实验样例。
 
-## License 📝  
-Our code is released under MIT License.
+生成转换基准后，在“气声风格”中选择 α（0–6），点击“应用当前设置”。α=0 关闭气声，可与音高、能量和音量控制一起使用。“实验试听室”提供气声强度对照。
+
+- `--device cuda:0`：使用第 1 张显卡；第 2 张使用 `cuda:1`。
+- `--port 7861`：设置网页端口。
+- 首次转换时加载模型。保持终端运行，按 `Ctrl+C` 停止服务。
+
+**远程 VSCode 访问**
+
+1. 打开底部“端口 / Ports”面板，转发端口 `7861`。
+2. 点击“在浏览器中打开”，使用面板显示的本地地址。
+3. 录音时允许浏览器访问本机麦克风。
+
+## 相关链接
+
+[实验报告](docs/pitch-following/README.md) · [原项目](https://github.com/GiantAILab/YingMusic-SVC) · [原论文](https://arxiv.org/abs/2512.04793) · [代码许可证](LICENSE.txt)

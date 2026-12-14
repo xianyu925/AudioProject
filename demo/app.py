@@ -4,11 +4,19 @@ import logging
 import os
 from pathlib import Path
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 os.environ.setdefault("GRADIO_TEMP_DIR",str(ROOT/"demo/.cache/gradio"))
+# Gradio 5.23 falls back to a background copy when large uploaded temp files
+# cross filesystems. Keep both locations together so rename is atomic before
+# the upload response is returned and inference can read the completed file.
+upload_tmp = Path(os.environ["GRADIO_TEMP_DIR"])/"upload_tmp"
+upload_tmp.mkdir(parents=True,exist_ok=True)
+tempfile.tempdir = str(upload_tmp.resolve())
 os.environ.setdefault("NUMBA_CACHE_DIR",str(ROOT/"demo/.cache/numba"))
+os.environ.setdefault("MPLCONFIGDIR",str(ROOT/"demo/.cache/matplotlib"))
 os.environ.setdefault("HF_HUB_CACHE",str(ROOT/"checkpoints/hf_cache"))
 os.environ.setdefault("HF_HUB_OFFLINE","1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE","1")
@@ -42,7 +50,7 @@ def invoke(fn,*args):
         raise gr.Error("处理失败，详细原因已写入 demo 日志；请检查清唱输入与模型环境。") from exc
 
 
-def build_app(device="cuda:1"):
+def build_app(device="cuda:0"):
     catalog = Catalog()
     engine = StudioEngine(device=device)
     stats = catalog.overview()
@@ -58,11 +66,11 @@ def build_app(device="cuda:1"):
         progress(0.05,desc="提取音高与音色，生成转换基准；首次使用需要加载模型…")
         result = invoke(engine.create,source,reference,auto,int(steps),int(seed))
         progress(1,desc="完成")
-        return (*result,0,0,False,0,"均匀")
+        return (*result,0,0,False,0,"均匀",0)
 
-    def apply(identifier,source,reference,semitones,enabled,energy,pattern,gain,progress=gr.Progress()):
-        progress(0.1,desc="按当前音高与力度重新合成…")
-        result = invoke(engine.apply,identifier,source,reference,semitones,enabled,energy,pattern,gain)
+    def apply(identifier,source,reference,semitones,enabled,energy,pattern,gain,breathy_alpha=0,progress=gr.Progress()):
+        progress(0.1,desc="按当前音高、气声与能量设置重新合成…")
+        result = invoke(engine.apply,identifier,source,reference,semitones,enabled,energy,pattern,gain,breathy_alpha)
         progress(1,desc="完成")
         return result
 
@@ -73,7 +81,7 @@ def build_app(device="cuda:1"):
 
     def restore(identifier,source,reference):
         result = invoke(engine.apply,identifier,source,reference,0,False,0,"均匀",0)
-        return (*result,0,0,False,0,"均匀")
+        return (*result,0,0,False,0,"均匀",0)
 
     def preset_source(name):
         return catalog.sources[name],*invalidate()
@@ -102,8 +110,8 @@ def build_app(device="cuda:1"):
         identifier = gr.State(value=None,time_to_live=3600)
         bars = "".join(f'<i style="height:{n}px"></i>' for n in (18,35,56,43,83,115,72,103,134,85,60,97,68,42,57,29,16))
         gr.HTML(f'''<header class="studio-hero"><div><div class="studio-brand">YINGMUSIC / SINGING VOICE LAB</div>
-<h1>一段歌声，更多可能。</h1><p>录下你的旋律，换一种声线。试听实验对照，再探索音高与强弱。</p>
-<div class="studio-badges"><span>现场录音 / 音频上传</span><span>参考音色转换</span><span>音高与音量控制</span></div></div>
+<h1>一段歌声，更多可能。</h1><p>录下你的旋律，换一种声线。试听实验对照，再探索音高、气声与强弱。</p>
+<div class="studio-badges"><span>现场录音 / 音频上传</span><span>参考音色转换</span><span>音高 / 气声 / 音量</span></div></div>
 <div class="wave-art" aria-hidden="true">{bars}</div></header>''')
         with gr.Tabs():
             with gr.Tab("转换工作台"):
@@ -135,7 +143,7 @@ def build_app(device="cuda:1"):
                             show_download_button=True,show_share_button=False)
                         edited_audio = gr.Audio(label="当前效果 · 可下载",type="filepath",interactive=False,
                             show_download_button=True,show_share_button=False)
-                        status = gr.Markdown("先生成转换基准，再调整音高或音量。",elem_classes="studio-status")
+                        status = gr.Markdown("先生成转换基准，再调整音高、气声或音量。",elem_classes="studio-status")
                         semitones = gr.Slider(-12,12,value=0,step=1,label="额外音高 · 半音",
                             info="相对转换后基准：+12 升八度，−12 降八度。点击下方“应用”后生效。")
                         with gr.Row():
@@ -146,13 +154,19 @@ def build_app(device="cuda:1"):
                             octave_up = gr.Button("+12",size="sm",min_width=45)
                         gain = gr.Slider(-12,12,value=0,step=0.5,label="输出音量 · dB",
                             info="松开滑块即更新，无需重新生成。为保留增益差异，两条试听使用共同防削波余量。")
+                        with gr.Accordion("气声风格",open=True):
+                            breathy_alpha = gr.Slider(0,6,value=0,step=0.5,label="气声强度 · α",
+                                info="0 关闭；逐步增加 α，比较气声感与声线变化。点击“应用当前设置”后生效。")
+                            with gr.Row():
+                                breathy_buttons = [(gr.Button(label,size="sm",min_width=50),value)
+                                    for label,value in (("关闭",0),("α = 2",2),("α = 4",4),("α = 6",6))]
                         with gr.Accordion("EnergyAdapter · 能量控制实验",open=False):
                             enabled = gr.Checkbox(value=False,label="启用已训练的 EnergyAdapter")
                             energy = gr.Slider(-6,6,value=0,step=0.5,label="能量变化目标 · dB")
                             pattern = gr.Radio(["均匀","渐强","渐弱"],value="均匀",label="变化方式")
                             gr.Markdown("这是生成模型的能量编辑，实际响度变化可能偏离目标；它不等于真实唱法或发声力度控制。")
                         with gr.Row():
-                            apply_button = gr.Button("应用音高与能量",variant="primary")
+                            apply_button = gr.Button("应用当前设置",variant="primary")
                             restore_button = gr.Button("恢复转换基准")
                         settings = gr.File(label="下载本次参数",interactive=False,visible=True)
                 gr.HTML('<div class="studio-note">麦克风由你正在使用的浏览器采集。远程访问请使用 VSCode 转发后的 localhost 地址，并允许浏览器使用麦克风。转换时请保留当前输入。</div>')
@@ -185,6 +199,7 @@ def build_app(device="cuda:1"):
 | EnergyAdapter | 冻结主模型，训练 248,960 参数；独立测试 | 能量响应 MAE：M4Singer {stats['energy_m4']:.2f} dB，NUS {stats['energy_nus']:.2f} dB；直接增益更准确 |
 | 小幅移调 | 20 对 × −2、−1、0、+1、+2 半音 | 以转换后基准为 0，观察音高、音色与能量变化 |
 | 男声升八度 | 3 位男歌手、6 个片段、24 条输出 | +12 的 Acc@50 为 {stats['octave_acc50']:.2f}%；音高变化不能单独证明假声 |
+| 气声风格 | GTSinger 配对方向，4 组 α = 0–6 对照 | 增大 α 可观察声学与音色变化，气声感通过试听比较 |
 """)
                 with gr.Row():
                     gr.Image(value=catalog.figure("energy_error"),
@@ -194,7 +209,7 @@ def build_app(device="cuda:1"):
         gr.HTML('<div class="studio-footer"><span>YingMusic-SVC · 实验与交互演示</span><span>清唱输入 / 固定转换基准 / 可下载结果</span></div>')
 
         live_outputs = [base_audio,edited_audio,settings,status]
-        resets = [semitones,gain,enabled,energy,pattern]
+        resets = [semitones,gain,enabled,energy,pattern,breathy_alpha]
         invalidate_outputs = [identifier,*live_outputs]
         source.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
         reference.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
@@ -202,12 +217,14 @@ def build_app(device="cuda:1"):
         reference_preset.change(preset_reference,inputs=reference_preset,outputs=[reference,*invalidate_outputs],api_name="load_reference")
         generate.click(create,inputs=[source,reference,auto,steps,seed],outputs=[identifier,*live_outputs,*resets],
             concurrency_id="svc",concurrency_limit=1,api_name="convert")
-        apply_button.click(apply,inputs=[identifier,source,reference,semitones,enabled,energy,pattern,gain],outputs=live_outputs,
+        apply_button.click(apply,inputs=[identifier,source,reference,semitones,enabled,energy,pattern,gain,breathy_alpha],outputs=live_outputs,
             concurrency_id="svc",concurrency_limit=1,api_name="apply_controls")
         gain.release(volume,inputs=[identifier,source,reference,gain],outputs=live_outputs,api_name="set_volume")
         restore_button.click(restore,inputs=[identifier,source,reference],outputs=[*live_outputs,*resets],api_name="restore_baseline")
         for button,value in ((octave_down,-12),(one_down,-1),(zero,0),(one_up,1),(octave_up,12)):
             button.click(lambda x=value:x,outputs=semitones,queue=False,api_name=False)
+        for button,value in breathy_buttons:
+            button.click(lambda x=value:x,outputs=breathy_alpha,queue=False,api_name=False)
         category.change(category_changed,inputs=category,outputs=[case,control],api_name="choose_experiment").then(
             gallery_case,inputs=[case,control],outputs=[gallery_note,gallery_figure,*players],api_name=False)
         case.change(gallery_case,inputs=[case,control],outputs=[gallery_note,gallery_figure,*players],api_name="load_experiment")
@@ -218,7 +235,7 @@ def build_app(device="cuda:1"):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--device",default="cuda:1")
+    p.add_argument("--device",default="cuda:0")
     p.add_argument("--host",default="127.0.0.1")
     p.add_argument("--port",type=int,default=7861)
     a = p.parse_args()
