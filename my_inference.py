@@ -2,10 +2,11 @@ import os
 
 import numpy as np
 
-os.environ['HF_HUB_CACHE'] = './checkpoints/hf_cache'
+os.environ.setdefault('HF_HUB_CACHE', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'checkpoints', 'hf_cache'))
 import shutil
 import warnings
 import argparse
+from pathlib import Path
 import torch
 import yaml
 warnings.simplefilter('ignore')
@@ -18,8 +19,9 @@ from Remix.auger import echo_then_reverb_save
 import torchaudio
 import librosa
 from modules.commons import str2bool
-from mm4 import preprocess_voice_conversion
+from mm4 import adjust_f0_semitones, preprocess_voice_conversion
 from hf_utils import load_custom_model_from_hf
+from demo.runtime import resolve_device, inference_context
 
 ########## tools ##########
 def str2bool(v):
@@ -42,6 +44,7 @@ def crossfade(chunk1, chunk2, overlap):
     return chunk2
 
 def load_models_api(args, device=torch.device("cuda")):
+    device = resolve_device(device)
     dit_checkpoint_path = args.checkpoint
     print(f'load model from {dit_checkpoint_path}')
     dit_config_path = args.config
@@ -112,12 +115,14 @@ def load_models_api(args, device=torch.device("cuda")):
         from transformers import AutoFeatureExtractor, WhisperModel
         whisper_name = model_params.speech_tokenizer.name
 
-        whisper_model = WhisperModel.from_pretrained(whisper_name, torch_dtype=torch.float16).to(device)
+        whisper_dtype = torch.float16 if device.type == "cuda" else torch.float32
+        whisper_model = WhisperModel.from_pretrained(whisper_name, torch_dtype=whisper_dtype).to(device)
         del whisper_model.decoder
         whisper_feature_extractor = AutoFeatureExtractor.from_pretrained(whisper_name)
 
         def semantic_fn(waves_16k):
             ori_inputs = whisper_feature_extractor([waves_16k.squeeze(0).cpu().numpy()],
+                                                   sampling_rate=16000,
                                                    return_tensors="pt",
                                                    return_attention_mask=True)
             ori_input_features = whisper_model._mask_input_features(
@@ -161,9 +166,33 @@ def load_models_api(args, device=torch.device("cuda")):
     )
 
 
-@torch.no_grad()
-def run_inference(args, model_bundle, device=torch.device("cuda"), pitch_shift_callback=None):
+def _align_source_f0(f0, mel_frames, hop_length, sample_rate, min_hz):
+    """Sample the 10 ms source F0 at the acoustic frames' actual centers."""
+    frames = torch.arange(mel_frames, device=f0.device, dtype=torch.float32)
+    previous = torch.nn.functional.interpolate(f0[:, None], size=mel_frames, mode="nearest")[:, 0]
+    # The mel window is padded by half of (n_fft - hop_length) on both sides.
+    positions = ((frames + 0.5) * hop_length * 100 / sample_rate).clamp(max=f0.size(1) - 1)
+    left = positions.floor().long()
+    right = (left + 1).clamp(max=f0.size(1) - 1)
+    left_hz, right_hz = f0[:, left], f0[:, right]
+    log_left, log_right = left_hz.clamp_min(1).log(), right_hz.clamp_min(1).log()
+    max_step = np.log(2) / 6
+    continuous = ((previous >= min_hz) & (left_hz >= min_hz) & (right_hz >= min_hz)
+                  & ((log_right - log_left).abs() <= max_step)
+                  & ((log_left - previous.clamp_min(1).log()).abs() <= max_step))
+    weight = (positions - left).to(dtype=f0.dtype)
+    interpolated = torch.where(left_hz == right_hz, left_hz, log_left.lerp(log_right, weight).exp())
+    return torch.where(continuous, interpolated, previous)
 
+
+@torch.no_grad()
+def run_inference(
+    args, model_bundle, device=torch.device("cuda"), pitch_shift_callback=None, *,
+    source_f0_transform=None, source_f0_observer=None, register_repair_observer=None,
+    target_style_transform=None, source_condition_transform=None,
+    repair_observer=None,
+):
+    device = resolve_device(device)
     dit_config_path = args.config
     config = yaml.safe_load(open(dit_config_path, "r"))
 
@@ -242,10 +271,30 @@ def run_inference(args, model_bundle, device=torch.device("cuda"), pitch_shift_c
                                               sample_frequency=16000)
     feat2 = feat2 - feat2.mean(dim=0, keepdim=True)
     style2 = campplus_model(feat2.unsqueeze(0))
+    source_style = target_style_transform(style2) if target_style_transform is not None else style2
 
+    proposed_f0 = None
+    check_register = False
+    try_alignment = False
+    repair_high = f0_condition and getattr(args, "repair_high", False)
     if f0_condition:
         F0_ori = f0_fn(ori_waves_16k[0], thred=0.03)
         F0_alt = f0_fn(converted_waves_16k[0], thred=0.03)
+        if source_f0_transform is not None:
+            F0_alt = source_f0_transform(F0_alt)
+        if repair_high:
+            if length_adjust != 1.0:
+                raise ValueError("High F0 repair requires the original timing")
+            from modules.high_f0_repair import (
+                MIN_EXTENDED_REGISTER_HZ, MIN_REGISTER_HZ, MIN_REGISTER_RUN, fast_high_pitch_frames,
+                prefer_aligned_pitch, register_mask, repair_high_f0,
+            )
+
+            source_samples = converted_waves_16k[0].cpu().numpy()
+            source_pitch = F0_alt
+            candidates = repair_high_f0(source_samples, source_pitch)
+            if np.any(candidates != F0_alt):
+                proposed_f0 = torch.from_numpy(candidates)[None]
 
         F0_ori = torch.from_numpy(F0_ori).to(device)[None]
         F0_alt = torch.from_numpy(F0_alt).to(device)[None]
@@ -253,86 +302,365 @@ def run_inference(args, model_bundle, device=torch.device("cuda"), pitch_shift_c
         voiced_F0_ori = F0_ori[F0_ori > 1]
         voiced_F0_alt = F0_alt[F0_alt > 1]
 
-        log_f0_alt = torch.log(F0_alt + 1e-5)
-        shifted_log_f0_alt = log_f0_alt.clone()
-        shifted_f0_alt = torch.exp(shifted_log_f0_alt)
-
-        # automatic f0 adjust
+        # Keep unvoiced F0 at zero for the length regulator's voiced mask.
         shifted_f0_alt, pitch_shift = preprocess_voice_conversion(
             voiced_f0_ori=voiced_F0_ori,
             voiced_f0_alt=voiced_F0_alt,
-            shifted_f0_alt=shifted_f0_alt,
+            shifted_f0_alt=F0_alt,
             enable_adaptive=True,
             max_shift_semitones=24,
-            forch_pitch_shift = forch_pitch_shift,
+            forch_pitch_shift=forch_pitch_shift,
         )
         print(f'automatic pitch shift {pitch_shift} semi tones')
-        # 实验脚本可在生成开始前记录实际移调量；默认调用方式保持不变。
         if pitch_shift_callback is not None:
             pitch_shift_callback(float(pitch_shift))
-
-
+        if repair_high:
+            original_condition = shifted_f0_alt[0].cpu().numpy()
+            check_register = np.count_nonzero(register_mask(
+                source_pitch, original_condition, minimum_hz=MIN_EXTENDED_REGISTER_HZ,
+            )) >= MIN_REGISTER_RUN
+            try_alignment = np.count_nonzero(fast_high_pitch_frames(original_condition)) >= 12
     else:
         F0_ori = None
-        F0_alt = None
         shifted_f0_alt = None
 
+    def synthesize(condition_f0, noise_chunks, contrast_f0=None, *, align_f0=False):
+        acoustic_f0 = condition_f0
+        if align_f0:
+            acoustic_f0 = _align_source_f0(
+                condition_f0, mel.size(2), mel_fn_args["hop_size"], mel_fn_args["sampling_rate"], MIN_REGISTER_HZ,
+            )
+        # Length regulation
+        cond, _, codes, commitment_loss, codebook_loss, style_cond = model.length_regulator(S_alt, ylens=target_lengths,
+                                                                                           n_quantizers=3,
+                                                                                           f0=acoustic_f0, style=source_style, return_style_residual=True)
+        if contrast_f0 is not None:
+            acoustic_contrast = contrast_f0
+            if align_f0:
+                acoustic_contrast = _align_source_f0(
+                    contrast_f0, mel.size(2), mel_fn_args["hop_size"], mel_fn_args["sampling_rate"], MIN_REGISTER_HZ,
+                )
+            lower_cond = model.length_regulator(
+                S_alt, ylens=target_lengths, n_quantizers=3, f0=acoustic_contrast,
+                style=source_style, return_style_residual=True,
+            )[0]
+            mask = (acoustic_contrast != acoustic_f0).float()[:, None]
+            mask = torch.nn.functional.interpolate(mask, size=cond.size(1), mode='nearest').transpose(1, 2)
+            cond = cond + 0.75 * mask * (cond - lower_cond)
+        if source_condition_transform is not None:
+            cond = source_condition_transform(cond, mel)
+        prompt_condition, _, codes, commitment_loss, codebook_loss, style_prompt = model.length_regulator(S_ori,
+                                                                                           ylens=target2_lengths,
+                                                                                           n_quantizers=3,
+                                                                                           f0=F0_ori, style=style2, return_style_residual=True)
 
-    # Length regulation
-    cond, _, codes, commitment_loss, codebook_loss, style_cond = model.length_regulator(S_alt, ylens=target_lengths,
-                                                                                       n_quantizers=3,
-                                                                                       f0=shifted_f0_alt, style=style2, return_style_residual=True)
-    prompt_condition, _, codes, commitment_loss, codebook_loss, style_prompt = model.length_regulator(S_ori,
-                                                                                       ylens=target2_lengths,
-                                                                                       n_quantizers=3,
-                                                                                       f0=F0_ori, style=style2, return_style_residual=True)
+        max_source_window = max_context_window - mel2.size(2)
+        # split source condition (cond) into chunks
+        processed_frames = 0
+        generated_wave_chunks = []
+        chunk_index = 0
+        # generate chunk by chunk and stream the output
+        while processed_frames < cond.size(1):
+            chunk_cond = cond[:, processed_frames:processed_frames + max_source_window]
+            is_last_chunk = processed_frames + max_source_window >= cond.size(1)
+            cat_condition = torch.cat([prompt_condition, chunk_cond], dim=1)
+            # use_style_residual
+            if use_style_residual:
+                chunk_style_cond = style_cond[:, processed_frames:processed_frames + max_source_window]
+                cat_style_cond = torch.cat([style_prompt, chunk_style_cond], dim=1)
+            else:
+                cat_style_cond=None
+            with inference_context(device, getattr(args, "inference_dtype", torch.float16 if fp16 else torch.float32)):
+                initial_noise = None
+                if noise_chunks is not None:
+                    if chunk_index == len(noise_chunks):
+                        noise_chunks.append(model.cfm.sample_noise(cat_condition))
+                    initial_noise = noise_chunks[chunk_index]
+                # Voice Conversion
+                vc_target = model.cfm.inference(cat_condition,
+                                                           torch.LongTensor([cat_condition.size(1)]).to(mel2.device),
+                                                           mel2, source_style, None, diffusion_steps,
+                                                           inference_cfg_rate=inference_cfg_rate, style_r=cat_style_cond,
+                                                           initial_noise=initial_noise)
+                chunk_index += 1
 
-    max_source_window = max_context_window - mel2.size(2)
-    # split source condition (cond) into chunks
-    processed_frames = 0
-    generated_wave_chunks = []
-    # generate chunk by chunk and stream the output
-    while processed_frames < cond.size(1):
-        chunk_cond = cond[:, processed_frames:processed_frames + max_source_window]
-        is_last_chunk = processed_frames + max_source_window >= cond.size(1)
-        cat_condition = torch.cat([prompt_condition, chunk_cond], dim=1)
-        # use_style_residual
-        if use_style_residual:
-            chunk_style_cond = style_cond[:, processed_frames:processed_frames + max_source_window]
-            cat_style_cond = torch.cat([style_prompt, chunk_style_cond], dim=1)
-        else:
-            cat_style_cond=None
-        with torch.autocast(device_type=device.type, dtype=torch.float16 if fp16 else torch.float32):
-            # Voice Conversion
-            vc_target = model.cfm.inference(cat_condition,
-                                                       torch.LongTensor([cat_condition.size(1)]).to(mel2.device),
-                                                       mel2, style2, None, diffusion_steps,
-                                                       inference_cfg_rate=inference_cfg_rate, style_r=cat_style_cond)
-
-            vc_target = vc_target[:, :, mel2.size(-1):]
-        vc_wave = vocoder_fn(vc_target.float()).squeeze()
-        vc_wave = vc_wave[None, :]
-        if processed_frames == 0:
-            if is_last_chunk:
-                output_wave = vc_wave[0].cpu().numpy()
+                vc_target = vc_target[:, :, mel2.size(-1):]
+            vc_wave = vocoder_fn(vc_target.float()).squeeze()
+            vc_wave = vc_wave[None, :]
+            if processed_frames == 0:
+                if is_last_chunk:
+                    output_wave = vc_wave[0].cpu().numpy()
+                    generated_wave_chunks.append(output_wave)
+                    break
+                output_wave = vc_wave[0, :-overlap_wave_len].cpu().numpy()
                 generated_wave_chunks.append(output_wave)
+                previous_chunk = vc_wave[0, -overlap_wave_len:]
+                processed_frames += vc_target.size(2) - overlap_frame_len
+            elif is_last_chunk:
+                output_wave = crossfade(previous_chunk.cpu().numpy(), vc_wave[0].cpu().numpy(), overlap_wave_len)
+                generated_wave_chunks.append(output_wave)
+                processed_frames += vc_target.size(2) - overlap_frame_len
                 break
-            output_wave = vc_wave[0, :-overlap_wave_len].cpu().numpy()
-            generated_wave_chunks.append(output_wave)
-            previous_chunk = vc_wave[0, -overlap_wave_len:]
-            processed_frames += vc_target.size(2) - overlap_frame_len
-        elif is_last_chunk:
-            output_wave = crossfade(previous_chunk.cpu().numpy(), vc_wave[0].cpu().numpy(), overlap_wave_len)
-            generated_wave_chunks.append(output_wave)
-            processed_frames += vc_target.size(2) - overlap_frame_len
-            break
-        else:
-            output_wave = crossfade(previous_chunk.cpu().numpy(), vc_wave[0, :-overlap_wave_len].cpu().numpy(),
-                                    overlap_wave_len)
-            generated_wave_chunks.append(output_wave)
-            previous_chunk = vc_wave[0, -overlap_wave_len:]
-            processed_frames += vc_target.size(2) - overlap_frame_len
-    vc_wave = torch.tensor(np.concatenate(generated_wave_chunks))[None, :].float()
+            else:
+                output_wave = crossfade(previous_chunk.cpu().numpy(), vc_wave[0, :-overlap_wave_len].cpu().numpy(),
+                                        overlap_wave_len)
+                generated_wave_chunks.append(output_wave)
+                previous_chunk = vc_wave[0, -overlap_wave_len:]
+                processed_frames += vc_target.size(2) - overlap_frame_len
+        return torch.tensor(np.concatenate(generated_wave_chunks))[None, :].float()
+
+    def measure(wave):
+        samples = torchaudio.functional.resample(wave[0], sr, 16000).numpy()
+        return samples, f0_fn(samples, thred=0.03)
+
+    noise_chunks = [] if proposed_f0 is not None or check_register or try_alignment else None
+
+    def render_variant(align_f0):
+        condition_f0 = shifted_f0_alt
+        vc_wave = synthesize(condition_f0, noise_chunks, align_f0=align_f0)
+        changed = 0
+        if noise_chunks is not None:
+            baseline_samples, baseline_pitch = measure(vc_wave)
+        if proposed_f0 is not None:
+            from modules.high_f0_repair import select_output_repairs, verify_output_repair
+
+            original_f0 = condition_f0[0].cpu().numpy()
+            proposed = adjust_f0_semitones(proposed_f0, pitch_shift)[0].numpy()
+
+            accepted = select_output_repairs(baseline_samples, baseline_pitch, original_f0, proposed)
+            accepted_count = np.count_nonzero(accepted != original_f0)
+            print(f"High F0 repair: {np.count_nonzero(proposed != original_f0)} proposed, "
+                  f"{accepted_count} confirmed by baseline output")
+            if accepted_count:
+                condition = torch.from_numpy(accepted).to(device)[None]
+                repaired_wave = synthesize(condition, noise_chunks, align_f0=align_f0)
+                repaired_samples, repaired_pitch = measure(repaired_wave)
+                if verify_output_repair(repaired_samples, baseline_pitch, repaired_pitch, original_f0, accepted):
+                    vc_wave = repaired_wave
+                    condition_f0 = condition
+                    baseline_samples, baseline_pitch = repaired_samples, repaired_pitch
+                    changed = accepted_count
+                else:
+                    print("High F0 repair: output verification kept the baseline")
+
+        register_repairs = []
+        if check_register:
+            from modules.high_f0_repair import (
+                MIN_REGISTER_GUIDANCE_RUN, blend_register_repairs, select_register_repairs,
+                shift_sustained_register_octaves, suppress_lower_octave, verify_register_repairs,
+            )
+
+            condition = condition_f0[0].cpu().numpy()
+
+            def integrate(candidate, spans, *, independent=False):
+                # A rejected fade must not discard a separate, successful region.
+                for _ in range(2):
+                    if not spans:
+                        break
+                    mixed = blend_register_repairs(vc_wave[0].numpy(), candidate, sr, spans)
+                    mixed_wave = torch.from_numpy(mixed)[None]
+                    samples, pitch = measure(mixed_wave)
+                    verified = verify_register_repairs(samples, pitch, condition, spans, require_pyin=independent)
+                    if verified == spans:
+                        if independent and verify_register_repairs(samples, pitch, condition, register_repairs) != register_repairs:
+                            break
+                        return mixed_wave, verified
+                    spans = verified
+                return vc_wave, []
+
+            spans = select_register_repairs(source_samples, baseline_samples, source_pitch, condition, baseline_pitch)
+            guidance_spans = [(start, end) for start, end in spans if end - start >= MIN_REGISTER_GUIDANCE_RUN]
+            if guidance_spans:
+                contrast_f0 = condition_f0.clone()
+                for start, end in guidance_spans:
+                    contrast_f0[:, start:end] *= 0.5
+                stronger_wave = synthesize(condition_f0, noise_chunks, contrast_f0=contrast_f0, align_f0=align_f0)
+                stronger_samples, stronger_pitch = measure(stronger_wave)
+                verified = verify_register_repairs(stronger_samples, stronger_pitch, condition, guidance_spans)
+                vc_wave, register_repairs = integrate(stronger_wave[0].numpy(), verified)
+            remaining = [span for span in spans if span not in register_repairs]
+            if remaining:
+                filtered = suppress_lower_octave(vc_wave[0].numpy(), baseline_pitch, sr, remaining)
+                vc_wave, recovered = integrate(filtered, remaining)
+                register_repairs = sorted(register_repairs + recovered)
+            pending = [span for span in guidance_spans if span not in register_repairs]
+            if pending:
+                current_samples, _ = measure(vc_wave)
+                shifted, verified = shift_sustained_register_octaves(vc_wave[0].numpy(), current_samples, condition, sr, pending)
+                vc_wave, recovered = integrate(shifted, verified, independent=True)
+                register_repairs = sorted(register_repairs + recovered)
+        return vc_wave, condition_f0, changed, register_repairs
+
+    selected = render_variant(False)
+    kept = []
+    keep_aligned = False
+    contour_spans, low_spans, bias_spans, periodic_spans, release_spans, vibrato_spans = [], [], [], [], [], []
+    protected = None
+    source_pyin = None
+    if try_alignment:
+        from modules.high_f0_repair import (
+            blend_register_repairs, blend_turn_refinements, estimate_local_pyin, measure_alignment_pyin,
+            select_turn_refinements, select_turn_repairs, verify_turn_repairs,
+        )
+
+        aligned = render_variant(True)
+        original_measurement, aligned_measurement = measure(selected[0]), measure(aligned[0])
+        pyin = measure_alignment_pyin(source_samples, original_condition, pitch_shift, original_measurement, aligned_measurement)
+        keep_aligned = prefer_aligned_pitch(
+            source_samples, original_condition, pitch_shift, original_measurement, aligned_measurement, pyin=pyin,
+        )
+        alternative = aligned
+        before_f0, after_f0 = original_measurement[1], aligned_measurement[1]
+        source_pyin, before_pyin, after_pyin = pyin
+        if keep_aligned:
+            selected, alternative = aligned, selected
+            before_f0, after_f0 = after_f0, before_f0
+            before_pyin, after_pyin = after_pyin, before_pyin
+        print("High F0 timeline:", "selected frame-center alignment" if keep_aligned else "kept original timing")
+
+        before_wave = selected[0][0].numpy()
+        alternative_wave = alternative[0][0].numpy()
+        if before_wave.shape == alternative_wave.shape:
+            protected = (
+                (selected[1][0].cpu().numpy() != original_condition)
+                | (alternative[1][0].cpu().numpy() != original_condition)
+            )
+            for start, end in selected[3] + alternative[3]:
+                protected[start:end] = True
+            reference, spans = select_turn_repairs(
+                source_pyin, original_condition, before_f0, before_pyin, after_f0, after_pyin, protected,
+            )
+
+            def integrate_turns(wave, f0, pyin, spans, *, refined=False):
+                blend = blend_turn_refinements if refined else blend_register_repairs
+                for _ in range(2):
+                    if not spans:
+                        break
+                    mixed = blend(wave, alternative_wave, sr, spans)
+                    mixed_wave = torch.from_numpy(mixed)[None]
+                    verified = verify_turn_repairs(
+                        reference, wave, mixed, f0, pyin, measure(mixed_wave), sr, spans, refined=refined,
+                    )
+                    if verified == spans:
+                        return mixed_wave, verified
+                    spans = verified
+                return torch.from_numpy(wave)[None], []
+
+            turn_wave, kept = integrate_turns(before_wave, before_f0, before_pyin, spans)
+            for start, end in kept:
+                protected[max(0, start - 4):end + 4] = True
+            refinements = select_turn_refinements(reference, before_f0, before_pyin, after_f0, after_pyin, protected)
+            if refinements:
+                if kept:
+                    samples, before_f0 = measure(turn_wave)
+                    before_pyin = estimate_local_pyin(samples, 0, len(reference))
+                turn_wave, refined = integrate_turns(turn_wave[0].numpy(), before_f0, before_pyin, refinements, refined=True)
+                kept += refined
+            if kept:
+                selected = (turn_wave, *selected[1:])
+                print("High F0 turns: kept", ", ".join(f"{start / 100:.2f}-{end / 100:.2f}s" for start, end in sorted(kept)))
+
+    if repair_high:
+        from modules.high_f0_repair import REGISTER_FADE_FRAMES, refine_short_octave_releases
+        from modules.periodic_pitch import refine_periodic_gestures
+        from modules.turn_contour import refine_turn_contour, refine_turn_extensions
+        from modules.vibrato_repair import refine_sustained_vibrato
+
+        contour_protection = selected[1][0].cpu().numpy() != original_condition
+        if protected is not None:
+            contour_protection |= protected
+        for start, end in selected[3] + kept:
+            contour_protection[max(0, start - 4):end + 4] = True
+
+        def measure_wave(wave):
+            return measure(torch.from_numpy(wave)[None])
+
+        contour_wave, contour_spans = refine_turn_contour(
+            selected[0][0].numpy(), sr, source_samples, original_condition, pitch_shift, contour_protection,
+            measure_wave, source_pyin=source_pyin,
+        )
+        for start, end in contour_spans:
+            contour_protection[max(0, start - 4):end + 4] = True
+        contour_wave, low_spans, bias_spans = refine_turn_extensions(
+            contour_wave, sr, source_samples, original_condition, pitch_shift, contour_protection,
+            measure_wave, source_pyin=source_pyin,
+        )
+        if contour_spans or low_spans or bias_spans:
+            selected = (torch.from_numpy(contour_wave)[None], *selected[1:])
+        if contour_spans:
+            print("Pitch contour: kept", ", ".join(f"{start / 100:.2f}-{end / 100:.2f}s" for start, end in contour_spans))
+        if low_spans:
+            print("Low pitch contour: kept", ", ".join(f"{start / 100:.2f}-{end / 100:.2f}s" for start, end in low_spans))
+        if bias_spans:
+            print("Pitch bias: kept", ", ".join(f"{start / 100:.2f}-{end / 100:.2f}s" for start, end in bias_spans))
+
+        for start, end in low_spans + bias_spans:
+            contour_protection[max(0, start - 4):end + 4] = True
+        for start, end in getattr(args, "protected_breath_spans", getattr(args, "breath_spans", ())):
+            contour_protection[max(0, int(start * 100) - 4):int(end * 100) + 5] = True
+        periodic_wave, periodic_spans = refine_periodic_gestures(
+            selected[0][0].numpy(), sr, source_samples, original_condition, pitch_shift, contour_protection,
+            measure_wave, source_pyin=source_pyin,
+        )
+        if periodic_spans:
+            selected = (torch.from_numpy(periodic_wave)[None], *selected[1:])
+            print("Pitch-synchronous: kept", ", ".join(f"{a / 100:.2f}-{b / 100:.2f}s" for a, b in periodic_spans))
+
+        release_protection = selected[1][0].cpu().numpy() != original_condition
+        fade = REGISTER_FADE_FRAMES
+        for start, end in selected[3] + kept + contour_spans + low_spans + bias_spans + periodic_spans:
+            release_protection[max(0, start - fade):end + fade] = True
+        for start, end in getattr(args, "protected_breath_spans", getattr(args, "breath_spans", ())):
+            release_protection[max(0, int(start * 100) - fade):int(end * 100) + fade + 1] = True
+        release_wave, release_spans = refine_short_octave_releases(
+            selected[0][0].numpy(), sr, source_samples, source_pitch, original_condition, release_protection, measure_wave,
+        )
+        if release_spans:
+            selected = (torch.from_numpy(release_wave)[None], selected[1], selected[2], sorted(selected[3] + release_spans))
+            print("High F0 note release: kept", ", ".join(f"{a / 100:.2f}-{b / 100:.2f}s" for a, b in release_spans))
+
+        vibrato_protection = selected[1][0].cpu().numpy() != original_condition
+        for start, end in selected[3] + kept:
+            vibrato_protection[max(0, start - fade):end + fade] = True
+        for start, end in getattr(args, "protected_breath_spans", getattr(args, "breath_spans", ())):
+            vibrato_protection[max(0, int(start * 100) - fade):int(end * 100) + fade + 1] = True
+        vibrato_wave, vibrato_spans = refine_sustained_vibrato(
+            selected[0][0].numpy(), sr, source_samples, original_condition, pitch_shift, vibrato_protection,
+            measure_wave, source_pyin=source_pyin, earlier_contour=release_protection,
+        )
+        if vibrato_spans:
+            selected = (torch.from_numpy(vibrato_wave)[None], *selected[1:])
+            print("Sustained vibrato: kept", ", ".join(f"{a / 100:.2f}-{b / 100:.2f}s" for a, b in vibrato_spans))
+
+    vc_wave, shifted_f0_alt, changed, register_repairs = selected
+    breath_spans = getattr(args, "breath_spans", ())
+    if breath_spans:
+        from modules.breath_repair import recover_breath_gain
+
+        if length_adjust != 1.0:
+            raise ValueError("Breath recovery requires the original timing")
+        restored, breaths = recover_breath_gain(source_audio[0].cpu().numpy(), vc_wave[0].numpy(), sr, breath_spans)
+        if breaths:
+            vc_wave = torch.from_numpy(restored)[None]
+            print("Breath gain: kept", ", ".join(f"{a:.2f}-{b:.2f}s +{db:.1f}dB" for a, b, db in breaths))
+    if register_repairs:
+        print(f"High F0 recovery restored {sum(end - start for start, end in register_repairs)} output frames")
+
+    if register_repair_observer is not None:
+        register_repair_observer(register_repairs)
+    if repair_observer is not None:
+        repair_observer({
+            "source_f0_changed_frames": int(changed), "frame_center_alignment": bool(keep_aligned),
+            "applied_spans_seconds": {name: [[float(a)/100, float(b)/100] for a, b in spans]
+                for name, spans in (("register", register_repairs), ("high_turns", kept),
+                    ("turn_contour", contour_spans), ("low_contour", low_spans), ("pitch_bias", bias_spans),
+                    ("periodic", periodic_spans), ("note_release", release_spans), ("vibrato", vibrato_spans))},
+        })
+    if shifted_f0_alt is not None:
+        if getattr(args, "repair_high", False):
+            print(f"High F0 repair changed {changed} frames")
+        if source_f0_observer is not None:
+            source_f0_observer(shifted_f0_alt[0].cpu().numpy().copy())
 
     time_vc_end = time.time()
     print(f"RTF: {(time_vc_end - time_vc_start) / vc_wave.size(-1) * sr}")
@@ -353,24 +681,42 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=str)
     parser.add_argument("--target", type=str)
     parser.add_argument("--diffusion-steps", type=int, default=30)
-    parser.add_argument("--checkpoint", type=str, help="Path to the checkpoint file")
-    parser.add_argument("--expname", type=str)
-    parser.add_argument("--cuda", type=str)
-    parser.add_argument("--fp16", type=str)
+    parser.add_argument("--checkpoint", type=str, default="checkpoints/YingMusic-SVC/YingMusic-SVC-full.pt", help="Path to the checkpoint file")
+    parser.add_argument("--expname", type=str, default="example")
+    parser.add_argument("--cuda", type=str, default="0")
+    parser.add_argument("--fp16", type=str, default="True")
     parser.add_argument("--accompany", type=str)
-    parser.add_argument("--config", type=str)
+    parser.add_argument("--config", type=str, default="configs/YingMusic-SVC.yml")
+    parser.add_argument("--repair-high", action="store_true", help="Repair verified octave drops and local pitch contours")
+    breath_input = parser.add_mutually_exclusive_group()
+    breath_input.add_argument("--breath-labels", help="GTSinger word JSON with explicit <AP> inhalation labels")
+    breath_input.add_argument("--breath-sidecar", action="store_true", help="Read the matching .json next to the source WAV")
+    parser.add_argument("--semi-tone-shift", type=int, help="Fixed pitch shift in semitones (default: automatic)")
+    parser.add_argument("--device", default=None, help="auto、cpu 或 cuda:0；默认优先 CUDA，不可用时使用 CPU")
     args = parser.parse_args()
+    if args.breath_sidecar:
+        if not args.source:
+            parser.error("--breath-sidecar requires --source")
+        label_path = Path(args.source).with_suffix(".json")
+        if not label_path.is_file():
+            parser.error(f"Missing source breath annotation at {label_path}. Use --breath-labels to supply its location.")
+        args.breath_labels = str(label_path)
+    if args.breath_labels:
+        from modules.breath_repair import read_breath_labels
 
-    args.cuda = torch.device(f"cuda:{args.cuda}")
-    args.fp16 = str2bool(args.fp16)
+        try:
+            args.breath_spans = read_breath_labels(args.breath_labels)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+
+    args.cuda = resolve_device(args.device if args.device is not None else f"cuda:{args.cuda}")
+    args.fp16 = str2bool(args.fp16) and args.cuda.type == "cuda"
     if args.fp16:
         print('Start fp16 to accelerate inference！')
 
     args.length_adjust = 1.0
     args.inference_cfg_rate = 0.7
     args.f0_condition = True
-    args.semi_tone_shift = None    # If None, the tone is automatically sandhi
-
     args.output = './outputs'
     os.makedirs(args.output, exist_ok=True)
 

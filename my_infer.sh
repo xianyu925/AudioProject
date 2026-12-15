@@ -1,13 +1,17 @@
 #!/bin/bash
 
-source='path/to/source_vocal.wav'
-accompany='path/to/accompany.wav'
-target="path/to/target_timbre.wav"
-diffusion_step=100
+source="${SOURCE_VOCAL:-prompts/syz.wav}"
+accompany="${ACCOMPANIMENT:-}"
+target="${TARGET_TIMBRE:-prompts/tp.wav}"
+diffusion_step="${DIFFUSION_STEPS:-100}"
 fp16="True"
 config='./configs/YingMusic-SVC.yml'
-checkpoint='path/to/ckpt.pth'
-expname="your_exp_name"
+default_checkpoint="checkpoints/YingMusic-SVC/YingMusic-SVC-full.pt"
+if [ ! -f "$default_checkpoint" ] && [ -f "checkpoints/YingMusic-SVC-full.pt" ]; then
+    default_checkpoint="checkpoints/YingMusic-SVC-full.pt"
+fi
+checkpoint="${SVC_CHECKPOINT:-$default_checkpoint}"
+expname="${SVC_EXPNAME:-example}"
 cuda="0"
 
 
@@ -20,7 +24,8 @@ python my_inference.py \
     --cuda "${cuda}" \
     --fp16 "${fp16}" \
     --accompany "${accompany}" \
-    --config "${config}"
+    --config "${config}" \
+    "$@"
 
 
 

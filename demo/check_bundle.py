@@ -79,7 +79,8 @@ def main():
             subprocess.run(["git","archive","HEAD"],cwd=ROOT,stdout=f,check=True)
         subprocess.run(["tar","-xf",str(archive),"-C",str(checkout)],check=True)
         changed = subprocess.check_output(["git","diff","HEAD","--name-only","-z"],cwd=ROOT)
-        for relative in filter(None,changed.decode().split("\0")):
+        added = subprocess.check_output(["git","ls-files","--others","--exclude-standard","-z"],cwd=ROOT)
+        for relative in filter(None,(changed+added).decode().split("\0")):
             source,dest = ROOT/relative,checkout/relative
             if source.is_file():
                 dest.parent.mkdir(parents=True,exist_ok=True)
@@ -103,6 +104,9 @@ from demo.styles import read_style_bank
 from demo.vendor.adapter import EnergyAdapter
 from demo.vendor.pitch_utils import ROOT
 import my_inference
+import demo.repairs
+import modules.high_f0_repair
+import modules.breath_repair
 from modules.bigvgan.bigvgan import BigVGAN
 import accom_separation.inference
 from models.bs_roformer import BSRoformer

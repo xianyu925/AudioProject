@@ -52,7 +52,7 @@ def invoke(fn,*args):
         raise gr.Error("处理失败，详细原因已写入 demo 日志；请检查清唱输入与模型环境。") from exc
 
 
-def build_app(device="cuda:0"):
+def build_app(device="auto"):
     catalog = Catalog()
     engine = StudioEngine(device=device)
     stats = catalog.overview()
@@ -81,11 +81,13 @@ def build_app(device="cuda:0"):
         progress(0.05,desc="提取音高与音色，生成转换基准；首次使用需要加载模型…")
         result = invoke(engine.create,source,reference,auto,int(steps),int(seed))
         progress(1,desc="完成")
-        return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE)
+        return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE,False,False,None)
 
-    def apply(identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha=0,style_id=DEFAULT_STYLE,progress=gr.Progress()):
+    def apply(identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha=0,style_id=DEFAULT_STYLE,
+              repair_high=False,repair_breath=False,breath_labels=None,progress=gr.Progress()):
         progress(0.1,desc="按当前音高、风格与能量设置重新合成…")
-        result = invoke(engine.apply,identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id)
+        result = invoke(engine.apply,identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id,
+                        repair_high,repair_breath,breath_labels)
         progress(1,desc="完成")
         return result
 
@@ -94,9 +96,12 @@ def build_app(device="cuda:0"):
             return (gr.skip(),)*4
         return invoke(engine.volume,identifier,source,reference,gain)
 
+    def pitch_report(identifier,source,reference,reference_f0):
+        return invoke(engine.pitch_report,identifier,source,reference,reference_f0)
+
     def restore(identifier,source,reference):
         result = invoke(engine.apply,identifier,source,reference,0,False,0,"均匀",0)
-        return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE)
+        return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE,False,False,None)
 
     def preset_source(name):
         return catalog.sources[name],*invalidate()
@@ -128,6 +133,7 @@ def build_app(device="cuda:0"):
     with gr.Blocks(title="YingMusic Studio · 歌声实验室",theme=theme,
         css=(ROOT/"demo/style.css").read_text(),analytics_enabled=False) as app:
         identifier = gr.State(value=None,time_to_live=3600)
+        gr.Markdown(f"运行设备：**{engine.device}**" + (" · CPU 推理较慢，建议先用短音频、20 步。" if engine.device.type == "cpu" else " · 使用本机 GPU 推理。"))
         bars = "".join(f'<i style="height:{n}px"></i>' for n in (18,35,56,43,83,115,72,103,134,85,60,97,68,42,57,29,16))
         gr.HTML(f'''<header class="studio-hero"><div><div class="studio-brand">YINGMUSIC / SINGING VOICE LAB</div>
 <h1>一段歌声，更多可能。</h1><p>录下你的旋律，换一种声线。试听实验对照，再探索音高、风格与强弱。</p>
@@ -187,11 +193,23 @@ def build_app(device="cuda:0"):
                             energy = gr.Slider(-6,6,value=0,step=0.5,label="能量变化目标 · dB")
                             pattern = gr.Radio(["均匀","渐强","渐弱"],value="均匀",label="变化方式")
                             gr.Markdown("这是生成模型的能量编辑，实际响度变化可能偏离目标；它不等于真实唱法或发声力度控制。")
+                        with gr.Accordion("音高、转音与呼吸声修复",open=True):
+                            repair_high = gr.Checkbox(value=False,label="启用音高与转音修复（较慢）")
+                            repair_breath = gr.Checkbox(value=False,label="恢复标注区间内偏弱的吸气声")
+                            breath_labels = gr.File(file_types=[".json"],type="filepath",label="已核对的 <AP> 呼吸区间 JSON（仅恢复呼吸声时需要）")
+                            gr.Markdown("音高修复可与风格、能量控制同时使用。呼吸声仅恢复已存在的弱吸气，不会重建完全丢失的声音；没有可靠标注时请关闭。")
                         with gr.Row():
                             apply_button = gr.Button("应用当前设置",variant="primary")
                             restore_button = gr.Button("恢复转换基准")
                         settings = gr.File(label="下载本次参数",interactive=False,visible=True)
-                gr.HTML('<div class="studio-note">麦克风由你正在使用的浏览器采集。远程访问请使用 VSCode 转发后的 localhost 地址，并允许浏览器使用麦克风。转换时请保留当前输入。</div>')
+                        with gr.Accordion("逐帧音高对比报告",open=False):
+                            reference_f0 = gr.File(file_types=[".csv"],type="filepath",label="原唱人工 F0 CSV（可选，时间/Hz）")
+                            gr.Markdown("比较原唱、转换基线和当前效果，不会重新转换。没有人工标注时，参照是原唱 RMVPE 估计值，不能当作音高真值。报告为点击时的快照。")
+                            report_button = gr.Button("生成逐帧音高报告")
+                            report_zip = gr.File(label="下载报告 ZIP（解压后打开 report.html）",interactive=False)
+                            report_csv = gr.File(label="下载逐帧 CSV",interactive=False)
+                            report_status = gr.Markdown("")
+                gr.HTML('<div class="studio-note">麦克风由本机浏览器采集；请允许浏览器使用麦克风。转换时请保留当前输入。</div>')
             with gr.Tab("实验试听室"):
                 gr.HTML('<div class="gallery-intro"><h2>先听对照，再看结论。</h2><p>来自已完成实验的真实输出。切换样例即可试听，无需等待模型生成。</p></div>')
                 category = gr.Radio(CATEGORIES,value=first_category,label="实验")
@@ -250,7 +268,7 @@ def build_app(device="cuda:0"):
         gr.HTML('<div class="studio-footer"><span>YingMusic-SVC · 实验与交互演示</span><span>清唱输入 / 固定转换基准 / 可下载结果</span></div>')
 
         live_outputs = [base_audio,edited_audio,settings,status]
-        resets = [semitones,gain,enabled,energy,pattern,style_alpha,style_id]
+        resets = [semitones,gain,enabled,energy,pattern,style_alpha,style_id,repair_high,repair_breath,breath_labels]
         invalidate_outputs = [identifier,*live_outputs]
         source.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
         reference.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
@@ -258,9 +276,11 @@ def build_app(device="cuda:0"):
         reference_preset.change(preset_reference,inputs=reference_preset,outputs=[reference,*invalidate_outputs],api_name="load_reference")
         generate.click(create,inputs=[source,reference,auto,steps,seed],outputs=[identifier,*live_outputs,*resets],
             concurrency_id="svc",concurrency_limit=1,api_name="convert")
-        apply_button.click(apply,inputs=[identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id],outputs=live_outputs,
+        apply_button.click(apply,inputs=[identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id,repair_high,repair_breath,breath_labels],outputs=live_outputs,
             concurrency_id="svc",concurrency_limit=1,api_name="apply_controls")
         gain.release(volume,inputs=[identifier,source,reference,gain],outputs=live_outputs,api_name="set_volume")
+        report_button.click(pitch_report,inputs=[identifier,source,reference,reference_f0],
+            outputs=[report_zip,report_csv,report_status],concurrency_id="svc",concurrency_limit=1,api_name="pitch_report")
         restore_button.click(restore,inputs=[identifier,source,reference],outputs=[*live_outputs,*resets],api_name="restore_baseline")
         for button,value in ((octave_down,-12),(one_down,-1),(zero,0),(one_up,1),(octave_up,12)):
             button.click(lambda x=value:x,outputs=semitones,queue=False,api_name=False)
@@ -283,13 +303,14 @@ def build_app(device="cuda:0"):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--device",default="cuda:0")
+    p.add_argument("--device",default="auto",help="默认优先本机 CUDA GPU；CUDA 不可用时使用 CPU。也可指定 cpu 或 cuda:0。")
     p.add_argument("--host",default="127.0.0.1")
     p.add_argument("--port",type=int,default=7861)
     a = p.parse_args()
     os.chdir(PROJECT_ROOT)
     logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    app,_,_ = build_app(a.device)
+    app,engine,_ = build_app(a.device)
+    LOG.info("Local inference device: %s", engine.device)
     app.launch(server_name=a.host,server_port=a.port,share=False,inbrowser=False,
         allowed_paths=[str(CACHE),str(ASSETS/"media"),str(ROOT/"demo/outputs")],max_file_size="100mb",
         show_error=False,show_api=False)

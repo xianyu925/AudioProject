@@ -28,6 +28,7 @@ from demo.audio_tools import SR
 from demo.catalog import Catalog,CACHE,CATEGORIES,CONTROLS
 from demo.vendor.pitch_utils import pitch_metrics
 from demo.styles import DEFAULT_STYLE,style_choices
+from demo.runtime import resolve_device
 
 
 def path(value):
@@ -43,11 +44,12 @@ def decoded(value):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--url",default="http://127.0.0.1:7861")
-    p.add_argument("--device",default="cuda:0")
+    p.add_argument("--device",default="auto")
     p.add_argument("--skip-long",action="store_true")
     p.add_argument("--ssim-only",action="store_true",help="Check chart data, filtering and HTTP delivery without conversion")
     p.add_argument("--output-dir",type=Path,default=ROOT/"demo/outputs/verification")
     a = p.parse_args()
+    a.device = resolve_device(a.device)
     out = a.output_dir
     out.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4)
@@ -171,7 +173,7 @@ def main():
     assert abs(measured-6)<0.05
     reset = client.predict(handle_file(src),handle_file(ref),api_name="/restore_baseline")
     rm = json.loads(Path(path(reset[2])).read_text())
-    assert rm["breathy_alpha"]==0 and reset[-2]==0 and reset[-1]==DEFAULT_STYLE and np.array_equal(decoded(reset[0]),decoded(reset[1]))
+    assert rm["breathy_alpha"]==0 and reset[9]==0 and reset[10]==DEFAULT_STYLE and np.array_equal(decoded(reset[0]),decoded(reset[1]))
     result["checks"]["breathy_alpha_cache_gain_and_restore"] = {"alphas":[2,6],"cached_exact":True,
         "output_gain_db":measured,"reset_alpha":0}
     print("Testing all 16 style choices through the live conversion API…",flush=True)

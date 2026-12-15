@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歌声转换音高对比</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; background: #f5f7fa; color: #172236; }
+  body { max-width: 1060px; margin: 0 auto; padding: clamp(12px, 4vw, 36px); }
+  h1, h2, p { margin: 0 0 .65rem; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+  h2 { font-size: 1.15rem; }
+  section { margin-top: 1.2rem; padding: 1rem; background: white; border: 1px solid #d8e0eb; border-radius: .65rem; }
+  .muted { color: #4d5e74; }
+  .controls, .legend, .audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+  label { display: inline-flex; align-items: center; gap: .35rem; }
+  select, input, button { font: inherit; }
+  select, input[type=number], button { padding: .3rem .45rem; border: 1px solid #9aabc0; border-radius: .3rem; }
+  input[type=number] { width: 5.5rem; }
+  button { color: #13406d; background: #ecf5ff; cursor: pointer; }
+  canvas { display: block; width: 100%; height: clamp(220px, 40vw, 330px); margin: .6rem 0; touch-action: pan-y; }
+  .swatch { width: 1.2em; border-top: 3px solid var(--color); }
+  .frame { display: flex; align-items: center; gap: .65rem; }
+  .frame input { flex: 1; min-width: 0; }
+  .tables { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; text-align: left; font-variant-numeric: tabular-nums; }
+  td, th { padding: .3rem .5rem; border-bottom: 1px solid #e2e8f0; }
+  th[scope=col] { white-space: nowrap; }
+  .audio-row { margin: .7rem 0; }
+  audio { width: min(100%, 310px); }
+  a { color: #174e87; }
+</style>
+</head>
+<body>
+<h1>歌声转换音高对比</h1>
+<p id="subtitle" class="muted"></p>
+<p id="repair-note" class="muted" hidden></p>
+<section>
+  <h2>音高曲线</h2>
+  <div class="controls">
+    <label>区间 <select id="region"></select></label>
+    <label>曲线 <select id="quantity"><option value="pitch">音高（Hz）</option><option value="level">响度（dBFS）</option></select></label>
+    <form id="range-form" class="controls">
+      <label>起点（秒）<input id="start" type="number" min="0" step="any" required></label>
+      <label>终点（秒）<input id="end" type="number" min="0" step="any" required></label>
+      <button type="submit">放大到此区间</button>
+    </form>
+  </div>
+  <div id="legend" class="legend"></div>
+  <canvas id="pitch-chart" aria-label="各音轨的音高随时间变化，横轴为秒，纵轴为赫兹。可以点击选择时间。"></canvas>
+  <label class="frame">逐帧查看 <input id="frame" type="range" step="1"><output id="time"></output></label>
+  <div class="tables">
+    <table>
+      <thead><tr><th scope="col">曲线</th><th scope="col">音高</th><th scope="col">相对参照（音分）</th><th scope="col">响度</th><th scope="col" id="frame-agreement" hidden>同一音频的两种估计</th></tr></thead>
+      <tbody id="frame-values"></tbody>
+    </table>
+  </div>
+  <p class="muted">断线处为无声帧或没有数据。相差约 1200 音分就是一个八度。</p>
+</section>
+<section>
+  <h2>标注区间统计</h2>
+  <p id="summary-label" class="muted"></p>
+  <div class="tables">
+    <table>
+      <thead><tr><th scope="col">曲线</th><th scope="col">双方有声帧</th><th scope="col">误差 RMSE（音分）</th><th scope="col">八度错误帧</th><th scope="col">漏判有声 / 参照有声</th><th scope="col">误判有声 / 参照无声</th><th scope="col">有声判定不一致</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+  </div>
+  <p id="tracker-note" class="muted" hidden>pYIN 只覆盖标记区间。“整段”中的 pYIN 统计也只使用这些有数据的帧。</p>
+  <ul id="tracker-agreements" hidden></ul>
+  <ul id="gesture-metrics" hidden></ul>
+  <p id="levels" class="muted"></p>
+  <p><a href="frames.csv" download>下载逐帧 CSV</a></p>
+</section>
+<section>
+  <h2>试听</h2>
+  <p class="muted">每条音轨可试听同一时间范围。很短的范围会补一些前后语境。</p>
+  <div id="audio-list"></div>
+</section>
+<script id="report-data" type="application/json"><!--REPORT_DATA--></script>
+<script>
+  "use strict";
+  const data = JSON.parse(document.getElementById("report-data").textContent);
+  const get = id => document.getElementById(id);
+  const byId = new Map(data.series.map(track => [track.id, track]));
+  const reference = byId.get(data.reference);
+  const hasIndependentF0 = data.series.some(track => track.paired_with);
+  const colors = ["#21344e", "#0b7277", "#bf482b", "#3d54b4", "#83548e", "#7b641b", "#aa356a", "#247643", "#566070"];
+  const patterns = [[], [6, 3], [2, 3], [], [8, 3, 2, 3], [4, 3], [3, 4], [9, 4], [5, 2, 1, 2]];
+  const visible = new Set(data.series
+    .filter(track => !data.repair_intervals || (!track.paired_with && !["high_repair", "oracle"].includes(track.id)))
+    .map(track => track.id));
+  const duration = data.views[0].end;
+  const chart = get("pitch-chart");
+  const context = chart.getContext("2d");
+  const frame = get("frame");
+  const region = get("region");
+  const quantity = get("quantity");
+  const players = [];
+  const stops = new Map();
+  const show = (value, suffix = "") => value == null ? "—" : value + suffix;
+  const countOver = (count, total) => total ? count + " / " + total : "—";
+  const seconds = index => index * data.step;
+  let rangeStart = 0;
+  let rangeEnd = duration;
+  let graph = null;
+  get("subtitle").textContent = data.source + " · " + data.mode + " · 参照：" + reference.label;
+  function repairSummary(label, intervals) {
+    const count = intervals.reduce((sum, item) => sum + item[2], 0);
+    const spans = intervals.slice(0, 8).map(([start, end]) => start.toFixed(2) + "–" + end.toFixed(2));
+    const detail = spans.length ? " · " + spans.join("、") + " 秒" : "";
+    const extra = intervals.length > spans.length ? "（另有 " + (intervals.length - spans.length) + " 段）" : "";
+    return label + " " + count + " 帧" + detail + extra;
+  }
+  if (data.repair_intervals) {
+    get("repair-note").textContent = [
+      repairSummary("输入 F0 修正", data.repair_intervals),
+      repairSummary("输出高音补救", data.register_intervals),
+      "高音 F0 帧中心对齐按实测结果选用",
+    ].join(" · ");
+    get("repair-note").hidden = false;
+  }
+  get("frame-agreement").hidden = !hasIndependentF0;
+  get("tracker-note").hidden = !hasIndependentF0;
+
+  function compareTrackers(track, index) {
+    if (!track.paired_with) return "—";
+    const pyin = track.pitch[index];
+    const rmvpe = byId.get(track.paired_with).pitch[index];
+    if (pyin == null || rmvpe == null) return "—";
+    if ((pyin > 0) !== (rmvpe > 0)) return "有声判断不同";
+    if (!pyin) return "均判为无声";
+    const delta = Math.abs(1200 * Math.log2(pyin / rmvpe));
+    const value = delta.toFixed(1) + " 音分";
+    return delta > data.tracker_difference_cents ? "分歧 · " + value : "接近 · " + value;
+  }
+
+  function tableRows(target, rows) {
+    target.replaceChildren(...rows.map(row => {
+      const tr = document.createElement("tr");
+      for (const value of row) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        tr.append(cell);
+      }
+      return tr;
+    }));
+  }
+
+  function refreshFrame() {
+    const i = Number(frame.value);
+    const expected = reference.pitch[i];
+    get("time").textContent = seconds(i).toFixed(2) + " 秒";
+    tableRows(get("frame-values"), data.series.map(track => {
+      const hz = track.pitch[i];
+      const delta = hz > 0 && expected > 0 ? Math.round(1200 * Math.log2(hz / expected)) : null;
+      const row = [track.label, hz === 0 ? "无声" : show(hz, " Hz"),
+                   track.id === data.reference ? "参照" : show(delta), show(track.level?.[i], " dBFS")];
+      if (hasIndependentF0) row.push(compareTrackers(track, i));
+      return row;
+    }));
+    draw();
+  }
+
+  function draw() {
+    const width = chart.clientWidth;
+    const height = chart.clientHeight;
+    if (!width || !height) return;
+    const scale = window.devicePixelRatio || 1;
+    chart.width = Math.round(width * scale);
+    chart.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    const left = 52, top = 19, right = width - 16, bottom = height - 38;
+    const start = Number(frame.min), end = Number(frame.max);
+    const field = quantity.value;
+    const isPitch = field === "pitch";
+    const valid = value => Number.isFinite(value) && (!isPitch || value > 0);
+    const tracks = data.series.filter(track => visible.has(track.id) && track[field]);
+    let lower = Infinity, upper = -Infinity;
+    for (const track of tracks) {
+      for (let i = start; i <= end; i++) {
+        const value = track[field][i];
+        if (valid(value)) {
+          lower = Math.min(lower, value);
+          upper = Math.max(upper, value);
+        }
+      }
+    }
+    if (!Number.isFinite(upper)) {
+      [lower, upper] = isPitch ? [0, 300] : [-100, 0];
+    } else {
+      const margin = Math.max(isPitch ? 12 : 3, (upper - lower) * .12);
+      lower = isPitch ? Math.max(0, lower - margin) : lower - margin;
+      upper += margin;
+    }
+    const x = t => left + (t - rangeStart) * (right - left) / (rangeEnd - rangeStart);
+    const y = hz => bottom - (hz - lower) * (bottom - top) / (upper - lower);
+    graph = {left, right, top, bottom};
+    context.font = "12px system-ui";
+    context.fillStyle = "#435269";
+    context.strokeStyle = "#d7e0eb";
+    context.textAlign = "right";
+    for (let j = 0; j <= 4; j++) {
+      const hz = lower + (upper - lower) * j / 4;
+      const py = y(hz);
+      context.beginPath();
+      context.moveTo(left, py);
+      context.lineTo(right, py);
+      context.stroke();
+      context.fillText(Math.round(hz), left - 7, py + 4);
+    }
+    context.fillText(isPitch ? "Hz" : "dBFS", left - 7, 12);
+    const ticks = width < 500 ? 3 : 5;
+    context.textAlign = "center";
+    for (let j = 0; j <= ticks; j++) {
+      const t = rangeStart + (rangeEnd - rangeStart) * j / ticks;
+      context.fillText(t.toFixed(2), x(t), bottom + 17);
+    }
+    context.fillText("时间（秒）", (left + right) / 2, height - 4);
+    context.save();
+    context.beginPath();
+    context.rect(left, top, right - left, bottom - top);
+    context.clip();
+    const cursor = x(seconds(Number(frame.value)));
+    context.strokeStyle = "#758499";
+    context.beginPath();
+    context.moveTo(cursor, top);
+    context.lineTo(cursor, bottom);
+    context.stroke();
+    for (const track of tracks) {
+      const index = data.series.indexOf(track);
+      context.strokeStyle = colors[index % colors.length];
+      context.lineWidth = 2;
+      context.setLineDash(patterns[index % patterns.length]);
+      context.beginPath();
+      let connected = false;
+      for (let i = start; i <= end; i++) {
+        const value = track[field][i];
+        if (!valid(value)) {
+          connected = false;
+          continue;
+        }
+        const px = x(seconds(i)), py = y(value);
+        if (connected) context.lineTo(px, py);
+        else {
+          context.moveTo(px, py);
+          context.lineTo(px + 1, py);
+        }
+        connected = true;
+      }
+      context.stroke();
+    }
+    context.restore();
+  }
+
+  function view(start, end) {
+    for (const player of players) player.pause();
+    rangeStart = start;
+    rangeEnd = end;
+    get("start").value = start.toFixed(3);
+    get("end").value = end.toFixed(3);
+    frame.min = Math.max(0, Math.ceil(start / data.step - 1e-8));
+    frame.max = Math.min(reference.pitch.length - 1, Math.floor(end / data.step + 1e-8));
+    frame.value = Math.floor((Number(frame.min) + Number(frame.max)) / 2);
+    refreshFrame();
+  }
+
+  for (const [i, selection] of data.views.entries()) {
+    region.add(new Option(selection.label, i));
+  }
+  function selectRegion() {
+    const selection = data.views[Number(region.value)];
+    get("summary-label").textContent = selection.label + " · 参照：" + reference.label;
+    tableRows(get("metrics"), selection.metrics.map(row => [
+      byId.get(row.id).label, row.pairs, show(row.rmse), row.octaves,
+      countOver(row.missed_voiced, row.ref_voiced), countOver(row.false_voiced, row.ref_unvoiced), show(row.uv, "%"),
+    ]));
+    const agreements = get("tracker-agreements");
+    agreements.replaceChildren(...selection.agreements.filter(row => row.compared).map(row => {
+      const item = document.createElement("li");
+      const track = byId.get(row.id);
+      item.textContent = byId.get(track.paired_with).label + " 与 pYIN 对照 · " + row.compared +
+        " 帧，有声判断不同 " + row.voicing_difference + " 帧，双方有声且音高差超过 " +
+        data.tracker_difference_cents + " 音分 " + row.pitch_difference + " 帧";
+      return item;
+    }));
+    agreements.hidden = !agreements.childElementCount;
+    const gestures = get("gesture-metrics");
+    gestures.replaceChildren(...(selection.gestures || []).map(row => {
+      const item = document.createElement("li");
+      let detail;
+      if (row.vibrato_reference_hz != null) {
+        detail = `颤音频率 ${show(row.vibrato_reference_hz, " Hz")} → ${show(row.vibrato_output_hz, " Hz")}，` +
+          `半幅 ${show(row.vibrato_reference_extent_cents, " 音分")} → ${show(row.vibrato_output_extent_cents, " 音分")}，` +
+          `峰谷延迟 ${show(row.vibrato_lag_ms, " ms")}，摆动误差 ${show(row.vibrato_at_reference_rate_rmse_cents, " 音分")}`;
+      } else {
+        detail = `滑音走势误差 ${show(row.glide_motion_rmse_cents_per_frame, " 音分/帧")}，延迟 ${show(row.glide_lag_ms, " ms")}`;
+      }
+      item.textContent = `${byId.get(row.id).label} · ${row.tracker} · ${detail}（基于 ${row.voiced_frames} 个连续有声帧，延迟为正表示转换偏晚）`;
+      return item;
+    }));
+    gestures.hidden = !gestures.childElementCount;
+    const levels = Object.entries(selection.levels).map(([key, value]) =>
+      byId.get(key).label + " " + show(value, " dBFS"));
+    get("levels").textContent = levels.length ? "吸气区间 RMS · " + levels.join(" / ") : "";
+    quantity.value = levels.length ? "level" : "pitch";
+    const padding = Number(region.value) && selection.end - selection.start < .4 ? .15 : 0;
+    view(Math.max(0, selection.start - padding), Math.min(duration, selection.end + padding));
+    if (Number(region.value)) {
+      frame.value = Math.round((selection.start + selection.end) / 2 / data.step);
+      refreshFrame();
+    }
+  }
+  region.addEventListener("change", selectRegion);
+  quantity.addEventListener("change", draw);
+  get("range-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const start = Number(get("start").value), end = Number(get("end").value);
+    if (start < 0 || end - start < data.step || end > duration + .001) {
+      get("end").setCustomValidity("请在音频范围内选择至少 0.01 秒");
+      get("end").reportValidity();
+      return;
+    }
+    view(start, Math.min(end, duration));
+  });
+  for (const id of ["start", "end"]) get(id).addEventListener("input", () => get("end").setCustomValidity(""));
+  frame.addEventListener("input", refreshFrame);
+  chart.addEventListener("click", event => {
+    if (!graph) return;
+    const x = event.clientX - chart.getBoundingClientRect().left;
+    const fraction = Math.min(1, Math.max(0, (x - graph.left) / (graph.right - graph.left)));
+    frame.value = Math.round((rangeStart + fraction * (rangeEnd - rangeStart)) / data.step);
+    refreshFrame();
+  });
+
+  for (const [index, track] of data.series.entries()) {
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = visible.has(track.id);
+    const swatch = document.createElement("span");
+    swatch.className = "swatch";
+    swatch.style.setProperty("--color", colors[index % colors.length]);
+    const label = document.createElement("label");
+    label.append(check, swatch, track.label);
+    get("legend").append(label);
+    check.addEventListener("change", () => {
+      if (check.checked) visible.add(track.id);
+      else visible.delete(track.id);
+      draw();
+    });
+    if (!track.audio) continue;
+    const player = document.createElement("audio");
+    player.src = track.audio;
+    player.controls = true;
+    player.preload = "metadata";
+    players.push(player);
+    player.addEventListener("timeupdate", () => {
+      if (stops.has(player) && player.currentTime >= stops.get(player)) {
+        player.pause();
+        stops.delete(player);
+      }
+    });
+    player.addEventListener("pause", () => stops.delete(player));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "试听当前范围";
+    button.disabled = true;
+    player.addEventListener("loadedmetadata", () => { button.disabled = false; });
+    button.addEventListener("click", () => {
+      for (const other of players) if (other !== player) other.pause();
+      const extra = rangeEnd - rangeStart < 1 ? (1 - rangeEnd + rangeStart) / 2 : 0;
+      player.currentTime = Math.min(player.duration, Math.max(0, rangeStart - extra));
+      stops.set(player, Math.min(player.duration, rangeEnd + extra));
+      player.play().catch(() => stops.delete(player));
+    });
+    const row = document.createElement("div");
+    row.className = "audio-row";
+    const name = document.createElement("span");
+    name.textContent = track.label;
+    row.append(name, player, button);
+    get("audio-list").append(row);
+  }
+  region.value = data.views.length > 1 ? "1" : "0";
+  selectRegion();
+  new ResizeObserver(draw).observe(chart);
+</script>
+</body>
+</html>

@@ -146,8 +146,12 @@ class BASECFM(torch.nn.Module, ABC):
         else:
             self.zero_prompt_speech_token = False
 
+    def sample_noise(self, mu):
+        return torch.randn([mu.size(0), self.in_channels, mu.size(1)], device=mu.device)
+
     @torch.inference_mode()
-    def inference(self, mu, x_lens, prompt, style, f0, n_timesteps, temperature=1.0, inference_cfg_rate=0.5, style_r=None):
+    def inference(self, mu, x_lens, prompt, style, f0, n_timesteps, temperature=1.0,
+                  inference_cfg_rate=0.5, style_r=None, *, initial_noise=None):
         """Forward diffusion
 
         Args:
@@ -165,8 +169,8 @@ class BASECFM(torch.nn.Module, ABC):
             sample: generated mel-spectrogram
                 shape: (batch_size, n_feats, mel_timesteps)
         """
-        B, T = mu.size(0), mu.size(1)
-        z = torch.randn([B, self.in_channels, T], device=mu.device) * temperature
+        noise = self.sample_noise(mu) if initial_noise is None else initial_noise
+        z = noise * temperature
         t_span = torch.linspace(0, 1, n_timesteps + 1, device=mu.device)
         # t_span = t_span + (-1) * (torch.cos(torch.pi / 2 * t_span) - 1 + t_span)
         return self.solve_euler(z, x_lens, prompt, mu, style, t_span, inference_cfg_rate, style_r=style_r)
