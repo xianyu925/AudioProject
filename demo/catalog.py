@@ -17,8 +17,9 @@ PITCH = ROOT/"experiments/pitch_shift/outputs/nus20_v1"
 OCTAVE = ROOT/"experiments/octave_style/outputs/male_octave_v1"
 FOLLOW = ROOT/"experiments/pitch_following/outputs/nus48e_full"
 BREATHY = ROOT/"experiments/style_vector/outputs/gtsinger_breathy_alpha_v1"
+STYLE_RUN = ROOT/"experiments/style_bank/outputs/gtsinger_styles_v1"
 CONVERSION = FOLLOW/"conversion/seed_2026"
-CATEGORIES = ["音高跟随与歌词", "EnergyAdapter", "小幅移调", "男声升八度", "气声风格"]
+CATEGORIES = ["音高跟随与歌词", "EnergyAdapter", "小幅移调", "男声升八度", "气声风格", "多风格实验"]
 CONTROLS = {"整体变轻 −6 dB":"quieter", "整体增强 +6 dB":"louder", "由轻到强":"crescendo", "增强起伏":"contrast"}
 
 
@@ -83,6 +84,7 @@ class Catalog:
         self.references = {}
         self._overview = None
         self._figures = {}
+        self._style_ssim = None
         if prefer_bundled and (ASSETS/"catalog.json").is_file():
             self._load_bundle()
             return
@@ -90,7 +92,9 @@ class Catalog:
         self._build()
         self._figures = {"energy_response":image(ENERGY/"report_assets_disjoint/response.png"),
             "energy_error":image(ENERGY/"report_assets_disjoint/energy_error.png"),
-            "pitch_response":image(PITCH/"report_assets/response.png")}
+            "pitch_response":image(PITCH/"report_assets/response.png"),
+            "style_ssim":image(STYLE_RUN/"figures/ssim_vs_alpha.png")}
+        self._style_ssim = load(STYLE_RUN/"ssim_summary.json")
 
     def _load_bundle(self):
         data = load(ASSETS/"catalog.json")
@@ -115,9 +119,13 @@ class Catalog:
         self.energy_examples = dict.fromkeys(data["energy_examples"],True)
         self._overview = data["overview"]
         self._figures = {name:file(path) for name,path in data["figures"].items()}
+        self._style_ssim = data["style_ssim"]
 
     def figure(self,name):
         return self._figures[name]
+
+    def style_ssim(self):
+        return self._style_ssim
 
     def _build(self):
         pairs = {p["pair_id"]:p for p in csv_rows(FOLLOW/"pairs.csv")}
@@ -180,6 +188,27 @@ class Catalog:
                 "audio":listening_group(identifier,[(label,d/(name+".wav"),0,None) for label,name in names]),
                 "note":"各例使用同一个总体气声方向，源 F0、自然参考提示和随机种子固定。按 α=0 → 2 → 4 → 6 比较气声感与声线变化；试听已对齐响度。",
                 "figure":image(BREATHY/"figures/acoustic_response.png")}
+        style_manifest=load(STYLE_RUN/"manifest.json")
+        for style_id,style in style_manifest["styles"].items():
+            real=STYLE_RUN/"preview_audio"/style_id/"real"
+            for case in load(STYLE_RUN/"spec.json")["cases"]:
+                identifier="bank_"+style_id+"_"+case["case_id"]
+                d=STYLE_RUN/"preview_audio"/style_id/case["case_id"]
+                clips=[("源歌声",d/"0.wav",0,None),("目标自然参考",d/"1.wav",0,None),
+                    ("该风格真实录音",real/"0.wav",0,None),("自然/另一类别真实录音",real/"1.wav",0,None),
+                    ("转换基准 · α=0",d/"2.wav",0,None),("风格 · α=2",d/"3.wav",0,None),
+                    ("风格 · α=4",d/"4.wav",0,None),("风格 · α=6",d/"5.wav",0,None)]
+                note="固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。"
+                if style["family"] in ("pace","range"):
+                    note+=" 本项是速度/音区特征对照，音频时长与源音高条件保持不变。"
+                if style["kind"]=="between_singer_confounded":
+                    note+=" 流行/美声类别差含歌手及语言差异，请同时比较声线变化。"
+                if style["kind"]=="within_singer_unpaired":
+                    note+=" 方向来自同歌手、不同歌曲的类别中心对比。"
+                self.items[identifier]={"category":CATEGORIES[5],"style_id":style_id,
+                    "label":style["label"]+" · "+case["target_singer"]+" · "+case["reference_song"],
+                    "audio":listening_group(identifier,clips),"note":note,
+                    "figure":image(STYLE_RUN/"figures"/(style_id+"_f0.png"))}
         # Fast, short inputs for live conversion, physically copied into the cache.
         for label,src in (("英文清唱 · JTAN",PITCH/"audio/nus_JTAN_07_to_JLEE/source.wav"),
                           ("男低音 · Bass-1",OCTAVE/"audio/Bass-1_lower/source.wav"),
@@ -193,8 +222,9 @@ class Catalog:
                           ("项目示例 · tp",ROOT/"prompts/tp.wav")):
             self.references[label] = listening_group("preset_ref_"+str(len(self.references)),[(label,src,0,5)])[0][1]
 
-    def choices(self, category):
-        return [(v["label"],k) for k,v in self.items.items() if v.get("category")==category]
+    def choices(self, category, style_id=None):
+        return [(v["label"],k) for k,v in self.items.items() if v.get("category")==category
+                and (not style_id or v.get("style_id")==style_id)]
 
     def get(self, identifier, control="整体增强 +6 dB"):
         entry = dict(self.items[identifier])

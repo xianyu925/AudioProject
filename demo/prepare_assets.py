@@ -32,6 +32,28 @@ def export_breathy(output):
     return path
 
 
+def export_styles(output):
+    source=ROOT/"experiments/style_bank/outputs/gtsinger_styles_v1"
+    bank=torch.load(source/"style_bank.pt",map_location="cpu",weights_only=True)
+    spec=json.loads((source/"spec.json").read_text())
+    manifest=json.loads((source/"manifest.json").read_text())
+    support=json.loads((source/"direction_support.json").read_text())
+    assert bank["manifest_sha256"]==digest(source/"manifest.json")
+    metadata={}
+    for identifier,style in manifest["styles"].items():
+        singers=(support[style["family"]]["direction_singers"] if style["family"] in support
+                 else bank["details"][identifier]["singers"])
+        metadata[identifier]={"label":style["label"],"family":style["family"],"kind":style["kind"],
+            "direction_singers":singers,"direction_norm":bank["directions"][identifier].norm().item()}
+    payload={"schema":1,"dimension":192,"directions":bank["directions"],"styles":metadata,
+        "base_checkpoint_sha256":spec["main_checkpoint_sha256"],"config_sha256":spec["config_sha256"],
+        "campplus_sha256":bank["campplus_sha256"],"source_bank_sha256":digest(source/"style_bank.pt"),
+        "dataset":"GTSinger/GTSinger","dataset_revision":manifest["revision"],"alpha_range":[0,6],
+        "license":"CC-BY-NC-SA-4.0","dataset_url":"https://huggingface.co/datasets/GTSinger/GTSinger"}
+    path=output/"style_bank.pt";torch.save(payload,path)
+    return path
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path,default=ASSETS)
@@ -63,12 +85,15 @@ def main():
     files["energy_adapter.pt"] = {"sha256":digest(adapter_dest),"bytes":adapter_dest.stat().st_size}
     breathy_path = export_breathy(a.output)
     files["breathy_direction.pt"] = {"sha256":digest(breathy_path),"bytes":breathy_path.stat().st_size}
+    style_path=export_styles(a.output)
+    files["style_bank.pt"]={"sha256":digest(style_path),"bytes":style_path.stat().st_size}
     manifest = {"schema":1,"items":items,
         "sources":{label:publish(path) for label,path in catalog.sources.items()},
         "references":{label:publish(path) for label,path in catalog.references.items()},
         "energy_examples":list(catalog.energy_examples),"overview":catalog.overview(),
-        "figures":{name:publish(catalog.figure(name)) for name in ("energy_response","energy_error","pitch_response")},
-        "adapter":"energy_adapter.pt","breathy_direction":"breathy_direction.pt","files":files,
+        "figures":{name:publish(catalog.figure(name)) for name in ("energy_response","energy_error","pitch_response","style_ssim")},
+        "style_ssim":catalog.style_ssim(),
+        "adapter":"energy_adapter.pt","breathy_direction":"breathy_direction.pt","style_bank":"style_bank.pt","files":files,
         "provenance":"Curated NUS-48E, M4Singer, GTSinger and project-prompt excerpts; existing experimental outputs, plots and paired breathy direction; original preview scaling preserved."}
     (a.output/"catalog.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
     vendor = ROOT/"demo/vendor"

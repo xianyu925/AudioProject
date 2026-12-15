@@ -27,6 +27,7 @@ import torchaudio
 from demo.audio_tools import SR
 from demo.catalog import Catalog,CACHE,CATEGORIES,CONTROLS
 from demo.vendor.pitch_utils import pitch_metrics
+from demo.styles import DEFAULT_STYLE,style_choices
 
 
 def path(value):
@@ -44,6 +45,7 @@ def main():
     p.add_argument("--url",default="http://127.0.0.1:7861")
     p.add_argument("--device",default="cuda:0")
     p.add_argument("--skip-long",action="store_true")
+    p.add_argument("--ssim-only",action="store_true",help="Check chart data, filtering and HTTP delivery without conversion")
     p.add_argument("--output-dir",type=Path,default=ROOT/"demo/outputs/verification")
     a = p.parse_args()
     out = a.output_dir
@@ -57,9 +59,11 @@ def main():
         assert page.status_code==200 and "YingMusic" in page.text
         config = http.get(a.url+"/config").json()
         assert any(c["type"]=="audio" and "microphone" in c["props"].get("sources",[]) for c in config["components"])
-        alpha_slider = next(c for c in config["components"] if c["type"]=="slider" and c["props"].get("label")=="气声强度 · α")
+        alpha_slider = next(c for c in config["components"] if c["type"]=="slider" and c["props"].get("label")=="风格强度 · α")
         assert alpha_slider["props"]["minimum"]==0 and alpha_slider["props"]["maximum"]==6
         assert alpha_slider["props"]["value"]==0
+        selector=next(c for c in config["components"] if c["type"]=="dropdown" and c["props"].get("label")=="风格")
+        assert len(selector["props"]["choices"])==16
         result["checks"]["homepage_and_recording_component"] = "passed"
         # Real same-origin media delivery, including Range support used by players.
         sample = next(iter(catalog.sources.values()))
@@ -74,6 +78,31 @@ def main():
             assert denied.status_code in (403,404)
         result["checks"]["checkpoint_not_served"] = "passed"
     client = Client(a.url,verbose=False,httpx_kwargs={"trust_env":False},download_files=out/"client")
+    scores=catalog.style_ssim()
+    for selected,reference in ((list(scores["styles"]),"target"),(["tech_breathy"],"target"),
+                               (["tech_breathy"],"baseline")):
+        plot=client.predict(selected,reference,api_name="/style_ssim")
+        expected=[row for row in scores["rows"] if row["style_id"] in selected]
+        assert len(plot["data"])==len(expected)
+        for values,row in zip(plot["data"],expected):
+            point=dict(zip(plot["columns"],values))
+            assert point["α"]==row["alpha"] and point["风格"]==row["label"] and point["样例数"]==2
+            # Gradio serializes native plots via pandas.to_json (10 decimals).
+            assert abs(point["相似度"]-row["ssim_"+reference+"_mean"])<1e-9
+            assert point["最小值"]<=point["相似度"]<=point["最大值"]
+    assert client.predict([],"target",api_name="/style_ssim") is None
+    with httpx.Client(trust_env=False,timeout=30) as http:
+        png=http.get(a.url+"/gradio_api/file="+catalog.figure("style_ssim"))
+        assert png.status_code==200 and png.content.startswith(b"\x89PNG\r\n\x1a\n")
+    result["checks"]["ssim_chart"]={"styles":len(scores["styles"]),"points":len(scores["rows"]),
+        "alphas":scores["alphas"],"references":["target","baseline"],
+        "style_filter":"passed","empty_selection":"passed","png_download":"passed"}
+    if a.ssim_only:
+        result["status"]="passed"
+        result["elapsed_seconds"]=time.monotonic()-started
+        (out/"checks.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+        print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)
+        return
     total_players = 0
     for category in CATEGORIES:
         client.predict(category,api_name="/choose_experiment")
@@ -91,6 +120,12 @@ def main():
             for _,file in catalog.get(identifier,control)["audio"]:
                 decoded(file)
     result["checks"]["gallery"] = {"cases":sum(len(catalog.choices(c)) for c in CATEGORIES),"default_players":total_players,"energy_controls_per_case":len(CONTROLS)}
+    client.predict("多风格实验",api_name="/choose_experiment")
+    filtered=client.predict("多风格实验","tech_falsetto",api_name="/choose_style")
+    assert len(filtered["choices"])==2
+    item=catalog.choices("多风格实验","tech_falsetto")[0][1]
+    client.predict(item,"整体增强 +6 dB",api_name="/load_experiment")
+    result["checks"]["gallery_style_filter"]="passed"
     src = catalog.sources["英文清唱 · JTAN"]
     ref = catalog.references["ADIZ · 英文清唱"]
     print("Upload API: generating source→target baseline…",flush=True)
@@ -136,15 +171,30 @@ def main():
     assert abs(measured-6)<0.05
     reset = client.predict(handle_file(src),handle_file(ref),api_name="/restore_baseline")
     rm = json.loads(Path(path(reset[2])).read_text())
-    assert rm["breathy_alpha"]==0 and reset[-1]==0 and np.array_equal(decoded(reset[0]),decoded(reset[1]))
+    assert rm["breathy_alpha"]==0 and reset[-2]==0 and reset[-1]==DEFAULT_STYLE and np.array_equal(decoded(reset[0]),decoded(reset[1]))
     result["checks"]["breathy_alpha_cache_gain_and_restore"] = {"alphas":[2,6],"cached_exact":True,
         "output_gain_db":measured,"reset_alpha":0}
-    print("Testing joint +1 pitch / +3 energy / alpha=2 controls…",flush=True)
-    adapted = client.predict(handle_file(src),handle_file(ref),1,True,3,"均匀",0,2,api_name="/apply_controls")
+    print("Testing all 16 style choices through the live conversion API…",flush=True)
+    live_styles=[]
+    for label,style in style_choices():
+        assert client.predict(style,api_name="/describe_style")
+        styled=client.predict(handle_file(src),handle_file(ref),0,False,0,"均匀",0,2,style,api_name="/apply_controls")
+        smeta=json.loads(Path(path(styled[2])).read_text())
+        assert smeta["style_id"]==style and smeta["style_alpha"]==2 and smeta["style_bank_sha256"]
+        wave=decoded(styled[1]);assert len(wave)==len(b0) and not np.array_equal(wave,decoded(styled[0]))
+        live_styles.append(style)
+    zero_style=client.predict(handle_file(src),handle_file(ref),0,False,0,"均匀",0,0,"tech_falsetto",api_name="/apply_controls")
+    assert np.array_equal(decoded(zero_style[0]),decoded(zero_style[1]))
+    zmeta=json.loads(Path(path(zero_style[2])).read_text())
+    assert zmeta["style_id"] is None and zmeta["style_alpha"]==0
+    result["checks"]["all_style_choices"]={"styles":live_styles,"zero_alpha_exact":True}
+    print("Testing joint +1 pitch / +3 energy / falsetto alpha=2 controls…",flush=True)
+    adapted = client.predict(handle_file(src),handle_file(ref),1,True,3,"均匀",0,2,"tech_falsetto",api_name="/apply_controls")
     decoded(adapted[1])
     am = json.loads(Path(path(adapted[2])).read_text())
-    assert am["energy_adapter"] and am["energy_target_db"]==3 and am["extra_semitones"]==1 and am["breathy_alpha"]==2
-    result["checks"]["pitch_energy_breathy_joint_control"] = "passed"
+    assert am["energy_adapter"] and am["energy_target_db"]==3 and am["extra_semitones"]==1
+    assert am["style_id"]=="tech_falsetto" and am["style_alpha"]==2
+    result["checks"]["pitch_energy_style_joint_control"] = "passed"
     # A second browser client has an independent fixed baseline and session ID.
     second = Client(a.url,verbose=False,httpx_kwargs={"trust_env":False},download_files=out/"second_client")
     bass = catalog.sources["男低音 · Bass-1"]
@@ -186,13 +236,13 @@ def main():
         long_result = second.predict(handle_file(str(fixture)),handle_file(ref),True,20,2026,api_name="/convert")
         long_decoded = decoded(long_result[1])
         assert abs(len(long_decoded)/SR-34)<0.06
-        long_breathy = second.predict(handle_file(str(fixture)),handle_file(ref),0,False,0,"均匀",0,4,api_name="/apply_controls")
+        long_breathy = second.predict(handle_file(str(fixture)),handle_file(ref),0,False,0,"均匀",0,4,"tech_falsetto",api_name="/apply_controls")
         long_bw = decoded(long_breathy[1])
         assert len(long_bw)==len(long_decoded) and not np.array_equal(long_bw,long_decoded)
         long_meta = json.loads(Path(path(long_breathy[2])).read_text())
-        assert long_meta["breathy_alpha"]==4
+        assert long_meta["style_alpha"]==4 and long_meta["style_id"]=="tech_falsetto"
         result["checks"]["long_audio_chunk_stitching"] = {"source_seconds":34,"output_seconds":len(long_decoded)/SR,
-            "breathy_alpha":4,"breathy_output_seconds":len(long_bw)/SR}
+            "style_alpha":4,"style_id":"tech_falsetto","style_output_seconds":len(long_bw)/SR}
     passed = all(result["checks"][k]["passed"] for k in ("pitch_plus_one","male_octave_up"))
     weak = result["checks"]["male_octave_up"]["frame_following_weak"]
     result["status"] = ("passed_with_model_limits" if weak else "passed") if passed else "failed_pitch_check"

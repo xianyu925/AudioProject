@@ -1,6 +1,10 @@
 # YingMusic Studio
 
-基于 [YingMusic-SVC](https://github.com/GiantAILab/YingMusic-SVC) 构建的歌声转换 Demo，支持录音、音频上传、参考音色转换、气声控制、音高与音量调整，以及实验对照试听。
+基于 [YingMusic-SVC](https://github.com/GiantAILab/YingMusic-SVC) 的歌声转换与可控生成实验项目，提供可录音、可上传、可试听的 Web Demo。
+
+- 根据参考音频转换音色，调整音高、音量与 EnergyAdapter 能量。
+- 提供 16 种风格特征控制，涵盖唱法、情绪、速度与音区。
+- 内置实验对照试听，以及风格强度 α 与音色相似度 S-SIM 的交互图表。
 
 ```bash
 git clone https://github.com/xianyu925/AudioProject.git
@@ -75,7 +79,7 @@ hf download openai/whisper-small config.json model.safetensors preprocessor_conf
   --cache-dir checkpoints/hf_cache
 ```
 
-模型下载后从本地加载。精选试听音频、EnergyAdapter 权重和气声方向文件随仓库提供。
+模型下载后从本地加载。精选试听音频、EnergyAdapter 权重和风格方向文件随仓库提供。
 
 ## 启动 Demo
 
@@ -87,9 +91,9 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 python -B -u demo/app.py --device cuda:0 --port 7861
 ```
 
-浏览器访问 <http://127.0.0.1:7861>，即可上传或录制歌声进行转换、调整音高与音量、试听实验样例。
+浏览器访问 <http://127.0.0.1:7861>。上传或录制源歌声，选择目标参考，生成转换基准后即可调整音高、风格、能量与音量。风格强度 α 的范围为 0–6，0 表示关闭。
 
-生成转换基准后，在“气声风格”中选择 α（0–6），点击“应用当前设置”。α=0 关闭气声，可与音高、能量和音量控制一起使用。“实验试听室”提供气声强度对照。
+“实验试听室”提供风格与控制效果对照；“S-SIM 分析”展示两个固定样例的平均音色相似度曲线，支持风格筛选、参照切换和图表下载。速度与音区标签控制风格特征；整体移调使用音高滑块。
 
 - `--device cuda:0`：使用第 1 张显卡；第 2 张使用 `cuda:1`。
 - `--port 7861`：设置网页端口。
@@ -103,4 +107,4 @@ python -B -u demo/app.py --device cuda:0 --port 7861
 
 ## 相关链接
 
-[实验报告](docs/pitch-following/README.md) · [原项目](https://github.com/GiantAILab/YingMusic-SVC) · [原论文](https://arxiv.org/abs/2512.04793) · [代码许可证](LICENSE.txt)
+[基线实验报告](docs/pitch-following/README.md) · [多风格实验](experiments/style_bank/README.md) · [试听素材说明](demo/assets/README.md) · [原项目](https://github.com/GiantAILab/YingMusic-SVC) · [代码许可证](LICENSE.txt)

@@ -29,9 +29,11 @@ for proxy_key in ("NO_PROXY","no_proxy"):
     os.environ[proxy_key] = ",".join(dict.fromkeys([*exclusions,"127.0.0.1","localhost","::1"]))
 
 import gradio as gr
+import pandas as pd
 import torch
 
 from demo.backend import StudioEngine
+from demo.styles import DEFAULT_STYLE,style_choices,style_note
 from demo.catalog import Catalog, CACHE, ASSETS, CATEGORIES, CONTROLS, ROOT as PROJECT_ROOT
 
 LOG = logging.getLogger("yingmusic-demo")
@@ -58,6 +60,19 @@ def build_app(device="cuda:0"):
     first_category = CATEGORIES[0]
     first_case = catalog.choices(first_category)[0][1]
     first = catalog.get(first_case)
+    styles=style_choices()
+    ssim=catalog.style_ssim()
+
+    def ssim_frame(selected,reference):
+        if reference not in ("target","baseline"):
+            raise gr.Error("请选择目标参考或转换基准。")
+        if not selected:
+            return None
+        key="ssim_"+reference
+        return pd.DataFrame([{"α":row["alpha"],"相似度":row[key+"_mean"],
+            "风格":row["label"],"样例数":row["cases"],
+            "最小值":row[key+"_min"],"最大值":row[key+"_max"]}
+            for row in ssim["rows"] if row["style_id"] in selected])
 
     def invalidate():
         return None,None,None,None,"输入已更改，请点击“生成转换基准”。"
@@ -66,11 +81,11 @@ def build_app(device="cuda:0"):
         progress(0.05,desc="提取音高与音色，生成转换基准；首次使用需要加载模型…")
         result = invoke(engine.create,source,reference,auto,int(steps),int(seed))
         progress(1,desc="完成")
-        return (*result,0,0,False,0,"均匀",0)
+        return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE)
 
-    def apply(identifier,source,reference,semitones,enabled,energy,pattern,gain,breathy_alpha=0,progress=gr.Progress()):
-        progress(0.1,desc="按当前音高、气声与能量设置重新合成…")
-        result = invoke(engine.apply,identifier,source,reference,semitones,enabled,energy,pattern,gain,breathy_alpha)
+    def apply(identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha=0,style_id=DEFAULT_STYLE,progress=gr.Progress()):
+        progress(0.1,desc="按当前音高、风格与能量设置重新合成…")
+        result = invoke(engine.apply,identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id)
         progress(1,desc="完成")
         return result
 
@@ -81,7 +96,7 @@ def build_app(device="cuda:0"):
 
     def restore(identifier,source,reference):
         result = invoke(engine.apply,identifier,source,reference,0,False,0,"均匀",0)
-        return (*result,0,0,False,0,"均匀",0)
+        return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE)
 
     def preset_source(name):
         return catalog.sources[name],*invalidate()
@@ -97,7 +112,12 @@ def build_app(device="cuda:0"):
 
     def category_changed(category):
         choices = catalog.choices(category)
-        return gr.update(choices=choices,value=choices[0][1]),gr.update(visible=category==CATEGORIES[1])
+        return (gr.update(choices=choices,value=choices[0][1]),gr.update(visible=category==CATEGORIES[1]),
+            gr.update(visible=category==CATEGORIES[5],value=""))
+
+    def gallery_style_changed(category,style_id):
+        choices=catalog.choices(category,style_id if category==CATEGORIES[5] else None)
+        return gr.update(choices=choices,value=choices[0][1])
 
     theme = gr.themes.Base(primary_hue=gr.themes.colors.green,neutral_hue=gr.themes.colors.stone,
         font=["Inter","Noto Sans CJK SC","system-ui","sans-serif"],
@@ -110,8 +130,8 @@ def build_app(device="cuda:0"):
         identifier = gr.State(value=None,time_to_live=3600)
         bars = "".join(f'<i style="height:{n}px"></i>' for n in (18,35,56,43,83,115,72,103,134,85,60,97,68,42,57,29,16))
         gr.HTML(f'''<header class="studio-hero"><div><div class="studio-brand">YINGMUSIC / SINGING VOICE LAB</div>
-<h1>一段歌声，更多可能。</h1><p>录下你的旋律，换一种声线。试听实验对照，再探索音高、气声与强弱。</p>
-<div class="studio-badges"><span>现场录音 / 音频上传</span><span>参考音色转换</span><span>音高 / 气声 / 音量</span></div></div>
+<h1>一段歌声，更多可能。</h1><p>录下你的旋律，换一种声线。试听实验对照，再探索音高、风格与强弱。</p>
+<div class="studio-badges"><span>现场录音 / 音频上传</span><span>参考音色转换</span><span>音高 / 风格 / 音量</span></div></div>
 <div class="wave-art" aria-hidden="true">{bars}</div></header>''')
         with gr.Tabs():
             with gr.Tab("转换工作台"):
@@ -143,7 +163,7 @@ def build_app(device="cuda:0"):
                             show_download_button=True,show_share_button=False)
                         edited_audio = gr.Audio(label="当前效果 · 可下载",type="filepath",interactive=False,
                             show_download_button=True,show_share_button=False)
-                        status = gr.Markdown("先生成转换基准，再调整音高、气声或音量。",elem_classes="studio-status")
+                        status = gr.Markdown("先生成转换基准，再调整音高、风格或音量。",elem_classes="studio-status")
                         semitones = gr.Slider(-12,12,value=0,step=1,label="额外音高 · 半音",
                             info="相对转换后基准：+12 升八度，−12 降八度。点击下方“应用”后生效。")
                         with gr.Row():
@@ -154,11 +174,13 @@ def build_app(device="cuda:0"):
                             octave_up = gr.Button("+12",size="sm",min_width=45)
                         gain = gr.Slider(-12,12,value=0,step=0.5,label="输出音量 · dB",
                             info="松开滑块即更新，无需重新生成。为保留增益差异，两条试听使用共同防削波余量。")
-                        with gr.Accordion("气声风格",open=True):
-                            breathy_alpha = gr.Slider(0,6,value=0,step=0.5,label="气声强度 · α",
-                                info="0 关闭；逐步增加 α，比较气声感与声线变化。点击“应用当前设置”后生效。")
+                        with gr.Accordion("风格控制",open=True):
+                            style_id=gr.Dropdown(styles,value=DEFAULT_STYLE,label="风格")
+                            style_description=gr.Markdown(style_note(DEFAULT_STYLE))
+                            style_alpha = gr.Slider(0,6,value=0,step=0.5,label="风格强度 · α",
+                                info="0 关闭；逐步增加 α，比较风格与声线变化。点击“应用当前设置”后生效。")
                             with gr.Row():
-                                breathy_buttons = [(gr.Button(label,size="sm",min_width=50),value)
+                                style_buttons = [(gr.Button(label,size="sm",min_width=50),value)
                                     for label,value in (("关闭",0),("α = 2",2),("α = 4",4),("α = 6",6))]
                         with gr.Accordion("EnergyAdapter · 能量控制实验",open=False):
                             enabled = gr.Checkbox(value=False,label="启用已训练的 EnergyAdapter")
@@ -176,6 +198,7 @@ def build_app(device="cuda:0"):
                 with gr.Row():
                     case = gr.Dropdown(catalog.choices(first_category),value=first_case,label="试听样例",scale=2)
                     control = gr.Dropdown(list(CONTROLS),value="整体增强 +6 dB",label="能量控制方式",visible=False,scale=1)
+                    gallery_style=gr.Dropdown([("全部风格",""),*styles],value="",label="风格筛选",visible=False,scale=1)
                 gallery_note = gr.Markdown(first["note"],elem_classes="studio-status")
                 players = []
                 for row in range(2):
@@ -187,6 +210,23 @@ def build_app(device="cuda:0"):
                                 visible=n<len(first["audio"]),show_download_button=True,show_share_button=False,min_width=230))
                 gallery_figure = gr.Image(value=first["figure"],visible=first["figure"] is not None,
                     label="对应实验图表",interactive=False,show_download_button=True)
+            with gr.Tab("S-SIM 分析"):
+                gr.Markdown("## 风格增强后，声线保留了多少？\n"
+                    "使用实验试听室中的 Alto、Tenor 两个固定转换样例，统计 16 种风格在 **α = 0、2、4、6** 时的表现。"
+                    "这里展示预先计算的实验结果，与工作台当前上传的音频无关。")
+                ssim_reference=gr.Radio([("目标参考（S-SIM）","target"),
+                    ("α=0 转换基准（音色保持）","baseline")],value="target",label="比较参照")
+                ssim_styles=gr.CheckboxGroup(styles,value=list(ssim["styles"]),label="展示风格")
+                ssim_plot=gr.LinePlot(value=ssim_frame(list(ssim["styles"]),"target"),
+                    x="α",y="相似度",color="风格",title="风格强度与音色相似度",
+                    x_title="风格强度 α",y_title="CAMPPlus 余弦相似度",color_title="风格",
+                    x_lim=[0,6],y_lim=[min(0,min(r["ssim_target_min"] for r in ssim["rows"])),1],
+                    tooltip=["α","风格","相似度","样例数","最小值","最大值"],height=460,
+                    label="α–S-SIM 曲线")
+                gr.Markdown("**S-SIM**：输出与未修改的目标自然参考的 CAMPPlus 嵌入余弦相似度；"
+                    "切换为转换基准后，α=0 的分数为 1。每个点为两个样例的均值，悬停可查看数值和范围，连线仅连接实测点。\n\n"
+                    "CAMPPlus 同时用于风格向量提取。这一指标描述声线相似度，风格是否成功仍需结合试听判断。")
+                gr.File(value=catalog.figure("style_ssim"),label="下载完整对照图 · PNG",interactive=False)
             with gr.Tab("实验概览"):
                 gr.HTML(f'''<div class="gallery-intro"><h2>已经做了哪些实验？</h2><p>从基线评估到可控生成。所有指标读取本地实验结果。</p></div>
 <div class="metric-grid"><div class="metric"><small>音高跟随 · NUS-48E</small><strong>{stats['acc50']:.2f}%</strong><p>Acc@50 · 80 个转换配对</p></div>
@@ -200,6 +240,7 @@ def build_app(device="cuda:0"):
 | 小幅移调 | 20 对 × −2、−1、0、+1、+2 半音 | 以转换后基准为 0，观察音高、音色与能量变化 |
 | 男声升八度 | 3 位男歌手、6 个片段、24 条输出 | +12 的 Acc@50 为 {stats['octave_acc50']:.2f}%；音高变化不能单独证明假声 |
 | 气声风格 | GTSinger 配对方向，4 组 α = 0–6 对照 | 增大 α 可观察声学与音色变化，气声感通过试听比较 |
+| 多风格实验 | 六种技巧及十个全局标签，96 条生成音频 | 选择方向并逐级比较；速度/音区为特征标签，流行/美声含歌手差异 |
 """)
                 with gr.Row():
                     gr.Image(value=catalog.figure("energy_error"),
@@ -209,7 +250,7 @@ def build_app(device="cuda:0"):
         gr.HTML('<div class="studio-footer"><span>YingMusic-SVC · 实验与交互演示</span><span>清唱输入 / 固定转换基准 / 可下载结果</span></div>')
 
         live_outputs = [base_audio,edited_audio,settings,status]
-        resets = [semitones,gain,enabled,energy,pattern,breathy_alpha]
+        resets = [semitones,gain,enabled,energy,pattern,style_alpha,style_id]
         invalidate_outputs = [identifier,*live_outputs]
         source.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
         reference.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
@@ -217,15 +258,22 @@ def build_app(device="cuda:0"):
         reference_preset.change(preset_reference,inputs=reference_preset,outputs=[reference,*invalidate_outputs],api_name="load_reference")
         generate.click(create,inputs=[source,reference,auto,steps,seed],outputs=[identifier,*live_outputs,*resets],
             concurrency_id="svc",concurrency_limit=1,api_name="convert")
-        apply_button.click(apply,inputs=[identifier,source,reference,semitones,enabled,energy,pattern,gain,breathy_alpha],outputs=live_outputs,
+        apply_button.click(apply,inputs=[identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id],outputs=live_outputs,
             concurrency_id="svc",concurrency_limit=1,api_name="apply_controls")
         gain.release(volume,inputs=[identifier,source,reference,gain],outputs=live_outputs,api_name="set_volume")
         restore_button.click(restore,inputs=[identifier,source,reference],outputs=[*live_outputs,*resets],api_name="restore_baseline")
         for button,value in ((octave_down,-12),(one_down,-1),(zero,0),(one_up,1),(octave_up,12)):
             button.click(lambda x=value:x,outputs=semitones,queue=False,api_name=False)
-        for button,value in breathy_buttons:
-            button.click(lambda x=value:x,outputs=breathy_alpha,queue=False,api_name=False)
-        category.change(category_changed,inputs=category,outputs=[case,control],api_name="choose_experiment").then(
+        for button,value in style_buttons:
+            button.click(lambda x=value:x,outputs=style_alpha,queue=False,api_name=False)
+        style_id.change(style_note,inputs=style_id,outputs=style_description,queue=False,api_name="describe_style")
+        ssim_styles.change(ssim_frame,inputs=[ssim_styles,ssim_reference],outputs=ssim_plot,
+            queue=False,api_name="style_ssim")
+        ssim_reference.change(ssim_frame,inputs=[ssim_styles,ssim_reference],outputs=ssim_plot,
+            queue=False,api_name=False)
+        category.change(category_changed,inputs=category,outputs=[case,control,gallery_style],api_name="choose_experiment").then(
+            gallery_case,inputs=[case,control],outputs=[gallery_note,gallery_figure,*players],api_name=False)
+        gallery_style.change(gallery_style_changed,inputs=[category,gallery_style],outputs=case,api_name="choose_style").then(
             gallery_case,inputs=[case,control],outputs=[gallery_note,gallery_figure,*players],api_name=False)
         case.change(gallery_case,inputs=[case,control],outputs=[gallery_note,gallery_figure,*players],api_name="load_experiment")
         control.change(gallery_case,inputs=[case,control],outputs=[gallery_note,gallery_figure,*players],api_name=False)

@@ -42,7 +42,7 @@ def main():
                 item = catalog.get(identifier,control)
                 assert all(Path(p).is_file() for _,p in item["audio"])
                 assert item["figure"] is None or Path(item["figure"]).is_file()
-    assert cases==20
+    assert cases==52
     from demo.breathy import read_direction, inject_breathy
     import torch
     direction,payload = read_direction()
@@ -50,6 +50,24 @@ def main():
     style = torch.ones(1,192)
     assert torch.equal(inject_breathy(style,direction,0),style)
     assert torch.allclose(inject_breathy(style,direction,6).norm(),style.norm())
+    from demo.styles import read_style_bank,inject_style
+    directions,styles=read_style_bank()
+    assert len(directions)==16 and torch.equal(directions["tech_breathy"],direction)
+    ssim=catalog.style_ssim()
+    assert ssim["speaker_encoder"]=="CAMPPlus" and ssim["raw_audio_scored"]
+    assert ssim["alphas"]==[0,2,4,6] and ssim["cases"]==2
+    assert set(ssim["styles"])==set(directions) and len(ssim["rows"])==64
+    assert {(r["style_id"],r["alpha"]) for r in ssim["rows"]}=={
+        (style,alpha) for style in directions for alpha in ssim["alphas"]}
+    for row in ssim["rows"]:
+        assert row["cases"]==2 and row["label"]==ssim["styles"][row["style_id"]]
+        for metric in ("ssim_target","ssim_baseline"):
+            assert -1<=row[metric+"_min"]<=row[metric+"_mean"]<=row[metric+"_max"]<=1
+        if row["alpha"]==0:
+            assert row["ssim_baseline_mean"]==1
+    for value in directions.values():
+        assert torch.equal(inject_style(style,value,0),style)
+        assert torch.allclose(inject_style(style,value,6).norm(),style.norm())
     # Mirror tracked working-tree changes, including deletions, plus the demo
     # publication tree. Untracked datasets, experiment results and caches stay out.
     with tempfile.TemporaryDirectory(prefix="yingmusic-publish-") as tmp:
@@ -81,6 +99,7 @@ import torch
 from demo.app import build_app
 from demo.backend import ADAPTER
 from demo.breathy import read_direction
+from demo.styles import read_style_bank
 from demo.vendor.adapter import EnergyAdapter
 from demo.vendor.pitch_utils import ROOT
 import my_inference
@@ -93,16 +112,23 @@ assert not (ROOT/"experiments/pitch_shift/outputs").exists()
 assert not (ROOT/"data/NUS-48E").exists()
 app,engine,catalog = build_app()
 assert engine.bundle is None
+assert len(catalog.style_ssim()["rows"]) == 64
+plot = next(c for c in app.config["components"] if c["props"].get("label") == "α–S-SIM 曲线")
+assert len(plot["props"]["value"]["data"]) == 64
+assert Path(catalog.figure("style_ssim")).is_file()
 payload = torch.load(ADAPTER,map_location="cpu",weights_only=True)
 EnergyAdapter(**payload["adapter_args"]).load_state_dict(payload["adapter"])
 direction,breathy = read_direction()
 assert direction.shape == (192,) and breathy["alpha_range"] == [0,6]
+directions,styles = read_style_bank()
+assert len(directions) == 16
 assert not (ROOT/"experiments/style_vector/outputs").exists()
+assert not (ROOT/"experiments/style_bank/outputs").exists()
 assert all(Path(p).is_file() for p in catalog.sources.values())
 assert all(Path(p).is_file() for p in catalog.references.values())
 assert len(app.config["components"]) >= 75
 assert callable(my_inference.load_models_api) and callable(BSRoformer)
-print("Clean checkout: UI, SVC/separator imports, assets, adapter and breathy direction loading passed.")
+print("Clean checkout: UI, SVC/separator imports, assets, adapter and all 16 style directions passed.")
 '''
         subprocess.run([sys.executable,"-B","-c",script],cwd=checkout,env=env,check=True)
     print(json.dumps({"status":"passed","cases":cases,"asset_files":len(manifest["files"]),

@@ -17,11 +17,12 @@ from demo.audio_tools import SR, digest, read_audio, render_pair, write_pcm
 from demo.vendor.pitch_utils import (CHECKPOINT, CONFIG, load_bundle,
     extract, seed_all, shift_f0)
 from demo.vendor.adapter import EnergyAdapter, mel_energy_db
-from demo.breathy import BREATHY, inject_breathy, read_direction
+from demo.breathy import BREATHY
+from demo.styles import STYLE_BANK,DEFAULT_STYLE,inject_style,read_style_bank
 
 ROOT = Path(__file__).resolve().parents[1]
 ADAPTER = ROOT/"demo/assets/energy_adapter.pt"
-BASE_CONTROL = (0, False, 0.0, "均匀", 0.0)
+BASE_CONTROL = (0, False, 0.0, "均匀", 0.0, None)
 
 
 @dataclass
@@ -47,7 +48,7 @@ class StudioEngine:
         self.output_dir = Path(output_dir or ROOT/"demo/outputs")
         self.bundle = None
         self.adapter = None
-        self.breathy_direction = None
+        self.style_directions = None
         self.lock = threading.RLock()
         self.sessions = OrderedDict()
         self.max_sessions = 6
@@ -73,19 +74,19 @@ class StudioEngine:
             self.adapter.load_state_dict(ckpt["adapter"])
         return self.adapter
 
-    def breathy_style(self):
-        if self.breathy_direction is None:
-            direction,payload = read_direction()
+    def style_direction(self,identifier):
+        if self.style_directions is None:
+            directions,payload = read_style_bank()
             self._weights_hash = self._weights_hash or digest(CHECKPOINT)
             if (payload["base_checkpoint_sha256"] != self._weights_hash
                     or payload["config_sha256"] != digest(CONFIG)):
-                raise ValueError("气声方向与当前 SVC 模型或配置不匹配。")
+                raise ValueError("风格方向与当前 SVC 模型或配置不匹配。")
             from hf_utils import load_custom_model_from_hf
             camp = load_custom_model_from_hf("funasr/campplus","campplus_cn_common.bin",None)
             if payload["campplus_sha256"] != digest(camp):
-                raise ValueError("气声方向与当前音色编码器不匹配。")
-            self.breathy_direction = direction[None].to(self.device)
-        return self.breathy_direction
+                raise ValueError("风格方向与当前音色编码器不匹配。")
+            self.style_directions = {key:value[None].to(self.device) for key,value in directions.items()}
+        return self.style_directions[identifier]
 
     @torch.inference_mode()
     def features(self, wave):
@@ -111,14 +112,14 @@ class StudioEngine:
         return {k:v.detach().cpu() for k,v in feat.items() if k != "wave"}
 
     @torch.inference_mode()
-    def synthesize(self, session, semitones, enabled, energy_db, pattern, breathy_alpha=0.0):
+    def synthesize(self, session, semitones, enabled, energy_db, pattern, style_alpha=0.0, style_id=None):
         bundle = self.models()
         model, _, _, vocoder, _, _, _ = bundle
         src = {k:v.to(self.device) for k,v in session.source.items()}
         ref = {k:v.to(self.device) for k,v in session.reference.items()}
         f0 = shift_f0(src["f0"], session.base_shift+semitones)
-        style = (inject_breathy(ref["style"],self.breathy_style(),breathy_alpha)
-                 if breathy_alpha else ref["style"])
+        style = (inject_style(ref["style"],self.style_direction(style_id),style_alpha)
+                 if style_alpha else ref["style"])
         def condition(feat, value, voice_style):
             mu, _, _, _, _, residual = model.length_regulator(
                 feat["semantic"], ylens=torch.tensor([feat["mel"].shape[-1]], device=self.device),
@@ -183,9 +184,14 @@ class StudioEngine:
         dest = session.directory/("preview_"+uuid.uuid4().hex[:10])
         base_file = write_pcm(dest/"baseline.wav",baseline)
         output_file = write_pcm(dest/"controlled.wav",edited)
-        s, enabled, energy, pattern, breathy_alpha = key
+        s, enabled, energy, pattern, style_alpha, style_id = key
+        style_meta=read_style_bank()[1]["styles"][style_id] if style_id else None
+        breathy_alpha=style_alpha if style_id==DEFAULT_STYLE else 0.0
         metadata = {**session.metadata,"extra_semitones":s,"total_semitones":session.base_shift+s,
             "energy_adapter":enabled,"energy_target_db":energy,"energy_pattern":pattern,
+            "style_id":style_id,"style_label":style_meta["label"] if style_meta else None,
+            "style_alpha":style_alpha,"style_comparison":style_meta["kind"] if style_meta else None,
+            "style_bank_sha256":digest(STYLE_BANK) if style_id else None,
             "breathy_alpha":breathy_alpha,"breathy_direction_sha256":digest(BREATHY) if breathy_alpha else None,
             "output_gain_db":float(gain_db),"common_preview_scale":session.scale,
             "preview_sha256":digest(output_file),"preview_peak":float(np.max(np.abs(edited))),
@@ -197,8 +203,8 @@ class StudioEngine:
             f"输出音量 {gain_db:+.1f} dB。")
         if enabled and energy:
             detail += f" EnergyAdapter：{pattern} {energy:+.1f} dB 目标（实际响应可能不同）。"
-        if breathy_alpha:
-            detail += f" 气声风格：α={breathy_alpha:g}。"
+        if style_id:
+            detail += f" 风格：{style_meta['label']}，α={style_alpha:g}。"
         if abs(s) >= 7 or abs(session.base_shift+s) > 24:
             detail += " 大幅移调可能出现音色漂移或音高跟随下降。"
         return base_file,output_file,str(settings_file),detail
@@ -241,19 +247,21 @@ class StudioEngine:
                 self.sessions.popitem(last=False)
             return identifier,*self._render(session,0)
 
-    def apply(self, identifier, source, reference, semitones, enabled, energy_db, pattern, gain_db, breathy_alpha=0.0):
+    def apply(self, identifier, source, reference, semitones, enabled, energy_db, pattern, gain_db, style_alpha=0.0, style_id=DEFAULT_STYLE):
         with self.lock:
             s = int(semitones)
             if not np.isfinite(semitones) or s != semitones or not -12 <= s <= 12:
                 raise ValueError("额外移调需为 −12 至 +12 的整数半音。")
             if not np.isfinite(energy_db) or not -6 <= energy_db <= 6 or pattern not in ("均匀","渐强","渐弱"):
                 raise ValueError("力度目标需在 −6 至 +6 dB 之间。")
-            if not np.isfinite(breathy_alpha) or not 0 <= breathy_alpha <= 6:
-                raise ValueError("气声强度 α 需在 0 至 6 之间。")
+            if not np.isfinite(style_alpha) or not 0 <= style_alpha <= 6:
+                raise ValueError("风格强度 α 需在 0 至 6 之间。")
+            if style_id not in read_style_bank()[0]:
+                raise ValueError("请选择提供的风格。")
             session = self._get(identifier,source,reference)
             # Zero energy edits collapse to the exact, cached baseline.
             enabled = bool(enabled) and float(energy_db) != 0
-            key = (s,enabled,float(energy_db) if enabled else 0.0,pattern if enabled else "均匀",float(breathy_alpha))
+            key = (s,enabled,float(energy_db) if enabled else 0.0,pattern if enabled else "均匀",float(style_alpha),style_id if style_alpha else None)
             if key not in session.waves:
                 wave = self.synthesize(session,*key)
                 sf.write(session.directory/("edit_"+uuid.uuid4().hex[:10]+"_raw.wav"),wave,SR,subtype="FLOAT")

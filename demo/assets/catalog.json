@@ -846,6 +846,1318 @@
       ],
       "note": "各例使用同一个总体气声方向，源 F0、自然参考提示和随机种子固定。按 α=0 → 2 → 4 → 6 比较气声感与声线变化；试听已对齐响度。",
       "figure": "media/6eebad17861c8b6073fbbbc51a82a8558fc778dc850fcd4c8461a366e0120e7e.png"
+    },
+    "bank_tech_mix_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_mix",
+      "label": "混声 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/9d130127b3d67e49d079ba5f30683640270613576b50db873894d6855f20fb68.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/98c8a41c7b30ce3bd45af40c75285dbaa2b651f0edbf2f09d806c64133d0dc9e.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/e9f4add2190957a574f292e45c728f3098d7fec6ddcbf24089b7ec0539fb82f8.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/4dc73e852b80e33fbbfa2feb51db9c989c7824c6ef0bc6d1f51483a36c3a7492.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/a62cf43533475815583af6fe1802f8a7a52a6dc26bb4b6798ee1aff3a531a0ba.png"
+    },
+    "bank_tech_mix_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_mix",
+      "label": "混声 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/9d130127b3d67e49d079ba5f30683640270613576b50db873894d6855f20fb68.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/037f867076af2abcc1a62c5b1166ddf27d4865165bce5a95dd3dcf60b043a498.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/c1f67fe87d691d11f48d332eba0d78adef72582ddf48f33f4dd3aacf96cac89e.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/2866095dbb60c442a1475361f0a1e512c10614fb0938508269903154b4c14b13.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/a62cf43533475815583af6fe1802f8a7a52a6dc26bb4b6798ee1aff3a531a0ba.png"
+    },
+    "bank_tech_falsetto_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_falsetto",
+      "label": "假声 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/6891eaad5e9ba3e3b51ea6a798d8bc70d67122aaeb7b80c6618fde1f63b4f14d.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/f2096684b2b97f7932ab608d8bd68a2d018cb757a07cdf57de93cd009ac64b5a.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/95150bebaf6f12ec3aa012e3e5a45e7c08e549e1ed918f2fc052ff372ca2f831.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/a7dfdb05771e9bb69e9958577f3b75d50dc3d6a9ca906913b3f6db6781253d8b.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/c9e458a8bcb8cc7ce32de4dd83b28355db8cbfe4e90ffdec685a9c90e3b2cd9d.png"
+    },
+    "bank_tech_falsetto_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_falsetto",
+      "label": "假声 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/6891eaad5e9ba3e3b51ea6a798d8bc70d67122aaeb7b80c6618fde1f63b4f14d.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/dab1268c775a75280db3371103ea3610742e8743128de41f4f57e14dc6b7092c.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/0ca0f8c62867ac36e70245ddf4e8f973efa4eaca5f96529b556b07028702dcc0.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/76c6e7cba6c3c2c07a76112523f4aeb3d28837d6eb1276a2094f8b94ae932ed7.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/c9e458a8bcb8cc7ce32de4dd83b28355db8cbfe4e90ffdec685a9c90e3b2cd9d.png"
+    },
+    "bank_tech_breathy_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_breathy",
+      "label": "气声 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/466905702911c36610cae3adf006ca3f571d2e0553124dbca9cee9400bbb2737.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/73e2cfc32ee21f4709ac0cf45a7af1bffd25b1c45b092ab5747ff8f5212bc277.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/48bdd1a93dc2ab99c1581d699311a0d5d47a6442019939a1537c378ba0ff5742.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/50698d1328c792b8a32e78b0b2991af0925fe1dffb00d183c7bd433dfb5f6ad6.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/29ffcb9f464ab1b393a69c668e21cd5688b9a085b1fbc89ce921f1281049659d.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/2437714b72b37b9971e911968ac17cbfab5e3b336030974eb367ae96dd48cc95.png"
+    },
+    "bank_tech_breathy_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_breathy",
+      "label": "气声 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/466905702911c36610cae3adf006ca3f571d2e0553124dbca9cee9400bbb2737.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/73e2cfc32ee21f4709ac0cf45a7af1bffd25b1c45b092ab5747ff8f5212bc277.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/74e4af80e1248e4d280a46bbbae8d188a01685714d6dd161445cce181983b0a2.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/effff7dae813877cbc1f6e190022f73f4aa4dd1130b9678ccd5d08047bdc7f7e.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/3934c01a331cb79acb05afc54901ed9d4a63d600b8c599c10939cdcf36f568bf.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/2437714b72b37b9971e911968ac17cbfab5e3b336030974eb367ae96dd48cc95.png"
+    },
+    "bank_tech_pharyngeal_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_pharyngeal",
+      "label": "咽音 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/63354c349e0edc19c88c1d6f32549283abcef8b5f93ca5bb13e375546fddc102.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/f829ba244bfaeefa0a436c9e5d87a66d3c447a45aae71e07d9d4976911ef206f.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/a4d713c9da1715888450203b57687bc0026ca96dc2154763f621095df441cee0.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/61c2bddfdcb00c5502cee60b02dec149bac498c06fbf2106bce5e1fd9bde45f4.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/e68d5a88e1e76a2a7fe3c68d7e38e326eb82527a64eec881d7ce93e739ff52a2.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/b7fe7031a8028cf298ae7566ff58946377cc10572313dd54ad3ac82981271fcd.png"
+    },
+    "bank_tech_pharyngeal_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_pharyngeal",
+      "label": "咽音 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/63354c349e0edc19c88c1d6f32549283abcef8b5f93ca5bb13e375546fddc102.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/f829ba244bfaeefa0a436c9e5d87a66d3c447a45aae71e07d9d4976911ef206f.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/34d4c561452fbff777120d1e789bb0e1a8699db238e8abfef632708b417fbcae.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/744079201e60d88c142eec4bb280011366a252e6225439a507a1fa5e7820d2d0.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/d01f4ce860a8aa2acdf1c36dda0284fd11841d697624c2ed812d18da1c084109.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/b7fe7031a8028cf298ae7566ff58946377cc10572313dd54ad3ac82981271fcd.png"
+    },
+    "bank_tech_vibrato_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_vibrato",
+      "label": "颤音 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bcd86effaac4ad7bffe2bfef40237fc4615bfc130d4d1fbaab7c5cbbf016be35.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/536e73657635a8c46f457a16f28cb5e3c15d22158b512ee0d6b453b9c2867010.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/c995e57b99fe591103660d5393a7afad5aa237b87644ec7acdb56aef96a762e5.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/836b4427d3b6a042078f8fd0083f560440887a68e9b0b786da7e5dd539664db0.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/d27eb345f6f7d77cad70f80a046df57362006cf6d0dbde5c0cb8ba76ea5247b1.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/77a5d2a4a4aa21623bb5a35ddfbc9c43f7a7a7e75feb35ef1e2fbe5daebe2172.png"
+    },
+    "bank_tech_vibrato_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_vibrato",
+      "label": "颤音 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bcd86effaac4ad7bffe2bfef40237fc4615bfc130d4d1fbaab7c5cbbf016be35.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/536e73657635a8c46f457a16f28cb5e3c15d22158b512ee0d6b453b9c2867010.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/797223c17936230b0b61bebc1ec0a90245a23229250088189940c1c7f85067e9.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/168d3f29f64500cd61005ac7f322aeb37604940b76a8e821910fe802d4140221.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/32f5e26f60588742f729ba75d65b8734e3bb0c2c022075e57ee7da9f3e72631d.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/77a5d2a4a4aa21623bb5a35ddfbc9c43f7a7a7e75feb35ef1e2fbe5daebe2172.png"
+    },
+    "bank_tech_glissando_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_glissando",
+      "label": "滑音 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/5f160a14754bbe7c167f475c84f66f17d7d8ba2d73eced83359cc4bc2d0513d7.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/adcc4bbff70cc0c4b7251320c3b101fcdfdd2d9be0aef4e50b18cdeff7b20719.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/e61994b0039f5be4bc6b762a95f22e6ae1224e3784bf4bff5aa16231aca3a5d8.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/86db11f9e2ef12c17224d1243e727cc6b3d95a73f61ba08760b825bad29f11a5.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/62b105d3979dd6b112c99134a69062fc585e980421bcba4ac0b7e044eabbede9.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/bfd4ad77c482d0e5111e08bdd24b4d84b80fe2a20731f157746f10b75cfca3c3.png"
+    },
+    "bank_tech_glissando_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "tech_glissando",
+      "label": "滑音 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/5f160a14754bbe7c167f475c84f66f17d7d8ba2d73eced83359cc4bc2d0513d7.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/adcc4bbff70cc0c4b7251320c3b101fcdfdd2d9be0aef4e50b18cdeff7b20719.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/dc3e961e7434b490822fb4a701aa5985b74ea2140de7ea53a25b6b0c46c01729.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/bd5adae10d93363c979b9db14192746fa09163451b1a24a2c780b341f6c49ea7.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/24364ef15bce824be68df56b56de4dcf1ddede4dcb96d777be103eaf9edf15e8.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。",
+      "figure": "media/bfd4ad77c482d0e5111e08bdd24b4d84b80fe2a20731f157746f10b75cfca3c3.png"
+    },
+    "bank_emotion_happy_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "emotion_happy",
+      "label": "快乐 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/eb2af9ec6701d39e0d9ee34eebac28edf1283923d4c558fd62bf2efe0ed88b2e.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/27fa120a0a02b679c65596fc9bd7e730b62862b477c44b395716df292881de13.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/32adf01e2e04421effc98c5323c64b7923e1a765e7b2ae26e80db13e5c6f38eb.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/b4ed1817ea3e2964fc0a0c8746cc2635a93321bcfc989da2b2f066ffcfc09089.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/1949fbeb9fa08d64aeeea976160ae6fa187a9e6610a2d041f84595400b8a1044.png"
+    },
+    "bank_emotion_happy_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "emotion_happy",
+      "label": "快乐 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/eb2af9ec6701d39e0d9ee34eebac28edf1283923d4c558fd62bf2efe0ed88b2e.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/ac70c67955db1f5f38abc90099f50ae929809b6b03c0bcffcc4d277e08f3885a.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/ebfd3145443eb4b6d386eb9bbda762783e65669b7cbea01779eeff49a102127a.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/1161cdbc89389cb52498f2e34214025a7b8cef442d2c4cb1ec420144bbb83e96.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/1949fbeb9fa08d64aeeea976160ae6fa187a9e6610a2d041f84595400b8a1044.png"
+    },
+    "bank_emotion_sad_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "emotion_sad",
+      "label": "悲伤 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/eb2af9ec6701d39e0d9ee34eebac28edf1283923d4c558fd62bf2efe0ed88b2e.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/322a3152ec04ac58ed2e14aab996d22d9f2d4cab5ccc7c9e7e1144ffcf9ea383.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/57d09f902d8dd48b53d2bbdd8bba20a5229c1c34b169f3ca08460bd3317a8ba5.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/5b7692ed13721e3e57cb52a4ea907692e18046d250a0a1b4a1f3622a40adb44d.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/ad4730d6c752136e2e6dbffa66829ccc390bd63a159a1c31385e769a9776b1e6.png"
+    },
+    "bank_emotion_sad_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "emotion_sad",
+      "label": "悲伤 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/eb2af9ec6701d39e0d9ee34eebac28edf1283923d4c558fd62bf2efe0ed88b2e.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/d71129c33495c290889bd41799b151d3d63c9f3af0f3286021ca20fef58895fb.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/0bfbccb499a86881a1bfd433bf6eb5f366948d866fc16f84ddbfd4e0ca60c907.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/d6bc365ca6145c5fc079120177d571f9586f1ab0f962e7ca55fff711e83fc3af.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/ad4730d6c752136e2e6dbffa66829ccc390bd63a159a1c31385e769a9776b1e6.png"
+    },
+    "bank_pace_slow_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "pace_slow",
+      "label": "慢速 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/3ce302942535d6bdd6e54c25dcd267cdb591ba0ed70c4d60fc3ee681d637cded.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/c5ae3ac1281b52ce398a02656a18dcccdde80c93fad902301949582816c5d5a3.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/b8ee23cd5150db57201b6954821402391754a74d8104f3f3434606aaeba7fceb.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/fdd6f036d094c99cc0feb691631f5eca1cfed2e7b53de7567f6057fcc96d00e7.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/76f53938fdeac81a09a86464b404ae22fce30798ac3d362e557b3ecee4b3bf7a.png"
+    },
+    "bank_pace_slow_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "pace_slow",
+      "label": "慢速 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/3ce302942535d6bdd6e54c25dcd267cdb591ba0ed70c4d60fc3ee681d637cded.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/09e26b9c6ec3f2329ddb325f6eff435027ec5d43ef10cc04b8e0dbd8b39891b0.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/a5cde48da560c33807a1cc57ce6ce87e97a49c74858b61aa057d226bad050604.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/27aedadce75ec5ae728a53175d8b2d406385ae0a01822ffc6f87d020e328af48.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/76f53938fdeac81a09a86464b404ae22fce30798ac3d362e557b3ecee4b3bf7a.png"
+    },
+    "bank_pace_moderate_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "pace_moderate",
+      "label": "中速 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/3ce302942535d6bdd6e54c25dcd267cdb591ba0ed70c4d60fc3ee681d637cded.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/148d93397ca4e8ff2c44099ccdfbb751c4acc16968b6fbd25b16713f91b0d1f2.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/e0ced38027f9003e6f664bdb8b6eaa24e02bec6658e9ff913bda4535b6c09a25.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/b4cb5c62373283e6cebef1e7747ff8d4a3fb311b61ea8f8d8efbceff55d908db.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/1d1006163ba6ca9ac427b7499eb67b5d33b0053a6cf6c0bff530e358a9eb0298.png"
+    },
+    "bank_pace_moderate_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "pace_moderate",
+      "label": "中速 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/3ce302942535d6bdd6e54c25dcd267cdb591ba0ed70c4d60fc3ee681d637cded.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/9ac5a48bdfd1b4e04790ba7df50c0a762e1f4de39818d1b25fd7b25dcfba74cb.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/2d9486e800d797a1563a31423d522b1b0653b14667724d4d32030f1fe2e2dae4.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/4993e9d6a2d6973adefbf2d29ce33c4e8f78d98eaf540554d211ee6dbb5a6113.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/1d1006163ba6ca9ac427b7499eb67b5d33b0053a6cf6c0bff530e358a9eb0298.png"
+    },
+    "bank_pace_fast_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "pace_fast",
+      "label": "快速 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/b4c70628ff5dbd1fdf90ecbe30b854ab00ca375ac097da2a735e23629bdc51ce.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/c9e137326178bad0dd3187a2e9656d8c1d577fedc0c5576dcbeb3864408d419f.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/059168ab1070cd0ab93bdee06e7a0859669a55262cd2363317412a07a0eae64f.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/efc3bf796a316d82c670b4c03728262479ac9b80782be192ac62f14248c77130.png"
+    },
+    "bank_pace_fast_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "pace_fast",
+      "label": "快速 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/b82e3cd6bd3b42a405f7e4978a38483ea2dbea0209417064969e6bf44696ccdc.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/0c7af41103ecfb62ffc9e6b7e83239b68b3972b900885d7a0e92b792ca2b09ae.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/bb9acf11e7b34791e72143b2c275c360be280a26f8890cf83965a78c63bf1cbb.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/efc3bf796a316d82c670b4c03728262479ac9b80782be192ac62f14248c77130.png"
+    },
+    "bank_range_low_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "range_low",
+      "label": "低音区 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/a7a29adc540a0dd161f25a10d444eeeb5078f2bfeb8dc22b36d6f57e8c6d6398.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/3c29271d71b3aa1742f4198814712dc0623da5e62c16faba9c659d232ca81d7b.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/a10e2f873aa8ca664310566ba2afeb698a09f639b9c3f6c484495684cf3d5183.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/ef9325e651211e84129d0cd5897e6ec3112d4ec0246fd1d3eb20dd1155e339f1.png"
+    },
+    "bank_range_low_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "range_low",
+      "label": "低音区 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/24464fdc6cd229e86376c2006d8d0e066ef939a1ad81193d6410876647f4482c.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/60df810076520e7d13b2d5d766fd126f0d3dcc896e6d62d3669b35ae99557061.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/838a1b3d27bdd97c72940f887f5bc2467602e395c8746cf83ef3b0831179fab5.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/ef9325e651211e84129d0cd5897e6ec3112d4ec0246fd1d3eb20dd1155e339f1.png"
+    },
+    "bank_range_medium_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "range_medium",
+      "label": "中音区 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/1c2f7020b1d5ca4d5e4e7d9a04525ec48404db355def9e1f0e555d89e45853bd.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/0b915a5c95751e20f54a45690b9589b2c794063c9a49a906602fc98752c9cacd.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/8a4acc24fe88bfdd5026e9afdb33b6f34a7ccd15d8a8bef5aece5b89c44c79ba.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/669b9c15ddb73eab7e2cb981cce36116057d8c70c1cc52045350cea881bd38b1.png"
+    },
+    "bank_range_medium_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "range_medium",
+      "label": "中音区 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/dec7605326197d84e7857ac4e5cd4586eb2b9cb17c25e724d32d7950c55c5a62.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/3389ca84aa6dd97b9431076ca2e7383f6cc86c3331cc4dfc520cbf5252c78add.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/3604b5f4819a383acc84bf6ea38624d350c93ad8e571660ce1c34e35f1fb5a8d.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/669b9c15ddb73eab7e2cb981cce36116057d8c70c1cc52045350cea881bd38b1.png"
+    },
+    "bank_range_high_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "range_high",
+      "label": "高音区 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/681195df0a6a9947be78238555bf39090bf1261df47059f3e0012105060cf690.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/e74647748eb6bda8a2a7eabc45aa9d5432f887e1602f263ef3f973b9ab272eb2.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/3571eba8b8d09afa6c4b5e011ccbbadf2b75808482115479be0e3264045bcc0d.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/7f3f16e714c718eb96efa46fb2a5620c12049ddf615be2687c24d8fd9a81462a.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/b6d0fef4e668807784aba0e3adbdd88cb8496caac9949ee4c440d781465a4371.png"
+    },
+    "bank_range_high_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "range_high",
+      "label": "高音区 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/681195df0a6a9947be78238555bf39090bf1261df47059f3e0012105060cf690.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/25b0575df793c7eda8422c73449048080b72e37818f60eaa42bc1feeceb22c90.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/89b0390f0c8dec4f190dbbcf3ae107b5048e0c988ed2ece78c628055b680d07a.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/8c53f5142d2ca81f64cbb80e56ded7417facf78dc5239dd7de7a7c15d95acc4b.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 本项是速度/音区特征对照，音频时长与源音高条件保持不变。 方向来自同歌手、不同歌曲的类别中心对比。",
+      "figure": "media/b6d0fef4e668807784aba0e3adbdd88cb8496caac9949ee4c440d781465a4371.png"
+    },
+    "bank_singing_method_pop_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "singing_method_pop",
+      "label": "流行唱法 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/b19bfe71c188bf504209c3fc54b4f7af70f9cb3c776d6be289742ec4049a15f6.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/f3515b32d0c23b6230f94d0e5ec8147ca4eb75cead58d71c84687a1b7d281286.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/923979c283965dcd3aa228abc4cb3093552267720e3c21daebe53ea2ad0ffdf2.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/f685fedeffa5129c33acd4705d0c43e1ae65244e2bc507478a0932eb94b54871.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 流行/美声类别差含歌手及语言差异，请同时比较声线变化。",
+      "figure": "media/6fe05e071c53dbcca1fa71c881ffc011bcfe450cb7a7f6a6a0b44b00c4688f2f.png"
+    },
+    "bank_singing_method_pop_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "singing_method_pop",
+      "label": "流行唱法 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/b19bfe71c188bf504209c3fc54b4f7af70f9cb3c776d6be289742ec4049a15f6.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/d471d1b716a12974df26fbbcf43972c6b4c9ec80de4310da45f0608b714bf548.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/ea8395f9a40f07c6fc497fa955e144a7b182928e0dae358daeca36571bfea358.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/9e0b68dd681e5b21ed08543c37bc086b82ffdb688d5f64585ea74c227df500e9.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 流行/美声类别差含歌手及语言差异，请同时比较声线变化。",
+      "figure": "media/6fe05e071c53dbcca1fa71c881ffc011bcfe450cb7a7f6a6a0b44b00c4688f2f.png"
+    },
+    "bank_singing_method_bel_canto_ZH-Alto-1_ef40e387_0000": {
+      "category": "多风格实验",
+      "style_id": "singing_method_bel_canto",
+      "label": "美声唱法 · ZH-Alto-1 · 云烟成雨",
+      "audio": [
+        [
+          "源歌声",
+          "media/e6939dff42757d2d6d1870d472b2c156cd70a67d2a1c71cb37dfab274872d103.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/25973c5b5943ba4bad5422958a00fd32532861ee761299182cd99710f47ec8fc.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/b19bfe71c188bf504209c3fc54b4f7af70f9cb3c776d6be289742ec4049a15f6.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/9e5155478922d804ccf32ad1bf9d14307b23e186bdb4b29fc2f1bfb619961330.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/de7edd5c9ba56d8486724c60b3fc07dc59ba3ef89533615c4bfc6e5bf0253407.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/87916254682d5750f251fc0310ebfa3850daec092e8e27cde7878fae1dd3b690.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/4422b4bbc42bae9ef4a492796a0fc89eb55109d2c5e3ffa7a96139457798f860.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 流行/美声类别差含歌手及语言差异，请同时比较声线变化。",
+      "figure": "media/8675e806f9f56058452608526e407c545f963888eec1c13f153b2c4d367566bb.png"
+    },
+    "bank_singing_method_bel_canto_ZH-Tenor-1_962b4e0d_0000": {
+      "category": "多风格实验",
+      "style_id": "singing_method_bel_canto",
+      "label": "美声唱法 · ZH-Tenor-1 · 勇气",
+      "audio": [
+        [
+          "源歌声",
+          "media/202a39e1cd889927ecf46204323571dd288dda82cffed91805b25b1d62d89020.wav"
+        ],
+        [
+          "目标自然参考",
+          "media/a33e7c8a9291749ed461e5be4951d1a42ddbe760dd3d1abacbe0663214be557d.wav"
+        ],
+        [
+          "该风格真实录音",
+          "media/b19bfe71c188bf504209c3fc54b4f7af70f9cb3c776d6be289742ec4049a15f6.wav"
+        ],
+        [
+          "自然/另一类别真实录音",
+          "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav"
+        ],
+        [
+          "转换基准 · α=0",
+          "media/0962e64910ed6b60d5003d757838afbf3ba1400f3c0269aa21644e2a7c7e5bf7.wav"
+        ],
+        [
+          "风格 · α=2",
+          "media/18879ae16900777781070cfa748d06627f2c604cfe84eadbd716ed91c9b5a6ce.wav"
+        ],
+        [
+          "风格 · α=4",
+          "media/253d34ad70450dd52ae9805a54488457bc67775a70a4faffc6731ea0362d530a.wav"
+        ],
+        [
+          "风格 · α=6",
+          "media/e39b56f7dac7c7a2fef8d13b355d0c3bcb288244c777a6ca9eb1ce1dcc5cb7ff.wav"
+        ]
+      ],
+      "note": "固定旋律与自然参考，按 α=0 → 2 → 4 → 6 试听；音频已对齐响度。 流行/美声类别差含歌手及语言差异，请同时比较声线变化。",
+      "figure": "media/8675e806f9f56058452608526e407c545f963888eec1c13f153b2c4d367566bb.png"
     }
   },
   "sources": {
@@ -878,10 +2190,820 @@
   "figures": {
     "energy_response": "media/b871593dd445fd23d422136f881b0ac74dcb52229e0cd2e6b96616a866fada72.png",
     "energy_error": "media/86ab51f2a2b821deab7691d788c5eef249a3597fe6cc73fb96e9a96871bc3777.png",
-    "pitch_response": "media/9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928.png"
+    "pitch_response": "media/9270b046551bc87a6450fe5f7b8f726dbd88c988bcae7c115077681b2685e928.png",
+    "style_ssim": "media/f5ccd545dcf778720728d7f241c13727bb1a5f145f6eb427211311a92969df11.png"
+  },
+  "style_ssim": {
+    "schema": 1,
+    "speaker_encoder": "CAMPPlus",
+    "campplus_sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8",
+    "definitions": {
+      "target": "cos(E(output), E(original natural target reference))",
+      "baseline": "cos(E(output at alpha), E(output at alpha=0))"
+    },
+    "source": "precomputed GTSinger style-bank experiment; two fixed conversion pairs",
+    "alphas": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "cases": 2,
+    "styles": {
+      "tech_mix": "混声",
+      "tech_falsetto": "假声",
+      "tech_breathy": "气声",
+      "tech_pharyngeal": "咽音",
+      "tech_vibrato": "颤音",
+      "tech_glissando": "滑音",
+      "emotion_happy": "快乐",
+      "emotion_sad": "悲伤",
+      "pace_slow": "慢速",
+      "pace_moderate": "中速",
+      "pace_fast": "快速",
+      "range_low": "低音区",
+      "range_medium": "中音区",
+      "range_high": "高音区",
+      "singing_method_pop": "流行唱法",
+      "singing_method_bel_canto": "美声唱法"
+    },
+    "rows": [
+      {
+        "style_id": "tech_mix",
+        "label": "混声",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "tech_mix",
+        "label": "混声",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7208594381809235,
+        "ssim_target_min": 0.7013301253318787,
+        "ssim_target_max": 0.7403887510299683,
+        "ssim_baseline_mean": 0.9413787424564362,
+        "ssim_baseline_min": 0.9388266801834106,
+        "ssim_baseline_max": 0.9439308047294617
+      },
+      {
+        "style_id": "tech_mix",
+        "label": "混声",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.6395771205425262,
+        "ssim_target_min": 0.6034651398658752,
+        "ssim_target_max": 0.6756891012191772,
+        "ssim_baseline_mean": 0.8427340388298035,
+        "ssim_baseline_min": 0.8123292922973633,
+        "ssim_baseline_max": 0.8731387853622437
+      },
+      {
+        "style_id": "tech_mix",
+        "label": "混声",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.5774360001087189,
+        "ssim_target_min": 0.5160877108573914,
+        "ssim_target_max": 0.6387842893600464,
+        "ssim_baseline_mean": 0.783284455537796,
+        "ssim_baseline_min": 0.7276878952980042,
+        "ssim_baseline_max": 0.8388810157775879
+      },
+      {
+        "style_id": "tech_falsetto",
+        "label": "假声",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "tech_falsetto",
+        "label": "假声",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7141406536102295,
+        "ssim_target_min": 0.7103073596954346,
+        "ssim_target_max": 0.7179739475250244,
+        "ssim_baseline_mean": 0.9377336502075195,
+        "ssim_baseline_min": 0.9331870079040527,
+        "ssim_baseline_max": 0.9422802925109863
+      },
+      {
+        "style_id": "tech_falsetto",
+        "label": "假声",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.6035215854644775,
+        "ssim_target_min": 0.5694662928581238,
+        "ssim_target_max": 0.6375768780708313,
+        "ssim_baseline_mean": 0.811135858297348,
+        "ssim_baseline_min": 0.7431869506835938,
+        "ssim_baseline_max": 0.8790847659111023
+      },
+      {
+        "style_id": "tech_falsetto",
+        "label": "假声",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.5271458774805069,
+        "ssim_target_min": 0.46510282158851624,
+        "ssim_target_max": 0.5891889333724976,
+        "ssim_baseline_mean": 0.7265868782997131,
+        "ssim_baseline_min": 0.6088407039642334,
+        "ssim_baseline_max": 0.8443330526351929
+      },
+      {
+        "style_id": "tech_breathy",
+        "label": "气声",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "tech_breathy",
+        "label": "气声",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7333299517631531,
+        "ssim_target_min": 0.7282775044441223,
+        "ssim_target_max": 0.7383823990821838,
+        "ssim_baseline_mean": 0.9446634948253632,
+        "ssim_baseline_min": 0.9383828639984131,
+        "ssim_baseline_max": 0.9509441256523132
+      },
+      {
+        "style_id": "tech_breathy",
+        "label": "气声",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.6489242613315582,
+        "ssim_target_min": 0.6066300868988037,
+        "ssim_target_max": 0.6912184357643127,
+        "ssim_baseline_mean": 0.841541051864624,
+        "ssim_baseline_min": 0.8271850943565369,
+        "ssim_baseline_max": 0.8558970093727112
+      },
+      {
+        "style_id": "tech_breathy",
+        "label": "气声",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.5802006721496582,
+        "ssim_target_min": 0.5394750833511353,
+        "ssim_target_max": 0.6209262609481812,
+        "ssim_baseline_mean": 0.7676295340061188,
+        "ssim_baseline_min": 0.7578871250152588,
+        "ssim_baseline_max": 0.7773719429969788
+      },
+      {
+        "style_id": "tech_pharyngeal",
+        "label": "咽音",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "tech_pharyngeal",
+        "label": "咽音",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7408868968486786,
+        "ssim_target_min": 0.7403303384780884,
+        "ssim_target_max": 0.7414434552192688,
+        "ssim_baseline_mean": 0.9607253670692444,
+        "ssim_baseline_min": 0.9591063261032104,
+        "ssim_baseline_max": 0.9623444080352783
+      },
+      {
+        "style_id": "tech_pharyngeal",
+        "label": "咽音",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.679142028093338,
+        "ssim_target_min": 0.6586815118789673,
+        "ssim_target_max": 0.6996025443077087,
+        "ssim_baseline_mean": 0.8917113244533539,
+        "ssim_baseline_min": 0.8880929946899414,
+        "ssim_baseline_max": 0.8953296542167664
+      },
+      {
+        "style_id": "tech_pharyngeal",
+        "label": "咽音",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.6073180139064789,
+        "ssim_target_min": 0.5643784403800964,
+        "ssim_target_max": 0.6502575874328613,
+        "ssim_baseline_mean": 0.819209098815918,
+        "ssim_baseline_min": 0.8055591583251953,
+        "ssim_baseline_max": 0.8328590393066406
+      },
+      {
+        "style_id": "tech_vibrato",
+        "label": "颤音",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "tech_vibrato",
+        "label": "颤音",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7370122373104095,
+        "ssim_target_min": 0.7275822758674622,
+        "ssim_target_max": 0.7464421987533569,
+        "ssim_baseline_mean": 0.9738166332244873,
+        "ssim_baseline_min": 0.9699113965034485,
+        "ssim_baseline_max": 0.9777218699455261
+      },
+      {
+        "style_id": "tech_vibrato",
+        "label": "颤音",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.6917772591114044,
+        "ssim_target_min": 0.6916478872299194,
+        "ssim_target_max": 0.6919066309928894,
+        "ssim_baseline_mean": 0.9202364385128021,
+        "ssim_baseline_min": 0.9197463989257812,
+        "ssim_baseline_max": 0.920726478099823
+      },
+      {
+        "style_id": "tech_vibrato",
+        "label": "颤音",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.6471940875053406,
+        "ssim_target_min": 0.6376099586486816,
+        "ssim_target_max": 0.6567782163619995,
+        "ssim_baseline_mean": 0.8630511462688446,
+        "ssim_baseline_min": 0.8557788729667664,
+        "ssim_baseline_max": 0.8703234195709229
+      },
+      {
+        "style_id": "tech_glissando",
+        "label": "滑音",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "tech_glissando",
+        "label": "滑音",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7604434192180634,
+        "ssim_target_min": 0.7515203952789307,
+        "ssim_target_max": 0.769366443157196,
+        "ssim_baseline_mean": 0.9787830114364624,
+        "ssim_baseline_min": 0.9739726781845093,
+        "ssim_baseline_max": 0.9835933446884155
+      },
+      {
+        "style_id": "tech_glissando",
+        "label": "滑音",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.7376411557197571,
+        "ssim_target_min": 0.7266735434532166,
+        "ssim_target_max": 0.7486087679862976,
+        "ssim_baseline_mean": 0.9379015266895294,
+        "ssim_baseline_min": 0.925339937210083,
+        "ssim_baseline_max": 0.9504631161689758
+      },
+      {
+        "style_id": "tech_glissando",
+        "label": "滑音",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.7059878706932068,
+        "ssim_target_min": 0.6725642085075378,
+        "ssim_target_max": 0.7394115328788757,
+        "ssim_baseline_mean": 0.8919509053230286,
+        "ssim_baseline_min": 0.8698806166648865,
+        "ssim_baseline_max": 0.9140211939811707
+      },
+      {
+        "style_id": "emotion_happy",
+        "label": "快乐",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "emotion_happy",
+        "label": "快乐",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7632375061511993,
+        "ssim_target_min": 0.7543931603431702,
+        "ssim_target_max": 0.7720818519592285,
+        "ssim_baseline_mean": 0.989167332649231,
+        "ssim_baseline_min": 0.9857580661773682,
+        "ssim_baseline_max": 0.9925765991210938
+      },
+      {
+        "style_id": "emotion_happy",
+        "label": "快乐",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.7467025220394135,
+        "ssim_target_min": 0.732631266117096,
+        "ssim_target_max": 0.760773777961731,
+        "ssim_baseline_mean": 0.970454603433609,
+        "ssim_baseline_min": 0.966057300567627,
+        "ssim_baseline_max": 0.9748519062995911
+      },
+      {
+        "style_id": "emotion_happy",
+        "label": "快乐",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.7236623167991638,
+        "ssim_target_min": 0.7088747024536133,
+        "ssim_target_max": 0.7384499311447144,
+        "ssim_baseline_mean": 0.9513949453830719,
+        "ssim_baseline_min": 0.9448438882827759,
+        "ssim_baseline_max": 0.9579460024833679
+      },
+      {
+        "style_id": "emotion_sad",
+        "label": "悲伤",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "emotion_sad",
+        "label": "悲伤",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7542838454246521,
+        "ssim_target_min": 0.7430288791656494,
+        "ssim_target_max": 0.7655388116836548,
+        "ssim_baseline_mean": 0.9865692257881165,
+        "ssim_baseline_min": 0.9853873252868652,
+        "ssim_baseline_max": 0.9877511262893677
+      },
+      {
+        "style_id": "emotion_sad",
+        "label": "悲伤",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.7312555015087128,
+        "ssim_target_min": 0.7298662066459656,
+        "ssim_target_max": 0.73264479637146,
+        "ssim_baseline_mean": 0.9547147750854492,
+        "ssim_baseline_min": 0.9457283020019531,
+        "ssim_baseline_max": 0.9637012481689453
+      },
+      {
+        "style_id": "emotion_sad",
+        "label": "悲伤",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.6985283493995667,
+        "ssim_target_min": 0.6858035922050476,
+        "ssim_target_max": 0.7112531065940857,
+        "ssim_baseline_mean": 0.9240942001342773,
+        "ssim_baseline_min": 0.910335898399353,
+        "ssim_baseline_max": 0.9378525018692017
+      },
+      {
+        "style_id": "pace_slow",
+        "label": "慢速",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "pace_slow",
+        "label": "慢速",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.763040691614151,
+        "ssim_target_min": 0.7474967837333679,
+        "ssim_target_max": 0.7785845994949341,
+        "ssim_baseline_mean": 0.9872978925704956,
+        "ssim_baseline_min": 0.9854183197021484,
+        "ssim_baseline_max": 0.9891774654388428
+      },
+      {
+        "style_id": "pace_slow",
+        "label": "慢速",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.7400173842906952,
+        "ssim_target_min": 0.7385824918746948,
+        "ssim_target_max": 0.7414522767066956,
+        "ssim_baseline_mean": 0.9597027897834778,
+        "ssim_baseline_min": 0.9543144702911377,
+        "ssim_baseline_max": 0.9650911092758179
+      },
+      {
+        "style_id": "pace_slow",
+        "label": "慢速",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.7167295515537262,
+        "ssim_target_min": 0.706188440322876,
+        "ssim_target_max": 0.7272706627845764,
+        "ssim_baseline_mean": 0.9333304464817047,
+        "ssim_baseline_min": 0.9253838062286377,
+        "ssim_baseline_max": 0.9412770867347717
+      },
+      {
+        "style_id": "pace_moderate",
+        "label": "中速",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "pace_moderate",
+        "label": "中速",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7588425576686859,
+        "ssim_target_min": 0.7412596344947815,
+        "ssim_target_max": 0.7764254808425903,
+        "ssim_baseline_mean": 0.984989583492279,
+        "ssim_baseline_min": 0.9809800982475281,
+        "ssim_baseline_max": 0.98899906873703
+      },
+      {
+        "style_id": "pace_moderate",
+        "label": "中速",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.7325205504894257,
+        "ssim_target_min": 0.7222112417221069,
+        "ssim_target_max": 0.7428298592567444,
+        "ssim_baseline_mean": 0.9558422267436981,
+        "ssim_baseline_min": 0.9491397738456726,
+        "ssim_baseline_max": 0.9625446796417236
+      },
+      {
+        "style_id": "pace_moderate",
+        "label": "中速",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.7032712697982788,
+        "ssim_target_min": 0.6971867084503174,
+        "ssim_target_max": 0.7093558311462402,
+        "ssim_baseline_mean": 0.9257425963878632,
+        "ssim_baseline_min": 0.9174478650093079,
+        "ssim_baseline_max": 0.9340373277664185
+      },
+      {
+        "style_id": "pace_fast",
+        "label": "快速",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "pace_fast",
+        "label": "快速",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.75037881731987,
+        "ssim_target_min": 0.7357916235923767,
+        "ssim_target_max": 0.7649660110473633,
+        "ssim_baseline_mean": 0.9846490919589996,
+        "ssim_baseline_min": 0.9818235039710999,
+        "ssim_baseline_max": 0.9874746799468994
+      },
+      {
+        "style_id": "pace_fast",
+        "label": "快速",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.728443831205368,
+        "ssim_target_min": 0.7167176008224487,
+        "ssim_target_max": 0.7401700615882874,
+        "ssim_baseline_mean": 0.9559109807014465,
+        "ssim_baseline_min": 0.9550022482872009,
+        "ssim_baseline_max": 0.9568197131156921
+      },
+      {
+        "style_id": "pace_fast",
+        "label": "快速",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.7009092569351196,
+        "ssim_target_min": 0.6964511871337891,
+        "ssim_target_max": 0.7053673267364502,
+        "ssim_baseline_mean": 0.9198250770568848,
+        "ssim_baseline_min": 0.9160688519477844,
+        "ssim_baseline_max": 0.9235813021659851
+      },
+      {
+        "style_id": "range_low",
+        "label": "低音区",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "range_low",
+        "label": "低音区",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7393898367881775,
+        "ssim_target_min": 0.7307992577552795,
+        "ssim_target_max": 0.7479804158210754,
+        "ssim_baseline_mean": 0.9465990960597992,
+        "ssim_baseline_min": 0.9400057196617126,
+        "ssim_baseline_max": 0.9531924724578857
+      },
+      {
+        "style_id": "range_low",
+        "label": "低音区",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.6765519976615906,
+        "ssim_target_min": 0.658890426158905,
+        "ssim_target_max": 0.6942135691642761,
+        "ssim_baseline_mean": 0.8712658584117889,
+        "ssim_baseline_min": 0.8526740074157715,
+        "ssim_baseline_max": 0.8898577094078064
+      },
+      {
+        "style_id": "range_low",
+        "label": "低音区",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.6174093782901764,
+        "ssim_target_min": 0.601940393447876,
+        "ssim_target_max": 0.6328783631324768,
+        "ssim_baseline_mean": 0.8185717165470123,
+        "ssim_baseline_min": 0.8028466105461121,
+        "ssim_baseline_max": 0.8342968225479126
+      },
+      {
+        "style_id": "range_medium",
+        "label": "中音区",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "range_medium",
+        "label": "中音区",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7400859594345093,
+        "ssim_target_min": 0.7309158444404602,
+        "ssim_target_max": 0.7492560744285583,
+        "ssim_baseline_mean": 0.9754504561424255,
+        "ssim_baseline_min": 0.9738232493400574,
+        "ssim_baseline_max": 0.9770776629447937
+      },
+      {
+        "style_id": "range_medium",
+        "label": "中音区",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.6775331497192383,
+        "ssim_target_min": 0.6699216365814209,
+        "ssim_target_max": 0.6851446628570557,
+        "ssim_baseline_mean": 0.9209343194961548,
+        "ssim_baseline_min": 0.9195882081985474,
+        "ssim_baseline_max": 0.9222804307937622
+      },
+      {
+        "style_id": "range_medium",
+        "label": "中音区",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.6160483658313751,
+        "ssim_target_min": 0.6124843955039978,
+        "ssim_target_max": 0.6196123361587524,
+        "ssim_baseline_mean": 0.8574167490005493,
+        "ssim_baseline_min": 0.8559260368347168,
+        "ssim_baseline_max": 0.8589074611663818
+      },
+      {
+        "style_id": "range_high",
+        "label": "高音区",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "range_high",
+        "label": "高音区",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7127598524093628,
+        "ssim_target_min": 0.6942176818847656,
+        "ssim_target_max": 0.73130202293396,
+        "ssim_baseline_mean": 0.9249956905841827,
+        "ssim_baseline_min": 0.9146190881729126,
+        "ssim_baseline_max": 0.9353722929954529
+      },
+      {
+        "style_id": "range_high",
+        "label": "高音区",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.6244997978210449,
+        "ssim_target_min": 0.5932015180587769,
+        "ssim_target_max": 0.655798077583313,
+        "ssim_baseline_mean": 0.8252783715724945,
+        "ssim_baseline_min": 0.7922308444976807,
+        "ssim_baseline_max": 0.8583258986473083
+      },
+      {
+        "style_id": "range_high",
+        "label": "高音区",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.5838324427604675,
+        "ssim_target_min": 0.5595896244049072,
+        "ssim_target_max": 0.6080752611160278,
+        "ssim_baseline_mean": 0.7812975645065308,
+        "ssim_baseline_min": 0.7412012815475464,
+        "ssim_baseline_max": 0.8213938474655151
+      },
+      {
+        "style_id": "singing_method_pop",
+        "label": "流行唱法",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "singing_method_pop",
+        "label": "流行唱法",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.7039729952812195,
+        "ssim_target_min": 0.6908421516418457,
+        "ssim_target_max": 0.7171038389205933,
+        "ssim_baseline_mean": 0.943420946598053,
+        "ssim_baseline_min": 0.9263472557067871,
+        "ssim_baseline_max": 0.9604946374893188
+      },
+      {
+        "style_id": "singing_method_pop",
+        "label": "流行唱法",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.6535909175872803,
+        "ssim_target_min": 0.6435209512710571,
+        "ssim_target_max": 0.6636608839035034,
+        "ssim_baseline_mean": 0.8835766315460205,
+        "ssim_baseline_min": 0.8464174270629883,
+        "ssim_baseline_max": 0.9207358360290527
+      },
+      {
+        "style_id": "singing_method_pop",
+        "label": "流行唱法",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.6170254647731781,
+        "ssim_target_min": 0.6165914535522461,
+        "ssim_target_max": 0.6174594759941101,
+        "ssim_baseline_mean": 0.8388876914978027,
+        "ssim_baseline_min": 0.7880758047103882,
+        "ssim_baseline_max": 0.8896995782852173
+      },
+      {
+        "style_id": "singing_method_bel_canto",
+        "label": "美声唱法",
+        "alpha": 0,
+        "cases": 2,
+        "ssim_target_mean": 0.7655360102653503,
+        "ssim_target_min": 0.7496588230133057,
+        "ssim_target_max": 0.781413197517395,
+        "ssim_baseline_mean": 1.0,
+        "ssim_baseline_min": 1.0,
+        "ssim_baseline_max": 1.0
+      },
+      {
+        "style_id": "singing_method_bel_canto",
+        "label": "美声唱法",
+        "alpha": 2,
+        "cases": 2,
+        "ssim_target_mean": 0.698252946138382,
+        "ssim_target_min": 0.6891224384307861,
+        "ssim_target_max": 0.7073834538459778,
+        "ssim_baseline_mean": 0.8730245530605316,
+        "ssim_baseline_min": 0.8721316456794739,
+        "ssim_baseline_max": 0.8739174604415894
+      },
+      {
+        "style_id": "singing_method_bel_canto",
+        "label": "美声唱法",
+        "alpha": 4,
+        "cases": 2,
+        "ssim_target_mean": 0.518351748585701,
+        "ssim_target_min": 0.49446019530296326,
+        "ssim_target_max": 0.5422433018684387,
+        "ssim_baseline_mean": 0.6470802426338196,
+        "ssim_baseline_min": 0.5709940195083618,
+        "ssim_baseline_max": 0.7231664657592773
+      },
+      {
+        "style_id": "singing_method_bel_canto",
+        "label": "美声唱法",
+        "alpha": 6,
+        "cases": 2,
+        "ssim_target_mean": 0.3962395042181015,
+        "ssim_target_min": 0.35366904735565186,
+        "ssim_target_max": 0.43880996108055115,
+        "ssim_baseline_mean": 0.5035813003778458,
+        "ssim_baseline_min": 0.39619478583335876,
+        "ssim_baseline_max": 0.6109678149223328
+      }
+    ],
+    "encoder_also_used_for_style_extraction": true,
+    "raw_audio_scored": true,
+    "human_style_ratings": "not measured by S-SIM"
   },
   "adapter": "energy_adapter.pt",
   "breathy_direction": "breathy_direction.pt",
+  "style_bank": "style_bank.pt",
   "files": {
     "media/5b815fd931ad936b5ca5d24d6078134e052f5ce4c3e3f1968c36a2bd83efce4b.wav": {
       "sha256": "5b815fd931ad936b5ca5d24d6078134e052f5ce4c3e3f1968c36a2bd83efce4b",
@@ -1503,6 +3625,494 @@
       "sha256": "5292b93af9ff65a26f6d46d1178acf27f35dbb0a8bad497a35b95a3e49b0812b",
       "bytes": 355372
     },
+    "media/9d130127b3d67e49d079ba5f30683640270613576b50db873894d6855f20fb68.wav": {
+      "sha256": "9d130127b3d67e49d079ba5f30683640270613576b50db873894d6855f20fb68",
+      "bytes": 705644
+    },
+    "media/bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c.wav": {
+      "sha256": "bc6f3d8cc4fb1fcd09fd7f63b8b8be378f0f57ef6cd75efe89747bab29723f2c",
+      "bytes": 705644
+    },
+    "media/98c8a41c7b30ce3bd45af40c75285dbaa2b651f0edbf2f09d806c64133d0dc9e.wav": {
+      "sha256": "98c8a41c7b30ce3bd45af40c75285dbaa2b651f0edbf2f09d806c64133d0dc9e",
+      "bytes": 419884
+    },
+    "media/e9f4add2190957a574f292e45c728f3098d7fec6ddcbf24089b7ec0539fb82f8.wav": {
+      "sha256": "e9f4add2190957a574f292e45c728f3098d7fec6ddcbf24089b7ec0539fb82f8",
+      "bytes": 419884
+    },
+    "media/4dc73e852b80e33fbbfa2feb51db9c989c7824c6ef0bc6d1f51483a36c3a7492.wav": {
+      "sha256": "4dc73e852b80e33fbbfa2feb51db9c989c7824c6ef0bc6d1f51483a36c3a7492",
+      "bytes": 419884
+    },
+    "media/a62cf43533475815583af6fe1802f8a7a52a6dc26bb4b6798ee1aff3a531a0ba.png": {
+      "sha256": "a62cf43533475815583af6fe1802f8a7a52a6dc26bb4b6798ee1aff3a531a0ba",
+      "bytes": 98936
+    },
+    "media/037f867076af2abcc1a62c5b1166ddf27d4865165bce5a95dd3dcf60b043a498.wav": {
+      "sha256": "037f867076af2abcc1a62c5b1166ddf27d4865165bce5a95dd3dcf60b043a498",
+      "bytes": 355372
+    },
+    "media/c1f67fe87d691d11f48d332eba0d78adef72582ddf48f33f4dd3aacf96cac89e.wav": {
+      "sha256": "c1f67fe87d691d11f48d332eba0d78adef72582ddf48f33f4dd3aacf96cac89e",
+      "bytes": 355372
+    },
+    "media/2866095dbb60c442a1475361f0a1e512c10614fb0938508269903154b4c14b13.wav": {
+      "sha256": "2866095dbb60c442a1475361f0a1e512c10614fb0938508269903154b4c14b13",
+      "bytes": 355372
+    },
+    "media/6891eaad5e9ba3e3b51ea6a798d8bc70d67122aaeb7b80c6618fde1f63b4f14d.wav": {
+      "sha256": "6891eaad5e9ba3e3b51ea6a798d8bc70d67122aaeb7b80c6618fde1f63b4f14d",
+      "bytes": 705644
+    },
+    "media/f2096684b2b97f7932ab608d8bd68a2d018cb757a07cdf57de93cd009ac64b5a.wav": {
+      "sha256": "f2096684b2b97f7932ab608d8bd68a2d018cb757a07cdf57de93cd009ac64b5a",
+      "bytes": 419884
+    },
+    "media/95150bebaf6f12ec3aa012e3e5a45e7c08e549e1ed918f2fc052ff372ca2f831.wav": {
+      "sha256": "95150bebaf6f12ec3aa012e3e5a45e7c08e549e1ed918f2fc052ff372ca2f831",
+      "bytes": 419884
+    },
+    "media/a7dfdb05771e9bb69e9958577f3b75d50dc3d6a9ca906913b3f6db6781253d8b.wav": {
+      "sha256": "a7dfdb05771e9bb69e9958577f3b75d50dc3d6a9ca906913b3f6db6781253d8b",
+      "bytes": 419884
+    },
+    "media/c9e458a8bcb8cc7ce32de4dd83b28355db8cbfe4e90ffdec685a9c90e3b2cd9d.png": {
+      "sha256": "c9e458a8bcb8cc7ce32de4dd83b28355db8cbfe4e90ffdec685a9c90e3b2cd9d",
+      "bytes": 97325
+    },
+    "media/dab1268c775a75280db3371103ea3610742e8743128de41f4f57e14dc6b7092c.wav": {
+      "sha256": "dab1268c775a75280db3371103ea3610742e8743128de41f4f57e14dc6b7092c",
+      "bytes": 355372
+    },
+    "media/0ca0f8c62867ac36e70245ddf4e8f973efa4eaca5f96529b556b07028702dcc0.wav": {
+      "sha256": "0ca0f8c62867ac36e70245ddf4e8f973efa4eaca5f96529b556b07028702dcc0",
+      "bytes": 355372
+    },
+    "media/76c6e7cba6c3c2c07a76112523f4aeb3d28837d6eb1276a2094f8b94ae932ed7.wav": {
+      "sha256": "76c6e7cba6c3c2c07a76112523f4aeb3d28837d6eb1276a2094f8b94ae932ed7",
+      "bytes": 355372
+    },
+    "media/466905702911c36610cae3adf006ca3f571d2e0553124dbca9cee9400bbb2737.wav": {
+      "sha256": "466905702911c36610cae3adf006ca3f571d2e0553124dbca9cee9400bbb2737",
+      "bytes": 615680
+    },
+    "media/73e2cfc32ee21f4709ac0cf45a7af1bffd25b1c45b092ab5747ff8f5212bc277.wav": {
+      "sha256": "73e2cfc32ee21f4709ac0cf45a7af1bffd25b1c45b092ab5747ff8f5212bc277",
+      "bytes": 626264
+    },
+    "media/2437714b72b37b9971e911968ac17cbfab5e3b336030974eb367ae96dd48cc95.png": {
+      "sha256": "2437714b72b37b9971e911968ac17cbfab5e3b336030974eb367ae96dd48cc95",
+      "bytes": 100135
+    },
+    "media/63354c349e0edc19c88c1d6f32549283abcef8b5f93ca5bb13e375546fddc102.wav": {
+      "sha256": "63354c349e0edc19c88c1d6f32549283abcef8b5f93ca5bb13e375546fddc102",
+      "bytes": 635966
+    },
+    "media/f829ba244bfaeefa0a436c9e5d87a66d3c447a45aae71e07d9d4976911ef206f.wav": {
+      "sha256": "f829ba244bfaeefa0a436c9e5d87a66d3c447a45aae71e07d9d4976911ef206f",
+      "bytes": 609506
+    },
+    "media/a4d713c9da1715888450203b57687bc0026ca96dc2154763f621095df441cee0.wav": {
+      "sha256": "a4d713c9da1715888450203b57687bc0026ca96dc2154763f621095df441cee0",
+      "bytes": 419884
+    },
+    "media/61c2bddfdcb00c5502cee60b02dec149bac498c06fbf2106bce5e1fd9bde45f4.wav": {
+      "sha256": "61c2bddfdcb00c5502cee60b02dec149bac498c06fbf2106bce5e1fd9bde45f4",
+      "bytes": 419884
+    },
+    "media/e68d5a88e1e76a2a7fe3c68d7e38e326eb82527a64eec881d7ce93e739ff52a2.wav": {
+      "sha256": "e68d5a88e1e76a2a7fe3c68d7e38e326eb82527a64eec881d7ce93e739ff52a2",
+      "bytes": 419884
+    },
+    "media/b7fe7031a8028cf298ae7566ff58946377cc10572313dd54ad3ac82981271fcd.png": {
+      "sha256": "b7fe7031a8028cf298ae7566ff58946377cc10572313dd54ad3ac82981271fcd",
+      "bytes": 122476
+    },
+    "media/34d4c561452fbff777120d1e789bb0e1a8699db238e8abfef632708b417fbcae.wav": {
+      "sha256": "34d4c561452fbff777120d1e789bb0e1a8699db238e8abfef632708b417fbcae",
+      "bytes": 355372
+    },
+    "media/744079201e60d88c142eec4bb280011366a252e6225439a507a1fa5e7820d2d0.wav": {
+      "sha256": "744079201e60d88c142eec4bb280011366a252e6225439a507a1fa5e7820d2d0",
+      "bytes": 355372
+    },
+    "media/d01f4ce860a8aa2acdf1c36dda0284fd11841d697624c2ed812d18da1c084109.wav": {
+      "sha256": "d01f4ce860a8aa2acdf1c36dda0284fd11841d697624c2ed812d18da1c084109",
+      "bytes": 355372
+    },
+    "media/bcd86effaac4ad7bffe2bfef40237fc4615bfc130d4d1fbaab7c5cbbf016be35.wav": {
+      "sha256": "bcd86effaac4ad7bffe2bfef40237fc4615bfc130d4d1fbaab7c5cbbf016be35",
+      "bytes": 559232
+    },
+    "media/536e73657635a8c46f457a16f28cb5e3c15d22158b512ee0d6b453b9c2867010.wav": {
+      "sha256": "536e73657635a8c46f457a16f28cb5e3c15d22158b512ee0d6b453b9c2867010",
+      "bytes": 560114
+    },
+    "media/c995e57b99fe591103660d5393a7afad5aa237b87644ec7acdb56aef96a762e5.wav": {
+      "sha256": "c995e57b99fe591103660d5393a7afad5aa237b87644ec7acdb56aef96a762e5",
+      "bytes": 419884
+    },
+    "media/836b4427d3b6a042078f8fd0083f560440887a68e9b0b786da7e5dd539664db0.wav": {
+      "sha256": "836b4427d3b6a042078f8fd0083f560440887a68e9b0b786da7e5dd539664db0",
+      "bytes": 419884
+    },
+    "media/d27eb345f6f7d77cad70f80a046df57362006cf6d0dbde5c0cb8ba76ea5247b1.wav": {
+      "sha256": "d27eb345f6f7d77cad70f80a046df57362006cf6d0dbde5c0cb8ba76ea5247b1",
+      "bytes": 419884
+    },
+    "media/77a5d2a4a4aa21623bb5a35ddfbc9c43f7a7a7e75feb35ef1e2fbe5daebe2172.png": {
+      "sha256": "77a5d2a4a4aa21623bb5a35ddfbc9c43f7a7a7e75feb35ef1e2fbe5daebe2172",
+      "bytes": 110694
+    },
+    "media/797223c17936230b0b61bebc1ec0a90245a23229250088189940c1c7f85067e9.wav": {
+      "sha256": "797223c17936230b0b61bebc1ec0a90245a23229250088189940c1c7f85067e9",
+      "bytes": 355372
+    },
+    "media/168d3f29f64500cd61005ac7f322aeb37604940b76a8e821910fe802d4140221.wav": {
+      "sha256": "168d3f29f64500cd61005ac7f322aeb37604940b76a8e821910fe802d4140221",
+      "bytes": 355372
+    },
+    "media/32f5e26f60588742f729ba75d65b8734e3bb0c2c022075e57ee7da9f3e72631d.wav": {
+      "sha256": "32f5e26f60588742f729ba75d65b8734e3bb0c2c022075e57ee7da9f3e72631d",
+      "bytes": 355372
+    },
+    "media/5f160a14754bbe7c167f475c84f66f17d7d8ba2d73eced83359cc4bc2d0513d7.wav": {
+      "sha256": "5f160a14754bbe7c167f475c84f66f17d7d8ba2d73eced83359cc4bc2d0513d7",
+      "bytes": 687122
+    },
+    "media/adcc4bbff70cc0c4b7251320c3b101fcdfdd2d9be0aef4e50b18cdeff7b20719.wav": {
+      "sha256": "adcc4bbff70cc0c4b7251320c3b101fcdfdd2d9be0aef4e50b18cdeff7b20719",
+      "bytes": 705644
+    },
+    "media/e61994b0039f5be4bc6b762a95f22e6ae1224e3784bf4bff5aa16231aca3a5d8.wav": {
+      "sha256": "e61994b0039f5be4bc6b762a95f22e6ae1224e3784bf4bff5aa16231aca3a5d8",
+      "bytes": 419884
+    },
+    "media/86db11f9e2ef12c17224d1243e727cc6b3d95a73f61ba08760b825bad29f11a5.wav": {
+      "sha256": "86db11f9e2ef12c17224d1243e727cc6b3d95a73f61ba08760b825bad29f11a5",
+      "bytes": 419884
+    },
+    "media/62b105d3979dd6b112c99134a69062fc585e980421bcba4ac0b7e044eabbede9.wav": {
+      "sha256": "62b105d3979dd6b112c99134a69062fc585e980421bcba4ac0b7e044eabbede9",
+      "bytes": 419884
+    },
+    "media/bfd4ad77c482d0e5111e08bdd24b4d84b80fe2a20731f157746f10b75cfca3c3.png": {
+      "sha256": "bfd4ad77c482d0e5111e08bdd24b4d84b80fe2a20731f157746f10b75cfca3c3",
+      "bytes": 92818
+    },
+    "media/dc3e961e7434b490822fb4a701aa5985b74ea2140de7ea53a25b6b0c46c01729.wav": {
+      "sha256": "dc3e961e7434b490822fb4a701aa5985b74ea2140de7ea53a25b6b0c46c01729",
+      "bytes": 355372
+    },
+    "media/bd5adae10d93363c979b9db14192746fa09163451b1a24a2c780b341f6c49ea7.wav": {
+      "sha256": "bd5adae10d93363c979b9db14192746fa09163451b1a24a2c780b341f6c49ea7",
+      "bytes": 355372
+    },
+    "media/24364ef15bce824be68df56b56de4dcf1ddede4dcb96d777be103eaf9edf15e8.wav": {
+      "sha256": "24364ef15bce824be68df56b56de4dcf1ddede4dcb96d777be103eaf9edf15e8",
+      "bytes": 355372
+    },
+    "media/eb2af9ec6701d39e0d9ee34eebac28edf1283923d4c558fd62bf2efe0ed88b2e.wav": {
+      "sha256": "eb2af9ec6701d39e0d9ee34eebac28edf1283923d4c558fd62bf2efe0ed88b2e",
+      "bytes": 574844
+    },
+    "media/27fa120a0a02b679c65596fc9bd7e730b62862b477c44b395716df292881de13.wav": {
+      "sha256": "27fa120a0a02b679c65596fc9bd7e730b62862b477c44b395716df292881de13",
+      "bytes": 419884
+    },
+    "media/32adf01e2e04421effc98c5323c64b7923e1a765e7b2ae26e80db13e5c6f38eb.wav": {
+      "sha256": "32adf01e2e04421effc98c5323c64b7923e1a765e7b2ae26e80db13e5c6f38eb",
+      "bytes": 419884
+    },
+    "media/b4ed1817ea3e2964fc0a0c8746cc2635a93321bcfc989da2b2f066ffcfc09089.wav": {
+      "sha256": "b4ed1817ea3e2964fc0a0c8746cc2635a93321bcfc989da2b2f066ffcfc09089",
+      "bytes": 419884
+    },
+    "media/1949fbeb9fa08d64aeeea976160ae6fa187a9e6610a2d041f84595400b8a1044.png": {
+      "sha256": "1949fbeb9fa08d64aeeea976160ae6fa187a9e6610a2d041f84595400b8a1044",
+      "bytes": 111110
+    },
+    "media/ac70c67955db1f5f38abc90099f50ae929809b6b03c0bcffcc4d277e08f3885a.wav": {
+      "sha256": "ac70c67955db1f5f38abc90099f50ae929809b6b03c0bcffcc4d277e08f3885a",
+      "bytes": 355372
+    },
+    "media/ebfd3145443eb4b6d386eb9bbda762783e65669b7cbea01779eeff49a102127a.wav": {
+      "sha256": "ebfd3145443eb4b6d386eb9bbda762783e65669b7cbea01779eeff49a102127a",
+      "bytes": 355372
+    },
+    "media/1161cdbc89389cb52498f2e34214025a7b8cef442d2c4cb1ec420144bbb83e96.wav": {
+      "sha256": "1161cdbc89389cb52498f2e34214025a7b8cef442d2c4cb1ec420144bbb83e96",
+      "bytes": 355372
+    },
+    "media/322a3152ec04ac58ed2e14aab996d22d9f2d4cab5ccc7c9e7e1144ffcf9ea383.wav": {
+      "sha256": "322a3152ec04ac58ed2e14aab996d22d9f2d4cab5ccc7c9e7e1144ffcf9ea383",
+      "bytes": 419884
+    },
+    "media/57d09f902d8dd48b53d2bbdd8bba20a5229c1c34b169f3ca08460bd3317a8ba5.wav": {
+      "sha256": "57d09f902d8dd48b53d2bbdd8bba20a5229c1c34b169f3ca08460bd3317a8ba5",
+      "bytes": 419884
+    },
+    "media/5b7692ed13721e3e57cb52a4ea907692e18046d250a0a1b4a1f3622a40adb44d.wav": {
+      "sha256": "5b7692ed13721e3e57cb52a4ea907692e18046d250a0a1b4a1f3622a40adb44d",
+      "bytes": 419884
+    },
+    "media/ad4730d6c752136e2e6dbffa66829ccc390bd63a159a1c31385e769a9776b1e6.png": {
+      "sha256": "ad4730d6c752136e2e6dbffa66829ccc390bd63a159a1c31385e769a9776b1e6",
+      "bytes": 110590
+    },
+    "media/d71129c33495c290889bd41799b151d3d63c9f3af0f3286021ca20fef58895fb.wav": {
+      "sha256": "d71129c33495c290889bd41799b151d3d63c9f3af0f3286021ca20fef58895fb",
+      "bytes": 355372
+    },
+    "media/0bfbccb499a86881a1bfd433bf6eb5f366948d866fc16f84ddbfd4e0ca60c907.wav": {
+      "sha256": "0bfbccb499a86881a1bfd433bf6eb5f366948d866fc16f84ddbfd4e0ca60c907",
+      "bytes": 355372
+    },
+    "media/d6bc365ca6145c5fc079120177d571f9586f1ab0f962e7ca55fff711e83fc3af.wav": {
+      "sha256": "d6bc365ca6145c5fc079120177d571f9586f1ab0f962e7ca55fff711e83fc3af",
+      "bytes": 355372
+    },
+    "media/c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b.wav": {
+      "sha256": "c6236d1a5535a6a6f5c399617d7543a8b0e634cf81f405d0d684031a22fd7b4b",
+      "bytes": 480734
+    },
+    "media/3ce302942535d6bdd6e54c25dcd267cdb591ba0ed70c4d60fc3ee681d637cded.wav": {
+      "sha256": "3ce302942535d6bdd6e54c25dcd267cdb591ba0ed70c4d60fc3ee681d637cded",
+      "bytes": 632438
+    },
+    "media/c5ae3ac1281b52ce398a02656a18dcccdde80c93fad902301949582816c5d5a3.wav": {
+      "sha256": "c5ae3ac1281b52ce398a02656a18dcccdde80c93fad902301949582816c5d5a3",
+      "bytes": 419884
+    },
+    "media/b8ee23cd5150db57201b6954821402391754a74d8104f3f3434606aaeba7fceb.wav": {
+      "sha256": "b8ee23cd5150db57201b6954821402391754a74d8104f3f3434606aaeba7fceb",
+      "bytes": 419884
+    },
+    "media/fdd6f036d094c99cc0feb691631f5eca1cfed2e7b53de7567f6057fcc96d00e7.wav": {
+      "sha256": "fdd6f036d094c99cc0feb691631f5eca1cfed2e7b53de7567f6057fcc96d00e7",
+      "bytes": 419884
+    },
+    "media/76f53938fdeac81a09a86464b404ae22fce30798ac3d362e557b3ecee4b3bf7a.png": {
+      "sha256": "76f53938fdeac81a09a86464b404ae22fce30798ac3d362e557b3ecee4b3bf7a",
+      "bytes": 88378
+    },
+    "media/09e26b9c6ec3f2329ddb325f6eff435027ec5d43ef10cc04b8e0dbd8b39891b0.wav": {
+      "sha256": "09e26b9c6ec3f2329ddb325f6eff435027ec5d43ef10cc04b8e0dbd8b39891b0",
+      "bytes": 355372
+    },
+    "media/a5cde48da560c33807a1cc57ce6ce87e97a49c74858b61aa057d226bad050604.wav": {
+      "sha256": "a5cde48da560c33807a1cc57ce6ce87e97a49c74858b61aa057d226bad050604",
+      "bytes": 355372
+    },
+    "media/27aedadce75ec5ae728a53175d8b2d406385ae0a01822ffc6f87d020e328af48.wav": {
+      "sha256": "27aedadce75ec5ae728a53175d8b2d406385ae0a01822ffc6f87d020e328af48",
+      "bytes": 355372
+    },
+    "media/148d93397ca4e8ff2c44099ccdfbb751c4acc16968b6fbd25b16713f91b0d1f2.wav": {
+      "sha256": "148d93397ca4e8ff2c44099ccdfbb751c4acc16968b6fbd25b16713f91b0d1f2",
+      "bytes": 419884
+    },
+    "media/e0ced38027f9003e6f664bdb8b6eaa24e02bec6658e9ff913bda4535b6c09a25.wav": {
+      "sha256": "e0ced38027f9003e6f664bdb8b6eaa24e02bec6658e9ff913bda4535b6c09a25",
+      "bytes": 419884
+    },
+    "media/b4cb5c62373283e6cebef1e7747ff8d4a3fb311b61ea8f8d8efbceff55d908db.wav": {
+      "sha256": "b4cb5c62373283e6cebef1e7747ff8d4a3fb311b61ea8f8d8efbceff55d908db",
+      "bytes": 419884
+    },
+    "media/1d1006163ba6ca9ac427b7499eb67b5d33b0053a6cf6c0bff530e358a9eb0298.png": {
+      "sha256": "1d1006163ba6ca9ac427b7499eb67b5d33b0053a6cf6c0bff530e358a9eb0298",
+      "bytes": 110306
+    },
+    "media/9ac5a48bdfd1b4e04790ba7df50c0a762e1f4de39818d1b25fd7b25dcfba74cb.wav": {
+      "sha256": "9ac5a48bdfd1b4e04790ba7df50c0a762e1f4de39818d1b25fd7b25dcfba74cb",
+      "bytes": 355372
+    },
+    "media/2d9486e800d797a1563a31423d522b1b0653b14667724d4d32030f1fe2e2dae4.wav": {
+      "sha256": "2d9486e800d797a1563a31423d522b1b0653b14667724d4d32030f1fe2e2dae4",
+      "bytes": 355372
+    },
+    "media/4993e9d6a2d6973adefbf2d29ce33c4e8f78d98eaf540554d211ee6dbb5a6113.wav": {
+      "sha256": "4993e9d6a2d6973adefbf2d29ce33c4e8f78d98eaf540554d211ee6dbb5a6113",
+      "bytes": 355372
+    },
+    "media/b4c70628ff5dbd1fdf90ecbe30b854ab00ca375ac097da2a735e23629bdc51ce.wav": {
+      "sha256": "b4c70628ff5dbd1fdf90ecbe30b854ab00ca375ac097da2a735e23629bdc51ce",
+      "bytes": 419884
+    },
+    "media/c9e137326178bad0dd3187a2e9656d8c1d577fedc0c5576dcbeb3864408d419f.wav": {
+      "sha256": "c9e137326178bad0dd3187a2e9656d8c1d577fedc0c5576dcbeb3864408d419f",
+      "bytes": 419884
+    },
+    "media/059168ab1070cd0ab93bdee06e7a0859669a55262cd2363317412a07a0eae64f.wav": {
+      "sha256": "059168ab1070cd0ab93bdee06e7a0859669a55262cd2363317412a07a0eae64f",
+      "bytes": 419884
+    },
+    "media/efc3bf796a316d82c670b4c03728262479ac9b80782be192ac62f14248c77130.png": {
+      "sha256": "efc3bf796a316d82c670b4c03728262479ac9b80782be192ac62f14248c77130",
+      "bytes": 107799
+    },
+    "media/b82e3cd6bd3b42a405f7e4978a38483ea2dbea0209417064969e6bf44696ccdc.wav": {
+      "sha256": "b82e3cd6bd3b42a405f7e4978a38483ea2dbea0209417064969e6bf44696ccdc",
+      "bytes": 355372
+    },
+    "media/0c7af41103ecfb62ffc9e6b7e83239b68b3972b900885d7a0e92b792ca2b09ae.wav": {
+      "sha256": "0c7af41103ecfb62ffc9e6b7e83239b68b3972b900885d7a0e92b792ca2b09ae",
+      "bytes": 355372
+    },
+    "media/bb9acf11e7b34791e72143b2c275c360be280a26f8890cf83965a78c63bf1cbb.wav": {
+      "sha256": "bb9acf11e7b34791e72143b2c275c360be280a26f8890cf83965a78c63bf1cbb",
+      "bytes": 355372
+    },
+    "media/a7a29adc540a0dd161f25a10d444eeeb5078f2bfeb8dc22b36d6f57e8c6d6398.wav": {
+      "sha256": "a7a29adc540a0dd161f25a10d444eeeb5078f2bfeb8dc22b36d6f57e8c6d6398",
+      "bytes": 419884
+    },
+    "media/3c29271d71b3aa1742f4198814712dc0623da5e62c16faba9c659d232ca81d7b.wav": {
+      "sha256": "3c29271d71b3aa1742f4198814712dc0623da5e62c16faba9c659d232ca81d7b",
+      "bytes": 419884
+    },
+    "media/a10e2f873aa8ca664310566ba2afeb698a09f639b9c3f6c484495684cf3d5183.wav": {
+      "sha256": "a10e2f873aa8ca664310566ba2afeb698a09f639b9c3f6c484495684cf3d5183",
+      "bytes": 419884
+    },
+    "media/ef9325e651211e84129d0cd5897e6ec3112d4ec0246fd1d3eb20dd1155e339f1.png": {
+      "sha256": "ef9325e651211e84129d0cd5897e6ec3112d4ec0246fd1d3eb20dd1155e339f1",
+      "bytes": 114995
+    },
+    "media/24464fdc6cd229e86376c2006d8d0e066ef939a1ad81193d6410876647f4482c.wav": {
+      "sha256": "24464fdc6cd229e86376c2006d8d0e066ef939a1ad81193d6410876647f4482c",
+      "bytes": 355372
+    },
+    "media/60df810076520e7d13b2d5d766fd126f0d3dcc896e6d62d3669b35ae99557061.wav": {
+      "sha256": "60df810076520e7d13b2d5d766fd126f0d3dcc896e6d62d3669b35ae99557061",
+      "bytes": 355372
+    },
+    "media/838a1b3d27bdd97c72940f887f5bc2467602e395c8746cf83ef3b0831179fab5.wav": {
+      "sha256": "838a1b3d27bdd97c72940f887f5bc2467602e395c8746cf83ef3b0831179fab5",
+      "bytes": 355372
+    },
+    "media/1c2f7020b1d5ca4d5e4e7d9a04525ec48404db355def9e1f0e555d89e45853bd.wav": {
+      "sha256": "1c2f7020b1d5ca4d5e4e7d9a04525ec48404db355def9e1f0e555d89e45853bd",
+      "bytes": 419884
+    },
+    "media/0b915a5c95751e20f54a45690b9589b2c794063c9a49a906602fc98752c9cacd.wav": {
+      "sha256": "0b915a5c95751e20f54a45690b9589b2c794063c9a49a906602fc98752c9cacd",
+      "bytes": 419884
+    },
+    "media/8a4acc24fe88bfdd5026e9afdb33b6f34a7ccd15d8a8bef5aece5b89c44c79ba.wav": {
+      "sha256": "8a4acc24fe88bfdd5026e9afdb33b6f34a7ccd15d8a8bef5aece5b89c44c79ba",
+      "bytes": 419884
+    },
+    "media/669b9c15ddb73eab7e2cb981cce36116057d8c70c1cc52045350cea881bd38b1.png": {
+      "sha256": "669b9c15ddb73eab7e2cb981cce36116057d8c70c1cc52045350cea881bd38b1",
+      "bytes": 95720
+    },
+    "media/dec7605326197d84e7857ac4e5cd4586eb2b9cb17c25e724d32d7950c55c5a62.wav": {
+      "sha256": "dec7605326197d84e7857ac4e5cd4586eb2b9cb17c25e724d32d7950c55c5a62",
+      "bytes": 355372
+    },
+    "media/3389ca84aa6dd97b9431076ca2e7383f6cc86c3331cc4dfc520cbf5252c78add.wav": {
+      "sha256": "3389ca84aa6dd97b9431076ca2e7383f6cc86c3331cc4dfc520cbf5252c78add",
+      "bytes": 355372
+    },
+    "media/3604b5f4819a383acc84bf6ea38624d350c93ad8e571660ce1c34e35f1fb5a8d.wav": {
+      "sha256": "3604b5f4819a383acc84bf6ea38624d350c93ad8e571660ce1c34e35f1fb5a8d",
+      "bytes": 355372
+    },
+    "media/681195df0a6a9947be78238555bf39090bf1261df47059f3e0012105060cf690.wav": {
+      "sha256": "681195df0a6a9947be78238555bf39090bf1261df47059f3e0012105060cf690",
+      "bytes": 705644
+    },
+    "media/e74647748eb6bda8a2a7eabc45aa9d5432f887e1602f263ef3f973b9ab272eb2.wav": {
+      "sha256": "e74647748eb6bda8a2a7eabc45aa9d5432f887e1602f263ef3f973b9ab272eb2",
+      "bytes": 419884
+    },
+    "media/3571eba8b8d09afa6c4b5e011ccbbadf2b75808482115479be0e3264045bcc0d.wav": {
+      "sha256": "3571eba8b8d09afa6c4b5e011ccbbadf2b75808482115479be0e3264045bcc0d",
+      "bytes": 419884
+    },
+    "media/7f3f16e714c718eb96efa46fb2a5620c12049ddf615be2687c24d8fd9a81462a.wav": {
+      "sha256": "7f3f16e714c718eb96efa46fb2a5620c12049ddf615be2687c24d8fd9a81462a",
+      "bytes": 419884
+    },
+    "media/b6d0fef4e668807784aba0e3adbdd88cb8496caac9949ee4c440d781465a4371.png": {
+      "sha256": "b6d0fef4e668807784aba0e3adbdd88cb8496caac9949ee4c440d781465a4371",
+      "bytes": 116602
+    },
+    "media/25b0575df793c7eda8422c73449048080b72e37818f60eaa42bc1feeceb22c90.wav": {
+      "sha256": "25b0575df793c7eda8422c73449048080b72e37818f60eaa42bc1feeceb22c90",
+      "bytes": 355372
+    },
+    "media/89b0390f0c8dec4f190dbbcf3ae107b5048e0c988ed2ece78c628055b680d07a.wav": {
+      "sha256": "89b0390f0c8dec4f190dbbcf3ae107b5048e0c988ed2ece78c628055b680d07a",
+      "bytes": 355372
+    },
+    "media/8c53f5142d2ca81f64cbb80e56ded7417facf78dc5239dd7de7a7c15d95acc4b.wav": {
+      "sha256": "8c53f5142d2ca81f64cbb80e56ded7417facf78dc5239dd7de7a7c15d95acc4b",
+      "bytes": 355372
+    },
+    "media/b19bfe71c188bf504209c3fc54b4f7af70f9cb3c776d6be289742ec4049a15f6.wav": {
+      "sha256": "b19bfe71c188bf504209c3fc54b4f7af70f9cb3c776d6be289742ec4049a15f6",
+      "bytes": 691356
+    },
+    "media/f3515b32d0c23b6230f94d0e5ec8147ca4eb75cead58d71c84687a1b7d281286.wav": {
+      "sha256": "f3515b32d0c23b6230f94d0e5ec8147ca4eb75cead58d71c84687a1b7d281286",
+      "bytes": 419884
+    },
+    "media/923979c283965dcd3aa228abc4cb3093552267720e3c21daebe53ea2ad0ffdf2.wav": {
+      "sha256": "923979c283965dcd3aa228abc4cb3093552267720e3c21daebe53ea2ad0ffdf2",
+      "bytes": 419884
+    },
+    "media/f685fedeffa5129c33acd4705d0c43e1ae65244e2bc507478a0932eb94b54871.wav": {
+      "sha256": "f685fedeffa5129c33acd4705d0c43e1ae65244e2bc507478a0932eb94b54871",
+      "bytes": 419884
+    },
+    "media/6fe05e071c53dbcca1fa71c881ffc011bcfe450cb7a7f6a6a0b44b00c4688f2f.png": {
+      "sha256": "6fe05e071c53dbcca1fa71c881ffc011bcfe450cb7a7f6a6a0b44b00c4688f2f",
+      "bytes": 108157
+    },
+    "media/d471d1b716a12974df26fbbcf43972c6b4c9ec80de4310da45f0608b714bf548.wav": {
+      "sha256": "d471d1b716a12974df26fbbcf43972c6b4c9ec80de4310da45f0608b714bf548",
+      "bytes": 355372
+    },
+    "media/ea8395f9a40f07c6fc497fa955e144a7b182928e0dae358daeca36571bfea358.wav": {
+      "sha256": "ea8395f9a40f07c6fc497fa955e144a7b182928e0dae358daeca36571bfea358",
+      "bytes": 355372
+    },
+    "media/9e0b68dd681e5b21ed08543c37bc086b82ffdb688d5f64585ea74c227df500e9.wav": {
+      "sha256": "9e0b68dd681e5b21ed08543c37bc086b82ffdb688d5f64585ea74c227df500e9",
+      "bytes": 355372
+    },
+    "media/de7edd5c9ba56d8486724c60b3fc07dc59ba3ef89533615c4bfc6e5bf0253407.wav": {
+      "sha256": "de7edd5c9ba56d8486724c60b3fc07dc59ba3ef89533615c4bfc6e5bf0253407",
+      "bytes": 419884
+    },
+    "media/87916254682d5750f251fc0310ebfa3850daec092e8e27cde7878fae1dd3b690.wav": {
+      "sha256": "87916254682d5750f251fc0310ebfa3850daec092e8e27cde7878fae1dd3b690",
+      "bytes": 419884
+    },
+    "media/4422b4bbc42bae9ef4a492796a0fc89eb55109d2c5e3ffa7a96139457798f860.wav": {
+      "sha256": "4422b4bbc42bae9ef4a492796a0fc89eb55109d2c5e3ffa7a96139457798f860",
+      "bytes": 419884
+    },
+    "media/8675e806f9f56058452608526e407c545f963888eec1c13f153b2c4d367566bb.png": {
+      "sha256": "8675e806f9f56058452608526e407c545f963888eec1c13f153b2c4d367566bb",
+      "bytes": 123487
+    },
+    "media/18879ae16900777781070cfa748d06627f2c604cfe84eadbd716ed91c9b5a6ce.wav": {
+      "sha256": "18879ae16900777781070cfa748d06627f2c604cfe84eadbd716ed91c9b5a6ce",
+      "bytes": 355372
+    },
+    "media/253d34ad70450dd52ae9805a54488457bc67775a70a4faffc6731ea0362d530a.wav": {
+      "sha256": "253d34ad70450dd52ae9805a54488457bc67775a70a4faffc6731ea0362d530a",
+      "bytes": 355372
+    },
+    "media/e39b56f7dac7c7a2fef8d13b355d0c3bcb288244c777a6ca9eb1ce1dcc5cb7ff.wav": {
+      "sha256": "e39b56f7dac7c7a2fef8d13b355d0c3bcb288244c777a6ca9eb1ce1dcc5cb7ff",
+      "bytes": 355372
+    },
     "energy_adapter.pt": {
       "sha256": "384f922be2ad7f62e73476b4fd0d1599456b6c5d7aee7920bef8dacb594c1303",
       "bytes": 1001203
@@ -1510,6 +4120,10 @@
     "breathy_direction.pt": {
       "sha256": "b4d9a044e3457dc503186c37a23e3b8397bfaf0b02c9cbf0a70a7fd8ef47b109",
       "bytes": 3247
+    },
+    "style_bank.pt": {
+      "sha256": "f55d4df4daf9dd1653e395d7416314ccc27726bca7012517ff73fe00ba0a38d7",
+      "bytes": 20533
     },
     "media/f2ccf1b274c40e370fcbb7ad5613c940d12f4e557d6cc3ce11f129de710c2fee.wav": {
       "sha256": "f2ccf1b274c40e370fcbb7ad5613c940d12f4e557d6cc3ce11f129de710c2fee",
@@ -1542,6 +4156,10 @@
     "media/86ab51f2a2b821deab7691d788c5eef249a3597fe6cc73fb96e9a96871bc3777.png": {
       "sha256": "86ab51f2a2b821deab7691d788c5eef249a3597fe6cc73fb96e9a96871bc3777",
       "bytes": 58607
+    },
+    "media/f5ccd545dcf778720728d7f241c13727bb1a5f145f6eb427211311a92969df11.png": {
+      "sha256": "f5ccd545dcf778720728d7f241c13727bb1a5f145f6eb427211311a92969df11",
+      "bytes": 192589
     }
   },
   "provenance": "Curated NUS-48E, M4Singer, GTSinger and project-prompt excerpts; existing experimental outputs, plots and paired breathy direction; original preview scaling preserved."
