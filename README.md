@@ -6,88 +6,85 @@
 - 提供 16 种风格特征控制，涵盖唱法、情绪、速度与音区。
 - 内置实验对照试听，以及风格强度 α 与音色相似度 S-SIM 的交互图表。
 
-```bash
+先安装 Git、Conda 和 NVIDIA 显卡驱动，再克隆项目：
+
+```shell
 git clone https://github.com/xianyu925/AudioProject.git
 cd AudioProject
 ```
 
 ## 环境配置
 
-当前验证环境：Linux、Python 3.10、PyTorch 2.7.1（CUDA 12.8）、RTX 5090。新机器按以下步骤配置，命令在项目根目录执行。
-
 歌声转换使用 NVIDIA 显卡；试听素材随仓库提供。
 
-**1. 安装系统依赖（Ubuntu / Debian）**
+**1. 创建 Python 环境**
 
-```bash
-sudo apt-get update
-sudo apt-get install -y ffmpeg sox libsox-fmt-all libsndfile1
-```
-
-**2. 创建 Python 环境**
-
-```bash
+```shell
 conda create -n ymsvc-pitch python=3.10 -y
 conda activate ymsvc-pitch
 python -m pip install --upgrade pip
 ```
 
-**3. 安装 PyTorch 和项目依赖**
+**2. 安装音频依赖**
+
+**Linux（Ubuntu / Debian）**
 
 ```bash
-python -m pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 \
-  --index-url https://download.pytorch.org/whl/cu128
+sudo apt-get update
+sudo apt-get install -y ffmpeg libsndfile1
+```
+
+**Windows**
+
+在已激活的 Conda 环境中安装 [FFmpeg](https://anaconda.org/conda-forge/ffmpeg)：
+
+```shell
+conda install -c conda-forge ffmpeg -y
+```
+
+**安装后检查**
+
+```shell
+ffmpeg -version
+ffprobe -version
+```
+
+
+**3. 安装 PyTorch 和项目依赖**
+
+```shell
+python -m pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-PyTorch 安装命令采用[官方版本组合](https://pytorch.org/get-started/previous-versions/#v271)。
 
 **4. 检查 CUDA 计算**
 
-```bash
-python - <<'PY'
-import torch
-print("PyTorch:", torch.__version__)
-print("GPU:", torch.cuda.get_device_name(0))
-print("CUDA 计算:", (torch.ones(1, device="cuda:0") * 2).item())
-PY
+```shell
+python -c "import torch; print('PyTorch:', torch.__version__); print('GPU:', torch.cuda.get_device_name(0)); print('CUDA:', (torch.ones(1, device='cuda:0') * 2).item())"
 ```
 
 ## 模型准备
 
-激活 `ymsvc-pitch` 环境后，在项目根目录联网下载模型：
+Linux 和 Windows 使用相同命令。在 `ymsvc-pitch` 环境中联网下载模型：
 
-```bash
-export HF_HUB_OFFLINE=0
-export TRANSFORMERS_OFFLINE=0
-
-hf download GiantAILab/YingMusic-SVC YingMusic-SVC-full.pt \
-  --revision da6b73938afeb7ede4c8d93ef007af2abb04ef49 \
-  --local-dir checkpoints/YingMusic-SVC
-
-hf download lj1995/VoiceConversionWebUI rmvpe.pt \
-  --cache-dir checkpoints
-
-hf download funasr/campplus campplus_cn_common.bin \
-  --cache-dir checkpoints
-
-hf download nvidia/bigvgan_v2_44khz_128band_512x config.json bigvgan_generator.pt \
-  --cache-dir checkpoints/hf_cache
-
-hf download openai/whisper-small config.json model.safetensors preprocessor_config.json \
-  --cache-dir checkpoints/hf_cache
+```shell
+hf download GiantAILab/YingMusic-SVC YingMusic-SVC-full.pt --revision da6b73938afeb7ede4c8d93ef007af2abb04ef49 --local-dir checkpoints/YingMusic-SVC
+hf download lj1995/VoiceConversionWebUI rmvpe.pt --cache-dir checkpoints
+hf download funasr/campplus campplus_cn_common.bin --cache-dir checkpoints
+hf download nvidia/bigvgan_v2_44khz_128band_512x config.json bigvgan_generator.pt --cache-dir checkpoints/hf_cache
+hf download openai/whisper-small config.json model.safetensors preprocessor_config.json --cache-dir checkpoints/hf_cache
 ```
 
 模型下载后从本地加载。精选试听音频、EnergyAdapter 权重和风格方向文件随仓库提供。
 
 ## 启动 Demo
 
-在项目根目录执行：
+Linux 和 Windows 均在项目根目录执行：
 
-```bash
+```shell
 conda activate ymsvc-pitch
-HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 python -B -u demo/app.py --device cuda:0 --port 7861
 ```
 
