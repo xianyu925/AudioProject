@@ -193,6 +193,55 @@ def run_inference(
     repair_observer=None,
 ):
     device = resolve_device(device)
+    if getattr(args, "song", False):
+        from copy import copy
+        import json
+        import uuid
+        import soundfile as sf
+        from modules.song_mix import SR, separate, remix
+        if args.length_adjust != 1 or getattr(args, "accompany", None):
+            raise ValueError("带伴奏输入要求原始时长，请关闭外部伴奏。")
+        voice, backing, info = separate(args.source, device, getattr(args, "separation", "auto"))
+        folder = Path(args.output) / args.expname / ("song_" + uuid.uuid4().hex[:10])
+        folder.mkdir(parents=True)
+        sf.write(folder / "source.wav", voice, SR, subtype="FLOAT")
+        sf.write(folder / "backing.wav", backing, SR, subtype="FLOAT")
+        inner = copy(args)
+        inner.song, inner.source = False, str(folder / "source.wav")
+        if inner.semi_tone_shift is None:
+            inner.semi_tone_shift = 0
+        info["semitones"] = inner.semi_tone_shift
+        inner.output, inner.expname = str(folder), "vocals"
+        def generate(seed=None):
+            if seed is not None:
+                torch.manual_seed(seed)
+                inner.expname = f"take_{seed}"
+            converted = run_inference(inner, model_bundle, device, pitch_shift_callback,
+                source_f0_transform=source_f0_transform, source_f0_observer=source_f0_observer,
+                register_repair_observer=register_repair_observer, target_style_transform=target_style_transform,
+                source_condition_transform=source_condition_transform, repair_observer=repair_observer)
+            take, rate = sf.read(converted, dtype="float32")
+            if rate != SR or take.ndim != 1:
+                raise ValueError("需要 44.1 kHz 单声道换声结果。")
+            return take
+        if getattr(args, "pitch_choice", False):
+            from modules.pitch_choice import choose_take
+            wave, info["pitch_choice"] = choose_take(voice, inner.semi_tone_shift, args.take_seed, generate)
+            (folder / "vocals").mkdir()
+            sf.write(folder / "vocals/selected.wav", wave, SR, subtype="FLOAT")
+        else:
+            wave = generate()
+        db = getattr(args, "vocal_db", 0)
+        dynamic = not getattr(args, "static_mix", False)
+        room = getattr(args, "room", 0) / 100
+        mixed = remix(wave, backing, info["original_vocal_rms"], db, voice if dynamic else None, room)
+        info.update(dynamic=dynamic, room=room)
+        scale = min(1.0, 0.95 / max(float(np.abs(mixed).max()), 1e-8))
+        sf.write(folder / "song.wav", mixed * scale, SR, subtype="PCM_24")
+        info.update(source=str(args.source), reference=str(args.target), vocal_db=db, scale=scale)
+        (folder / "settings.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
+        print("Converted song:", folder / "song.wav")
+        return str(folder / "song.wav")
     dit_config_path = args.config
     config = yaml.safe_load(open(dit_config_path, "r"))
 
@@ -686,6 +735,13 @@ if __name__ == "__main__":
     parser.add_argument("--cuda", type=str, default="0")
     parser.add_argument("--fp16", type=str, default="True")
     parser.add_argument("--accompany", type=str)
+    parser.add_argument("--song", action="store_true", help="Separate a mixed song, convert vocals and remix")
+    parser.add_argument("--pitch-choice", action="store_true", help="Rank three song takes by active vocal pitch")
+    parser.add_argument("--take-seed", type=int, default=42, help="First seed for --song --pitch-choice")
+    parser.add_argument("--separation", choices=["auto", "raw", "calibrated", "neural", "roformer"], default="auto")
+    parser.add_argument("--static-mix", action="store_true", help="Disable vocal envelope tracking and high pass")
+    parser.add_argument("--room", type=int, choices=range(21), default=0, help="Short vocal reverb, 0-20 percent")
+    parser.add_argument("--vocal-db", type=float, default=0, help="Relative vocal level in song mode, ±12 dB")
     parser.add_argument("--config", type=str, default="configs/YingMusic-SVC.yml")
     parser.add_argument("--repair-high", action="store_true", help="Repair verified octave drops and local pitch contours")
     breath_input = parser.add_mutually_exclusive_group()

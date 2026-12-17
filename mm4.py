@@ -1,5 +1,5 @@
 import os
-os.environ["HF_HUB_CACHE"] = "./checkpoints/hf_cache"
+os.environ.setdefault("HF_HUB_CACHE", "./checkpoints/hf_cache")
 
 import argparse
 import time

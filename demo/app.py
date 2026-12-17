@@ -77,9 +77,11 @@ def build_app(device="auto"):
     def invalidate():
         return None,None,None,None,"输入已更改，请点击“生成转换基准”。"
 
-    def create(source,reference,auto,steps,seed,progress=gr.Progress()):
-        progress(0.05,desc="提取音高与音色，生成转换基准；首次使用需要加载模型…")
-        result = invoke(engine.create,source,reference,auto,int(steps),int(seed))
+    def create(source,reference,auto,steps,seed,song=False,vocal_db=0,calibrate=True,
+               separator="auto",dynamic=True,room=0,pitch_choice=False,progress=gr.Progress()):
+        progress(0.05,desc="分离歌曲人声、转换音色并回混伴奏…" if song else "提取音高与音色，生成转换基准…")
+        result = invoke(engine.create,source,reference,auto,int(steps),int(seed),song,vocal_db,
+                        separator if calibrate else "raw",dynamic,float(room)/100,pitch_choice)
         progress(1,desc="完成")
         return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE,False,False,None)
 
@@ -144,8 +146,19 @@ def build_app(device="auto"):
                 with gr.Row(equal_height=False):
                     with gr.Column(scale=1,min_width=340,elem_classes="studio-panel"):
                         gr.HTML('<div class="studio-section">01 / YOUR VOICE</div>')
-                        gr.Markdown("### 放入一段清唱")
-                        gr.Markdown("上传音频或切换麦克风录制。支持最长 120 秒清唱；短片段适合快速体验。")
+                        gr.Markdown("### 放入清唱或带伴奏歌曲")
+                        gr.Markdown("支持最长 120 秒。上传原曲时勾选下方选项，转换后可下载带伴奏的歌曲。")
+                        song = gr.Checkbox(label="带伴奏歌曲 · 自动分离人声并回混伴奏", value=False)
+                        with gr.Group(visible=False) as mix_options:
+                            vocal_db = gr.Slider(-12,12,value=0,step=1,label="人声相对伴奏 · dB")
+                            separator = gr.Dropdown([("自动选择","auto"),("三轨分离 · 保留和声","roformer"),
+                                ("Demucs + 神经校正","neural"),("Demucs + 频带校正","calibrated"),
+                                ("Demucs 原始","raw")],value="auto",label="分离方法")
+                            calibrate = gr.Checkbox(value=True,visible=False)
+                            dynamic = gr.Checkbox(value=True,label="跟随原唱强弱，抑制间奏残声")
+                            room = gr.Slider(0,20,value=0,step=1,label="人声短混响 · %")
+                            pitch_choice = gr.Checkbox(value=False,label="音准优选 · 生成三版，按演唱段择优（较慢）")
+                            gr.Markdown("保留原伴奏调性。建议原调演示，额外移调只作用于人声。")
                         source = gr.Audio(value=catalog.sources[source_names[0]],sources=["upload","microphone"],
                             type="filepath",format="wav",label="源歌声",show_download_button=True)
                         with gr.Row():
@@ -265,7 +278,7 @@ def build_app(device="auto"):
                         label="EnergyAdapter：与直接增益、不作调整比较",interactive=False)
                     gr.Image(value=catalog.figure("pitch_response"),
                         label="额外移调的实际音高响应",interactive=False)
-        gr.HTML('<div class="studio-footer"><span>YingMusic-SVC · 实验与交互演示</span><span>清唱输入 / 固定转换基准 / 可下载结果</span></div>')
+        gr.HTML('<div class="studio-footer"><span>YingMusic-SVC · 实验与交互演示</span><span>清唱或歌曲输入 / 固定转换基准 / 可下载结果</span></div>')
 
         live_outputs = [base_audio,edited_audio,settings,status]
         resets = [semitones,gain,enabled,energy,pattern,style_alpha,style_id,repair_high,repair_breath,breath_labels]
@@ -274,7 +287,12 @@ def build_app(device="auto"):
         reference.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
         use_source.click(preset_source,inputs=source_preset,outputs=[source,*invalidate_outputs],api_name="load_source")
         reference_preset.change(preset_reference,inputs=reference_preset,outputs=[reference,*invalidate_outputs],api_name="load_reference")
-        generate.click(create,inputs=[source,reference,auto,steps,seed],outputs=[identifier,*live_outputs,*resets],
+        song.change(lambda on: (gr.update(visible=on),not on,*invalidate()), inputs=song,
+                    outputs=[mix_options,auto,*invalidate_outputs],queue=False,api_name=False)
+        vocal_db.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
+        for option in (separator,dynamic,room,pitch_choice):
+            option.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
+        generate.click(create,inputs=[source,reference,auto,steps,seed,song,vocal_db,calibrate,separator,dynamic,room,pitch_choice],outputs=[identifier,*live_outputs,*resets],
             concurrency_id="svc",concurrency_limit=1,api_name="convert")
         apply_button.click(apply,inputs=[identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id,repair_high,repair_breath,breath_labels],outputs=live_outputs,
             concurrency_id="svc",concurrency_limit=1,api_name="apply_controls")

@@ -32,6 +32,7 @@ python-multipart==0.0.32
 
 # Experiments, reports and the separator CLI.
 jiwer==3.0.3
+pyworld==0.3.5
 pyloudnorm==0.2.0
 matplotlib==3.10.9
 Markdown==3.10.3

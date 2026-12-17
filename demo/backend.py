@@ -21,6 +21,7 @@ from demo.vendor.adapter import EnergyAdapter, mel_energy_db
 from demo.breathy import BREATHY
 from demo.styles import STYLE_BANK,DEFAULT_STYLE,inject_style,read_style_bank
 from demo.runtime import resolve_device, inference_context, precision_label
+from modules.song_mix import separate, remix
 
 ROOT = Path(__file__).resolve().parents[1]
 ADAPTER = ROOT/"demo/assets/energy_adapter.pt"
@@ -41,6 +42,8 @@ class Session:
     waves: dict = field(default_factory=dict)
     repair_details: dict = field(default_factory=dict)
     current: tuple = BASE_CONTROL
+    backing: np.ndarray | None = None
+    guide: np.ndarray | None = None
     scale: float = 1.0
     touched: float = field(default_factory=time.monotonic)
 
@@ -197,8 +200,14 @@ class StudioEngine:
 
     def _render(self, session, gain_db):
         key = session.current
-        baseline, edited, session.scale = render_pair(session.waves[BASE_CONTROL],
-            session.waves[key], float(gain_db), session.scale)
+        baseline, edited = session.waves[BASE_CONTROL], session.waves[key]
+        if session.backing is not None:
+            rms = session.metadata["original_vocal_rms"]
+            db = session.metadata["vocal_db"]
+            room = session.metadata["room"]
+            baseline = remix(baseline, session.backing, rms, db, session.guide, room)
+            edited = remix(edited, session.backing, rms, db, session.guide, room)
+        baseline, edited, session.scale = render_pair(baseline, edited, float(gain_db), session.scale)
         # New immutable files stop old browser players changing under each other.
         dest = session.directory/("preview_"+uuid.uuid4().hex[:10])
         base_file = write_pcm(dest/"baseline.wav",baseline)
@@ -223,6 +232,8 @@ class StudioEngine:
         settings_file.write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+"\n")
         detail = (f"当前试听：基准 {session.base_shift:+.0f} 半音 → 额外 {s:+d} 半音；"
             f"输出音量 {gain_db:+.1f} dB。")
+        if session.backing is not None:
+            detail += f" {session.metadata['separator']} 已回混伴奏。F0 报告使用独立人声。"
         if enabled and energy:
             detail += f" EnergyAdapter：{pattern} {energy:+.1f} dB 目标（实际响应可能不同）。"
         if style_id:
@@ -236,13 +247,22 @@ class StudioEngine:
             detail += " 大幅移调可能出现音色漂移或音高跟随下降。"
         return base_file,output_file,str(settings_file),detail
 
-    def create(self, source, reference, auto=True, steps=30, seed=2026):
+    def create(self, source, reference, auto=True, steps=30, seed=2026, song=False,
+               vocal_db=0, separation="auto", dynamic=True, room=0, pitch_choice=False):
         with self.lock:
             if int(steps) not in (20,30,50,80):
                 raise ValueError("请选择界面提供的生成步数。")
             if not 0 <= int(seed) <= 2**31-1:
                 raise ValueError("随机种子需在 0 至 2147483647 之间。")
-            wave = read_audio(source,max_seconds=120)
+            backing = None
+            info = {"song": bool(song)}
+            if song:
+                if not np.isfinite(vocal_db) or abs(vocal_db) > 12:
+                    raise ValueError("人声相对增益范围为 ±12 dB。")
+                wave, backing, separation_info = separate(source, self.device, separation, max_seconds=120)
+                info.update(separation_info, vocal_db=float(vocal_db), dynamic=bool(dynamic), room=float(room))
+            else:
+                wave = read_audio(source,max_seconds=120)
             ref_wave = read_audio(reference,seconds=5)
             fsrc, fref = self.features(wave), self.features(ref_wave)
             if "style" not in fref:
@@ -259,6 +279,8 @@ class StudioEngine:
             directory = self.output_dir/identifier
             directory.mkdir(parents=True)
             sf.write(directory/"source.wav",wave,SR,subtype="FLOAT")
+            if backing is not None:
+                sf.write(directory/"backing.wav", backing, SR, subtype="FLOAT")
             sf.write(directory/"reference.wav",ref_wave,SR,subtype="FLOAT")
             fingerprints = (digest(source),digest(reference))
             meta = {"session":identifier,"source_sha256":fingerprints[0],"reference_sha256":fingerprints[1],
@@ -267,8 +289,21 @@ class StudioEngine:
                 "steps":int(steps),"seed":int(seed),"cfg":0.7,"sample_rate":SR,
                 "checkpoint":str(CHECKPOINT.relative_to(ROOT)),"device":str(self.device),"precision":precision_label(self.device)}
             session = Session(identifier,fsrc,fref,float(base_shift),int(steps),int(seed),
-                fingerprints,directory,meta)
-            baseline = self.synthesize(session,0,False,0,"均匀")
+                fingerprints,directory,{**meta, **info},backing=backing,
+                guide=wave if song and dynamic else None)
+            if song and pitch_choice:
+                from modules.pitch_choice import choose_take
+                def generate(candidate):
+                    session.seed = candidate
+                    take = self.synthesize(session,0,False,0,"均匀")
+                    if candidate == int(seed):
+                        sf.write(directory/"first_raw.wav",take,SR,subtype="FLOAT")
+                    return take
+                baseline, choice = choose_take(wave, session.base_shift, int(seed), generate)
+                session.seed = choice["selected_seed"]
+                session.metadata.update(pitch_choice=choice, seed=session.seed, requested_seed=int(seed))
+            else:
+                baseline = self.synthesize(session,0,False,0,"均匀")
             session.waves[session.current] = baseline
             sf.write(directory/"baseline_raw.wav",baseline,SR,subtype="FLOAT")
             self.sessions[identifier] = session
