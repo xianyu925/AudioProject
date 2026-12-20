@@ -30,7 +30,7 @@ def load_roformer(device):
 
 
 @torch.inference_mode()
-def three_stems(mix, model, device):
+def split_tracks(mix, model, device):
     audio = torch.from_numpy(mix).expand(2, -1)
     length = audio.shape[-1]
     window = 8 * SR
@@ -46,18 +46,50 @@ def three_stems(mix, model, device):
         if end == length:
             break
     stems /= total
-    lead = stems[0].mean(0).numpy()
-    background = (stems[1]+stems[2]).numpy()
-    if len(mix) == 1:
-        background = background.mean(0, keepdims=True)
-    if not torch.isfinite(stems).all() or np.std(lead) < 1e-6:
+    if not torch.isfinite(stems).all() or stems[0].mean(0).std() < 1e-6:
         raise ValueError("未能提取有效主唱。")
+    if len(mix) == 1:
+        stems = stems.mean(1, keepdim=True)
+    return stems.numpy()
+
+
+def three_stems(mix, model, device):
+    vocals, harmony, instruments = split_tracks(mix, model, device)
+    lead = vocals.mean(0)
+    background = harmony + instruments
     return lead, background.T.copy(), {"separator":"YingMusic BS-RoFormer", "calibrated":False,
         "original_vocal_rms":float(np.sqrt(np.mean(lead**2))), "backing_vocals":True}
 
 
 def spectrum(wave):
     return signal.stft(wave, fs=SR, nperseg=2048, noverlap=1536)[2]
+
+
+def suppress_bleed(instruments, lead, second=None):
+    """Estimate coherent centre leakage. Keep stereo side and harmony untouched."""
+    from scipy.ndimage import uniform_filter1d
+    mid = instruments.mean(0)
+    if not np.isfinite(mid).all() or not np.isfinite(lead).all():
+        raise ValueError("音轨包含无效数据。")
+    if np.std(lead) < 1e-6 or np.std(mid) < 1e-6:
+        return instruments.copy()
+    # Estimate over 0.8 s using 20 ms steps. Remove only positive,
+    # persistent correlation. Regularization avoids copying noise into gaps.
+    hop = SR//50
+    starts = np.arange(0, len(mid), hop)
+    def local(x):
+        return uniform_filter1d(np.add.reduceat(x.astype(np.float64), starts)/hop, 41)
+    energy = local(lead**2)
+    floor = max(np.mean(energy)*.08, 1e-10)
+    ratio = local(lead*mid)/(energy+floor)
+    gain = .45*np.clip(ratio-.012, 0, .18)
+    if second is not None:
+        # Use the second separator as corroboration only. Blindly subtracting
+        # its entire vocal estimate also removes melodic instruments.
+        confirmation = local(lead*second.mean(0))/(energy+floor)
+        gain += .45*np.minimum(np.maximum(confirmation-.003,0), np.clip(ratio-.012,0,.18))
+    curve = np.interp(np.arange(len(mid)), starts+hop/2, gain).astype(np.float32)
+    return instruments - (curve * lead)[None]
 
 
 def bins(lead, mixture):
@@ -77,7 +109,7 @@ def calibrate(lead, mixture, gains):
 @torch.inference_mode()
 def separate(path, device, mode="auto", max_seconds=None):
     import librosa
-    if mode not in ("auto", "raw", "calibrated", "neural", "roformer"):
+    if mode not in ("auto", "raw", "calibrated", "neural", "roformer", "guarded", "adaptive"):
         raise ValueError("未知分离模式")
     if max_seconds and librosa.get_duration(path=path) > max_seconds + 0.01:
         raise ValueError(f"请上传 {max_seconds} 秒以内的歌曲片段。")
@@ -85,22 +117,39 @@ def separate(path, device, mode="auto", max_seconds=None):
     mix = np.atleast_2d(mix)
     if mix.shape[0] not in (1, 2) or mix.shape[1] < SR // 2 or not np.isfinite(mix).all():
         raise ValueError("请选择至少 0.5 秒的单声道或立体声歌曲。")
+    if mode in ("guarded", "adaptive"):
+        vocals, harmony, instruments = split_tracks(mix, load_roformer(device), device)
+        lead = vocals.mean(0)
+        confirmation = demucs_voice(instruments, device) if mode == "guarded" else None
+        filtered = suppress_bleed(instruments, lead, confirmation)
+        return lead, (harmony+filtered).T.copy(), {
+            "separator":"YingMusic BS-RoFormer + " + ("Demucs" if mode == "guarded" else "Adaptive"), "calibrated":False,
+            "original_vocal_rms":float(np.sqrt(np.mean(lead**2))), "backing_vocals":True,
+            "instrument_cleanup":mode}
     if mode == "roformer" or (mode == "auto" and ROFORMER.is_file()):
         return three_stems(mix, load_roformer(device), device)
+    return demucs_separate(mix, device, mode)
+
+
+def load_demucs(device):
     weights = Path(os.environ.get("SVC_DEMUCS", ROOT / "checkpoints/hdemucs_high_trained.pt"))
     if not weights.is_file():
         raise FileNotFoundError(f"缺少 Hybrid Demucs 权重，请检查 {weights}")
     model = torchaudio.models.hdemucs_high(sources=["drums", "bass", "other", "vocals"])
     model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
-    model.eval().to(device)
-    mono = mix.mean(axis=0)
+    return model.eval().to(device)
+
+
+@torch.inference_mode()
+def demucs_voice(mix, device, model=None):
+    model = model if model is not None else load_demucs(device)
     audio = torch.from_numpy(mix).expand(2, -1)
     center = audio.mean(0)
     std = center.std()
     if std < 1e-6:
-        raise ValueError("歌曲接近静音。")
+        return np.zeros_like(mix)
     normalized = (audio - center.mean()) / std
-    length = len(mono)
+    length = mix.shape[1]
     lead = torch.zeros_like(normalized)
     norm = torch.zeros(length)
     window = 10 * SR
@@ -117,6 +166,12 @@ def separate(path, device, mode="auto", max_seconds=None):
         if end == length:
             break
     lead = (lead / norm).numpy()
+    return lead if len(mix)==2 else lead.mean(0,keepdims=True)
+
+
+def demucs_separate(mix, device, mode):
+    mono = mix.mean(axis=0)
+    lead = demucs_voice(mix, device)
     raw = lead.mean(axis=0)
     if not np.isfinite(raw).all() or np.std(raw) < 1e-6:
         raise ValueError("没有分离出有效人声。")

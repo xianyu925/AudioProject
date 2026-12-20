@@ -738,7 +738,7 @@ if __name__ == "__main__":
     parser.add_argument("--song", action="store_true", help="Separate a mixed song, convert vocals and remix")
     parser.add_argument("--pitch-choice", action="store_true", help="Rank three song takes by active vocal pitch")
     parser.add_argument("--take-seed", type=int, default=42, help="First seed for --song --pitch-choice")
-    parser.add_argument("--separation", choices=["auto", "raw", "calibrated", "neural", "roformer"], default="auto")
+    parser.add_argument("--separation", choices=["auto", "raw", "calibrated", "neural", "roformer", "adaptive", "guarded"], default="auto")
     parser.add_argument("--static-mix", action="store_true", help="Disable vocal envelope tracking and high pass")
     parser.add_argument("--room", type=int, choices=range(21), default=0, help="Short vocal reverb, 0-20 percent")
     parser.add_argument("--vocal-db", type=float, default=0, help="Relative vocal level in song mode, ±12 dB")

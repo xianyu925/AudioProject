@@ -152,6 +152,8 @@ def build_app(device="auto"):
                         with gr.Group(visible=False) as mix_options:
                             vocal_db = gr.Slider(-12,12,value=0,step=1,label="人声相对伴奏 · dB")
                             separator = gr.Dropdown([("自动选择","auto"),("三轨分离 · 保留和声","roformer"),
+                                ("三轨分离 + 轻量残声抑制","adaptive"),
+                                ("三轨分离 + 二次残声抑制（实验）","guarded"),
                                 ("Demucs + 神经校正","neural"),("Demucs + 频带校正","calibrated"),
                                 ("Demucs 原始","raw")],value="auto",label="分离方法")
                             calibrate = gr.Checkbox(value=True,visible=False)
