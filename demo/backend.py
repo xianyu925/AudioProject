@@ -41,6 +41,7 @@ class Session:
     metadata: dict
     waves: dict = field(default_factory=dict)
     repair_details: dict = field(default_factory=dict)
+    pitch_views: dict = field(default_factory=dict)
     current: tuple = BASE_CONTROL
     backing: np.ndarray | None = None
     guide: np.ndarray | None = None
@@ -352,9 +353,24 @@ class StudioEngine:
                     oldest = next(k for k in session.waves if k != BASE_CONTROL)
                     if oldest != key:
                         del session.waves[oldest]
+                        session.pitch_views.pop(oldest, None)
                         session.repair_details.pop(oldest, None)
             session.current = key
             return self._render(session,float(gain_db))
+
+    @torch.inference_mode()
+    def pitch_view(self, identifier):
+        from demo.live_pitch import overlay
+        from demo.vendor.pitch_utils import pitch
+        with self.lock:
+            session = self.sessions[identifier]
+            key = session.current
+            if key not in session.pitch_views:
+                wave = torch.from_numpy(session.waves[key]).to(self.device)
+                output = pitch(wave, self.models())
+                session.pitch_views[key] = overlay(session.source["f0"].numpy(), output,
+                    session.base_shift+key[0], session.backing is not None)
+            return session.pitch_views[key]
 
     def volume(self, identifier, source, reference, gain_db):
         with self.lock:

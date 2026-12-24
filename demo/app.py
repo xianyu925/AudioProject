@@ -34,7 +34,7 @@ import torch
 
 from demo.backend import StudioEngine
 from demo.styles import DEFAULT_STYLE,style_choices,style_note
-from demo.catalog import Catalog, CACHE, ASSETS, CATEGORIES, CONTROLS, ROOT as PROJECT_ROOT
+from demo.catalog import Catalog, CACHE, ASSETS, CATEGORIES, CONTROLS, ROOT as PROJECT_ROOT, bundled_presets
 
 LOG = logging.getLogger("yingmusic-demo")
 
@@ -56,7 +56,40 @@ def build_app(device="auto"):
     catalog = Catalog()
     engine = StudioEngine(device=device)
     stats = catalog.overview()
-    source_names,reference_names = list(catalog.sources),list(catalog.references)
+    bundled = bundled_presets(catalog)
+    christmas = PROJECT_ROOT / "demo/outputs/local_presets/christmas"
+    christmas_name = "All I Want for Christmas Is You · 带伴奏 · 35.76 秒"
+    christmas_ref = "JLEE · 英文清唱"
+    mix = christmas / "mix.wav"
+    if not mix.is_file():
+        mix = bundled.get("christmas", mix)
+    has_christmas = mix.is_file() and christmas_ref in catalog.references
+    if has_christmas:
+        catalog.sources[christmas_name] = str(mix)
+    qt = PROJECT_ROOT / "demo/outputs/local_presets/qingtian"
+    qt_name = "《晴天》012 · 带伴奏 · 4.65 秒"
+    qt_ref = "OpenCpop 2093 · 晴天示例"
+    has_qt = all((qt / name).is_file() for name in ("mix012.wav", "reference.wav"))
+    if has_qt:
+        catalog.sources[qt_name] = str(qt / "mix012.wav")
+        catalog.references[qt_ref] = str(qt / "reference.wav")
+    long_dir = PROJECT_ROOT / "demo/outputs/local_presets/long"
+    long_presets = {}
+    for key, label, target in [
+        ("2092","中文清唱 · OpenCpop 2092 · 50 秒","Tenor-1 · 男高音"),
+        ("JTAN","英文清唱 · JTAN · 18 秒","ADIZ · 英文清唱"),
+        ("MPUR","英文清唱 · MPUR · 33 秒","JLEE · 英文清唱"),
+        ("KENN","英文清唱 · KENN · 51 秒","ADIZ · 英文清唱"),
+    ]:
+        path = long_dir / f"{key}.wav"
+        if not path.is_file():
+            path = bundled.get(key, path)
+        if path.is_file() and target in catalog.references:
+            catalog.sources[label] = str(path)
+            long_presets[label] = (key,target)
+    source_names = list(long_presets) + [s for s in catalog.sources if s not in long_presets]
+    reference_names = list(catalog.references)
+    default_ref = long_presets[source_names[0]][1] if long_presets else reference_names[0]
     first_category = CATEGORIES[0]
     first_case = catalog.choices(first_category)[0][1]
     first = catalog.get(first_case)
@@ -74,8 +107,10 @@ def build_app(device="auto"):
             "最小值":row[key+"_min"],"最大值":row[key+"_max"]}
             for row in ssim["rows"] if row["style_id"] in selected])
 
+    empty_plot = "<b>转换前后 F0 对齐</b>　生成转换基准后自动显示两条音高曲线。"
+
     def invalidate():
-        return None,None,None,None,"输入已更改，请点击“生成转换基准”。"
+        return None,None,None,None,"输入已更改，请点击“生成转换基准”。",empty_plot
 
     def create(source,reference,auto,steps,seed,song=False,vocal_db=0,calibrate=True,
                separator="auto",dynamic=True,room=0,pitch_choice=False,progress=gr.Progress()):
@@ -83,7 +118,7 @@ def build_app(device="auto"):
         result = invoke(engine.create,source,reference,auto,int(steps),int(seed),song,vocal_db,
                         separator if calibrate else "raw",dynamic,float(room)/100,pitch_choice)
         progress(1,desc="完成")
-        return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE,False,False,None)
+        return (*result,invoke(engine.pitch_view,result[0]),0,0,False,0,"均匀",0,DEFAULT_STYLE,False,False,None)
 
     def apply(identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha=0,style_id=DEFAULT_STYLE,
               repair_high=False,repair_breath=False,breath_labels=None,progress=gr.Progress()):
@@ -91,7 +126,7 @@ def build_app(device="auto"):
         result = invoke(engine.apply,identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id,
                         repair_high,repair_breath,breath_labels)
         progress(1,desc="完成")
-        return result
+        return (*result,invoke(engine.pitch_view,identifier))
 
     def volume(identifier,source,reference,gain):
         if not identifier:
@@ -103,10 +138,21 @@ def build_app(device="auto"):
 
     def restore(identifier,source,reference):
         result = invoke(engine.apply,identifier,source,reference,0,False,0,"均匀",0)
-        return (*result,0,0,False,0,"均匀",0,DEFAULT_STYLE,False,False,None)
+        return (*result,invoke(engine.pitch_view,identifier),0,0,False,0,"均匀",0,DEFAULT_STYLE,False,False,None)
 
     def preset_source(name):
-        return catalog.sources[name],*invalidate()
+        if name == christmas_name:
+            return (catalog.sources[name],True,gr.update(visible=True),False,
+                    christmas_ref,catalog.references[christmas_ref],"adaptive",True,5,0,20,42,False,*invalidate())
+        if name in long_presets:
+            target = long_presets[name][1]
+            return (catalog.sources[name],False,gr.update(visible=False),False,
+                    target,catalog.references[target],"auto",True,0,0,20,42,False,*invalidate())
+        if name == qt_name:
+            return (catalog.sources[name],True,gr.update(visible=True),False,
+                    qt_ref,catalog.references[qt_ref],"roformer",True,5,0,20,42,False,*invalidate())
+        return (catalog.sources[name],False,gr.update(visible=False),True,
+                *(gr.skip() for _ in range(9)),*invalidate())
 
     def preset_reference(name):
         return catalog.references[name],*invalidate()
@@ -164,18 +210,39 @@ def build_app(device="auto"):
                         source = gr.Audio(value=catalog.sources[source_names[0]],sources=["upload","microphone"],
                             type="filepath",format="wav",label="源歌声",show_download_button=True)
                         with gr.Row():
-                            source_preset = gr.Dropdown(source_names,value=source_names[0],label="也可以先听示例",scale=3)
+                            source_preset = gr.Dropdown(source_names,value=source_names[0],label="选择演唱示例",scale=3)
                             use_source = gr.Button("载入示例",scale=1)
+                        if has_christmas:
+                            christmas_button = gr.Button("一键载入 · " + christmas_name)
+                            if (christmas/"converted.wav").is_file() and mix.parent == christmas:
+                                with gr.Accordion("试听带伴奏长版 · 原曲与换声",open=False):
+                                    for filename, title in [("mix.wav","原曲"),("converted.wav","换声后 · JLEE")]:
+                                        gr.Audio(value=str(christmas/filename),label=title,
+                                                 interactive=False,show_share_button=False)
+                        if any((long_dir / f"{key}_converted.wav").is_file()
+                               for key, _ in long_presets.values()):
+                            with gr.Accordion("长段清唱 · 直接试听换声成品",open=False):
+                                for label,(key,target) in long_presets.items():
+                                    example = long_dir / f"{key}_converted.wav"
+                                    if example.is_file():
+                                        gr.Audio(value=str(example), label=f"{label} → {target}",
+                                                 interactive=False,show_share_button=False)
+                        if has_qt:
+                            qt_button = gr.Button("一键载入" + qt_name + " · OpenCpop 2093")
+                            if (qt/"previous012.wav").is_file():
+                                with gr.Accordion("试听《晴天》012 短版成品",open=False):
+                                    gr.Audio(value=str(qt/"previous012.wav"),interactive=False,
+                                             label="《晴天》012 · 三轨分离换声成品",show_share_button=False)
                         gr.HTML('<div class="studio-section">02 / TARGET VOICE</div>')
                         gr.Markdown("### 选择目标音色")
-                        reference_preset = gr.Dropdown(reference_names,value=reference_names[0],label="快捷音色")
-                        reference = gr.Audio(value=catalog.references[reference_names[0]],sources=["upload","microphone"],
+                        reference_preset = gr.Dropdown(reference_names,value=default_ref,label="快捷音色")
+                        reference = gr.Audio(value=catalog.references[default_ref],sources=["upload","microphone"],
                             type="filepath",format="wav",label="目标参考：也可上传或录音替换",show_download_button=True)
                         gr.HTML('<div class="studio-note">参考音频使用前 5 秒，建议清晰、无伴奏、单人演唱。手动上传后，以播放器中的参考音频为准。</div>')
                         with gr.Accordion("转换设置",open=False):
-                            auto = gr.Checkbox(value=True,label="自动匹配目标音区（按八度）")
-                            steps = gr.Dropdown([20,30,50,80],value=30,label="生成步数",info="越多通常越慢；更改后需重新生成基准。")
-                            seed = gr.Number(value=2026,precision=0,minimum=0,maximum=2147483647,label="随机种子")
+                            auto = gr.Checkbox(value=not long_presets,label="自动匹配目标音区（按八度）")
+                            steps = gr.Dropdown([20,30,50,80],value=20 if long_presets else 30,label="生成步数",info="越多通常越慢；更改后需重新生成基准。")
+                            seed = gr.Number(value=42 if long_presets else 2026,precision=0,minimum=0,maximum=2147483647,label="随机种子")
                         generate = gr.Button("生成转换基准",variant="primary",size="lg")
                     with gr.Column(scale=1,min_width=340,elem_classes="studio-panel"):
                         gr.HTML('<div class="studio-section">03 / SHAPE & LISTEN</div>')
@@ -185,6 +252,7 @@ def build_app(device="auto"):
                         edited_audio = gr.Audio(label="当前效果 · 可下载",type="filepath",interactive=False,
                             show_download_button=True,show_share_button=False)
                         status = gr.Markdown("先生成转换基准，再调整音高、风格或音量。",elem_classes="studio-status")
+                        live_pitch = gr.HTML(value=empty_plot)
                         semitones = gr.Slider(-12,12,value=0,step=1,label="额外音高 · 半音",
                             info="相对转换后基准：+12 升八度，−12 降八度。点击下方“应用”后生效。")
                         with gr.Row():
@@ -282,14 +350,22 @@ def build_app(device="auto"):
                         label="额外移调的实际音高响应",interactive=False)
         gr.HTML('<div class="studio-footer"><span>YingMusic-SVC · 实验与交互演示</span><span>清唱或歌曲输入 / 固定转换基准 / 可下载结果</span></div>')
 
-        live_outputs = [base_audio,edited_audio,settings,status]
+        live_outputs = [base_audio,edited_audio,settings,status,live_pitch]
         resets = [semitones,gain,enabled,energy,pattern,style_alpha,style_id,repair_high,repair_breath,breath_labels]
         invalidate_outputs = [identifier,*live_outputs]
         source.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
         reference.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
-        use_source.click(preset_source,inputs=source_preset,outputs=[source,*invalidate_outputs],api_name="load_source")
-        reference_preset.change(preset_reference,inputs=reference_preset,outputs=[reference,*invalidate_outputs],api_name="load_reference")
-        song.change(lambda on: (gr.update(visible=on),not on,*invalidate()), inputs=song,
+        preset_outputs = [source,song,mix_options,auto,reference_preset,reference,
+                          separator,dynamic,room,vocal_db,steps,seed,pitch_choice,*invalidate_outputs]
+        use_source.click(preset_source,inputs=source_preset,outputs=preset_outputs,api_name="load_source")
+        if has_christmas:
+            christmas_button.click(lambda: (christmas_name,*preset_source(christmas_name)),
+                                   outputs=[source_preset,*preset_outputs],api_name="load_christmas")
+        if has_qt:
+            qt_button.click(lambda: (qt_name,*preset_source(qt_name)),
+                            outputs=[source_preset,*preset_outputs],api_name="load_qingtian")
+        reference_preset.input(preset_reference,inputs=reference_preset,outputs=[reference,*invalidate_outputs],api_name="load_reference")
+        song.input(lambda on: (gr.update(visible=on),not on,*invalidate()), inputs=song,
                     outputs=[mix_options,auto,*invalidate_outputs],queue=False,api_name=False)
         vocal_db.input(invalidate,outputs=invalidate_outputs,queue=False,api_name=False)
         for option in (separator,dynamic,room,pitch_choice):
@@ -298,7 +374,7 @@ def build_app(device="auto"):
             concurrency_id="svc",concurrency_limit=1,api_name="convert")
         apply_button.click(apply,inputs=[identifier,source,reference,semitones,enabled,energy,pattern,gain,style_alpha,style_id,repair_high,repair_breath,breath_labels],outputs=live_outputs,
             concurrency_id="svc",concurrency_limit=1,api_name="apply_controls")
-        gain.release(volume,inputs=[identifier,source,reference,gain],outputs=live_outputs,api_name="set_volume")
+        gain.release(volume,inputs=[identifier,source,reference,gain],outputs=live_outputs[:4],api_name="set_volume")
         report_button.click(pitch_report,inputs=[identifier,source,reference,reference_f0],
             outputs=[report_zip,report_csv,report_status],concurrency_id="svc",concurrency_limit=1,api_name="pitch_report")
         restore_button.click(restore,inputs=[identifier,source,reference],outputs=[*live_outputs,*resets],api_name="restore_baseline")

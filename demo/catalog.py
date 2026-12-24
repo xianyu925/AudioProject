@@ -1,6 +1,7 @@
 """Curate existing experiments into small, browser-playable listening groups."""
 import csv
 import json
+import logging
 from pathlib import Path
 import shutil
 
@@ -21,6 +22,44 @@ STYLE_RUN = ROOT/"experiments/style_bank/outputs/gtsinger_styles_v1"
 CONVERSION = FOLLOW/"conversion/seed_2026"
 CATEGORIES = ["音高跟随与歌词", "EnergyAdapter", "小幅移调", "男声升八度", "气声风格", "多风格实验"]
 CONTROLS = {"整体变轻 −6 dB":"quieter", "整体增强 +6 dB":"louder", "由轻到强":"crescendo", "增强起伏":"contrast"}
+
+
+def bundled_presets(catalog, root=ROOT, cache=CACHE):
+    """Resolve continuous clips from shipped files without any model or network."""
+    paths = {}
+    clips = catalog.items.get("JTAN_07_to_ADIZ", {}).get("audio")
+    if clips:
+        paths["JTAN"] = Path(clips[0][1])
+    vocals = root / "docs/pitch-following/audio/wav"
+    for key, src, start, stop in (
+        ("christmas", root / "accom_separation/samples/raw/All I Want For Christmas Is You01.MP3", 0, None),
+        ("MPUR", vocals / "MPUR_02_source.wav", 3, 36),
+        ("KENN", vocals / "KENN_12_source.wav", 2, 53),
+    ):
+        if not src.is_file():
+            continue
+        dest = cache / "long" / f"{key}.wav"
+        try:
+            if not dest.exists() or dest.stat().st_mtime_ns < src.stat().st_mtime_ns:
+                with sf.SoundFile(src) as f:
+                    sr = f.samplerate
+                    f.seek(start * sr)
+                    wave = f.read(-1 if stop is None else (stop-start)*sr, dtype="float32")
+                if stop:
+                    if len(wave) < (stop-start)*sr:
+                        continue
+                    if wave.ndim == 2:
+                        wave = wave.mean(axis=1)
+                    ramp = np.linspace(0, 1, sr//100)
+                    wave[:len(ramp)] *= ramp
+                    wave[-len(ramp):] *= ramp[::-1]
+                wave /= max(1, np.max(np.abs(wave)) / .97)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                sf.write(dest, wave, sr, subtype="PCM_24")
+            paths[key] = dest
+        except (OSError, RuntimeError, ValueError) as exc:
+            logging.getLogger(__name__).warning("跳过示例 %s: %s", key, exc)
+    return paths
 
 
 def load(path):
